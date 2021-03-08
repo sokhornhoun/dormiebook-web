@@ -1,0 +1,73 @@
+$record-text-size:14px;
+
+.record-item-value {
+  font-size: $record-text-size;
+  border-bottom: 1px solid #a1a1a1;
+
+  .record-item-unit {
+    font-size: $record-text-size;
+  }
+
+  .record-item-value-border {
+    border: 1px solid #a1a1a1;
+    margin-right: 4px;
+  }
+
+  .record-item-key {
+    font-weight: bold;
+    font-size: $record-text-size;
+  }
+
+  .record-content {
+    border: 1px solid #a1a1a1;
+  }
+
+  .v-data-table {
+    td {
+      padding: 12px 8px;
+      font-size: $record-text-size;
+      border-color: rgba(0,0,0, 1);
+      border-style: solid;
+      border-left-width: 0;
+      border-right-width: 1px;
+      border-top-width: 0;
+      border-bottom-width: 1px;
+    }
+    th {
+      border-color: rgba(0,0,0, 1);
+      border-style: solid;
+      border-left-width: 0;
+      border-right-width: 1px;
+      border-top-width: 0;
+      border-bottom-width: 1px;
+    }
+  }
+  .v-data-table table {
+    border: solid 1px #a1a1a1;
+    border-radius: 5px;
+  }
+  .v-data-table table thead tr th {
+    font-weight: bold;
+    font-size: $record-text-size;
+    padding: 0 8px;
+  }
+  .v-data-table table tbody tr td .v-btn {
+    margin-right: 0 !important;
+  }
+  .v-data-table .v-data-table-header__sort-badge {
+    font-size: 10px;
+  }
+  .v-data-table.theme--dark {
+    tr th {
+      color: #fff !important;
+    }
+  }
+  .theme--light {
+    .v-data-table table thead tr th {
+      color: black;
+    }
+    .v-data-table table thead tr td {
+      color: black;
+    }
+  }
+}

@@ -1,0 +1,38 @@
+export interface ObjectType {
+  [x: string]: any
+}
+
+export function isArray(object: ObjectType) {
+  return Object.prototype.toString.call(object) === '[object Array]'
+}
+
+export function flatten(obj: ObjectType) {
+  const flattened: ObjectType = {}
+
+  function recurse(current: ObjectType, property?: any) {
+    if (!property && Object.getOwnPropertyNames(current).length === 0) {
+      return
+    }
+    if (Object(current) !== current || Array.isArray(current)) {
+      flattened[property] = current
+    } else {
+      let isEmpty = true
+      for (const p in current) {
+        isEmpty = false
+        // eslint-disable-next-line no-prototype-builtins
+        if (!current.hasOwnProperty(p)) {
+          continue
+        }
+        recurse(current[p], property ? property + '.' + p : p)
+      }
+      if (isEmpty) {
+        flattened[property] = {}
+      }
+    }
+  }
+
+  if (obj) {
+    recurse(obj)
+  }
+  return flattened
+}

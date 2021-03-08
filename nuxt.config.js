@@ -1,0 +1,104 @@
+import ja from 'vuetify/src/locale/ja'
+import config from './config'
+const { i18n, axios, proxy, storage, waiting, vuetifyDialog } = config
+export default {
+  // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
+  ssr: false,
+
+  // Target: https://go.nuxtjs.dev/config-target
+  target: 'static',
+  router: {
+    base: process.env.ROUTE_BASE ? `/${process.env.ROUTE_BASE}/` : '',
+  },
+  server: {
+    port: process.env.PORT || 8000,
+    host: process.env.HOST || 'localhost',
+  },
+  publicRuntimeConfig: {
+    axios: {
+      baseURL: axios.baseURL,
+    },
+    apiKey: process.env.API_KEY,
+  },
+  privateRuntimeConfig: {
+    apiKey: process.env.API_KEY,
+  },
+  // Global page headers: https://go.nuxtjs.dev/config-head
+  head: {
+    titleTemplate: `%s - ${process.env.npm_package_title}`,
+    title: process.env.npm_package_titl,
+    htmlAttrs: {
+      lang: 'ja',
+    },
+    meta: [
+      { charset: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { hid: 'description', name: 'description', content: '' },
+    ],
+    link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
+  },
+
+  // Global CSS: https://go.nuxtjs.dev/config-css
+  css: ['~/assets/scss/theme.scss'],
+
+  // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
+  plugins: [
+    { src: '~/plugins/components', mode: 'client' },
+    { src: '~/plugins/axios' },
+    { src: '~/plugins/filters' },
+    { src: '~/plugins/directives' },
+    { src: '~/plugins/injects' },
+  ],
+
+  // Auto import components: https://go.nuxtjs.dev/config-components
+  components: true,
+
+  // Modules for dev and build (recommended): https://go.nuxtjs.dev/config-modules
+  buildModules: [
+    // https://go.nuxtjs.dev/typescript
+    '@nuxt/typescript-build',
+    // https://go.nuxtjs.dev/stylelint
+    '@nuxtjs/stylelint-module',
+    'nuxt-i18n',
+    '@nuxtjs/date-fns',
+    // https://go.nuxtjs.dev/vuetify
+    [
+      '@nuxtjs/vuetify',
+      {
+        customVariables: ['~/assets/scss/vuetify/variables/_index.scss'],
+        optionsPath: '~/configs/vuetify.ts',
+        treeShake: true,
+        defaultAssets: {
+          font: false,
+        },
+        lang: {
+          locales: { ja },
+          current: 'ja',
+        },
+      },
+    ],
+  ],
+
+  // Modules: https://go.nuxtjs.dev/config-modules
+  modules: [
+    // https://go.nuxtjs.dev/axios
+    'vue-api-queries/nuxt',
+    '@nuxtjs/axios',
+    // https://go.nuxtjs.dev/content
+    '@nuxt/content',
+    '@nuxtjs/universal-storage',
+    'vue-waiting/nuxt',
+    'vuetify-dialog/nuxt',
+  ],
+  i18n,
+  axios,
+  proxy,
+  storage,
+  waiting,
+  vuetifyDialog,
+  // Content module configuration: https://go.nuxtjs.dev/config-content
+  content: {},
+
+  // Build Configuration: https://go.nuxtjs.dev/config-build
+  build: {},
+}
