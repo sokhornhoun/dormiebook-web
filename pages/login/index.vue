@@ -60,7 +60,7 @@ import { isValidJson, notifyError, notifyException, parseLodash } from '~/util'
       return {
         loading: false,
         form: {
-          identifier: 'Elliot',
+          identifier: 'mango_one',
           password: 'MB@q1w2e3r4t5',
           token: ''
         }
