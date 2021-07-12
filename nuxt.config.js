@@ -1,4 +1,4 @@
-import ja from 'vuetify/src/locale/ja'
+import en from 'vuetify/src/locale/en'
 import config from './config'
 const { i18n, axios, proxy, auth, storage, waiting, vuetifyDialog, recaptcha } = config
 export default {
@@ -18,9 +18,6 @@ export default {
     axios: {
       baseURL: axios.baseURL,
     },
-    recaptcha: {
-      siteKey: process.env.RECAPTCHA_SITE_KEY
-    },
     apiKey: process.env.API_KEY,
   },
   privateRuntimeConfig: {
@@ -31,7 +28,7 @@ export default {
     titleTemplate: `%s - ${process.env.npm_package_title}`,
     title: process.env.npm_package_titl,
     htmlAttrs: {
-      lang: 'ja',
+      lang: 'en',
     },
     meta: [
       { charset: 'utf-8' },
@@ -46,7 +43,7 @@ export default {
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
   plugins: [
-    { src: '~/plugins/composition-api'},
+    // { src: '~/plugins/composition-api'},
     { src: '~/plugins/components', mode: 'client' },
     { src: '~/plugins/axios' },
     { src: '~/plugins/filters' },
@@ -76,8 +73,8 @@ export default {
           font: false,
         },
         lang: {
-          locales: { ja },
-          current: 'ja',
+          locales: { en },
+          current: 'en',
         },
       },
     ],
@@ -88,6 +85,7 @@ export default {
     // https://go.nuxtjs.dev/axios
     'vue-api-queries/nuxt',
     '@nuxtjs/axios',
+    '@nuxtjs/auth-next',
     // https://go.nuxtjs.dev/content
     '@nuxt/content',
     '@nuxtjs/universal-storage',
@@ -96,9 +94,9 @@ export default {
     '@nuxtjs/recaptcha'
   ],
   i18n,
+  auth,
   axios,
   proxy,
-  auth,
   storage,
   waiting,
   vuetifyDialog,

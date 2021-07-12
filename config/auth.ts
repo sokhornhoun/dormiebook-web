@@ -19,9 +19,9 @@ export default {
   cookie: false,
   redirect: {
     login: '/login',
-    logout: '/',
+    logout: '/login',
     callback: '/login',
-    home: '/'
+    home: false
   },
-  plugins: [{ src: '../plugins/axios', ssr: false }]
+  rewriteRedirects: true,
 }

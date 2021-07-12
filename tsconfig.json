@@ -22,7 +22,8 @@
       "@nuxt/content",
       "@types/node",
       "vuetify-dialog",
-      "vue-waiting"
+      "vue-waiting",
+      "@nuxtjs/auth-next"
     ]
   },
   "exclude": ["node_modules", ".nuxt", "dist"]
