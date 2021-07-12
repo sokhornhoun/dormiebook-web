@@ -31,12 +31,12 @@
         <v-card-actions>
           <v-layout justify-center align-center>
             <v-btn
-              :disabled="$waiting.is('authentication.loading')"
+              :disabled="loading"
               class="ml-4"
               @click.prevent="authenticate"
             >
               <v-progress-circular
-                v-if="$waiting.is('authentication.loading')"
+                v-if="loading"
                 indeterminate
                 color="red"
                 size="20"
@@ -59,8 +59,8 @@ import Vue from 'vue'
       return {
         loading: false,
         form: {
-          identifier: '',
-          password: '',
+          identifier: 'Elliot',
+          password: 'MB@q1w2e3r4t5',
           token: ''
         }
       }
@@ -70,7 +70,7 @@ import Vue from 'vue'
         try {
           this.loading = true
           await this.$auth.loginWith('local', { data: this.form })
-          await this.$router.push(this.localePath({ name: 'users' }))
+          await this.$router.push(this.localePath({ name: 'dashboard' }))
         } catch (e) {
           /*const response: ErrorResponse = {}
           if (isValidJson(e.request.response)) {

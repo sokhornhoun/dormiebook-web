@@ -1,6 +1,6 @@
 import en from 'vuetify/src/locale/en'
 import config from './config'
-const { i18n, axios, proxy, auth, storage, waiting, vuetifyDialog, recaptcha } = config
+const { i18n, axios, auth, storage, waiting, vuetifyDialog, recaptcha } = config
 export default {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
   ssr: false,
@@ -8,7 +8,8 @@ export default {
   // Target: https://go.nuxtjs.dev/config-target
   target: 'static',
   router: {
-    base: process.env.ROUTE_BASE ? `/${process.env.ROUTE_BASE}/` : '',
+    // base: process.env.ROUTE_BASE ? `/${process.env.ROUTE_BASE}/` : '',
+    middleware: ['auth']
   },
   server: {
     port: process.env.PORT || 8000,
@@ -16,7 +17,7 @@ export default {
   },
   publicRuntimeConfig: {
     axios: {
-      baseURL: axios.baseURL,
+      baseURL: process.env.API_URL,
     },
     apiKey: process.env.API_KEY,
   },
@@ -96,7 +97,6 @@ export default {
   i18n,
   auth,
   axios,
-  proxy,
   storage,
   waiting,
   vuetifyDialog,

@@ -1,18 +1,16 @@
 export default {
   strategies: {
     local: {
+      token: {
+        property: 'data.token.accessToken',
+      },
+      user: {
+        property: 'data',
+      },
       endpoints: {
-        login: {
-          url: '/auth/login',
-          method: 'post',
-          propertyName: 'data.accessToken'
-        },
+        login: { url: '/auth/login', method: 'post' },
         logout: { url: '/auth/logout', method: 'post' },
-        user: {
-          url: '/auth/me',
-          method: 'get',
-          propertyName: 'data'
-        }
+        user: { url: '/auth/me', method: 'get' }
       }
     }
   },
