@@ -1,6 +1,6 @@
-import ja from 'vuetify/src/locale/ja'
+import en from 'vuetify/src/locale/en'
 import config from './config'
-const { i18n, axios, proxy, storage, waiting, vuetifyDialog } = config
+const { i18n, axios, auth, storage, waiting, vuetifyDialog, recaptcha } = config
 export default {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
   ssr: false,
@@ -9,6 +9,7 @@ export default {
   target: 'static',
   router: {
     base: process.env.ROUTE_BASE ? `/${process.env.ROUTE_BASE}/` : '',
+    middleware: ['auth']
   },
   server: {
     port: process.env.PORT || 8000,
@@ -28,7 +29,7 @@ export default {
     titleTemplate: `%s - ${process.env.npm_package_title}`,
     title: process.env.npm_package_titl,
     htmlAttrs: {
-      lang: 'ja',
+      lang: 'en',
     },
     meta: [
       { charset: 'utf-8' },
@@ -43,11 +44,13 @@ export default {
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
   plugins: [
+    // { src: '~/plugins/composition-api'},
     { src: '~/plugins/components', mode: 'client' },
     { src: '~/plugins/axios' },
     { src: '~/plugins/filters' },
     { src: '~/plugins/directives' },
     { src: '~/plugins/injects' },
+    { src: '~/plugins/notification'}
   ],
 
   // Auto import components: https://go.nuxtjs.dev/config-components
@@ -72,8 +75,8 @@ export default {
           font: false,
         },
         lang: {
-          locales: { ja },
-          current: 'ja',
+          locales: { en },
+          current: 'en',
         },
       },
     ],
@@ -84,18 +87,21 @@ export default {
     // https://go.nuxtjs.dev/axios
     'vue-api-queries/nuxt',
     '@nuxtjs/axios',
+    '@nuxtjs/auth-next',
     // https://go.nuxtjs.dev/content
     '@nuxt/content',
     '@nuxtjs/universal-storage',
     'vue-waiting/nuxt',
     'vuetify-dialog/nuxt',
+    '@nuxtjs/recaptcha'
   ],
   i18n,
+  auth,
   axios,
-  proxy,
   storage,
   waiting,
   vuetifyDialog,
+  recaptcha,
   // Content module configuration: https://go.nuxtjs.dev/config-content
   content: {},
 

@@ -18,7 +18,7 @@ export default function (ctx: Context) {
       Object.assign(config.headers, { common: {} })
     }
     config.headers.common.Accept = 'application/json'
-    config.headers.common['Accept-Language'] = app.i18n.locale || 'ja'
+    config.headers.common['Accept-Language'] = app.i18n.locale || 'en'
     config.headers.common['x-api-key'] = apiKey
   })
   $axios.onError((error: AxiosError) => {

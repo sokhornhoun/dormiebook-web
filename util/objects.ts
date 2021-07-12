@@ -1,3 +1,5 @@
+import { attempt, isError } from 'lodash'
+
 export interface ObjectType {
   [x: string]: any
 }
@@ -35,4 +37,11 @@ export function flatten(obj: ObjectType) {
     recurse(obj)
   }
   return flattened
+}
+export function parseLodash(str = '') {
+  return attempt(JSON.parse.bind(null, str)) || {}
+}
+
+export function isValidJson(str = '') {
+  return !isError(parseLodash(str))
 }
