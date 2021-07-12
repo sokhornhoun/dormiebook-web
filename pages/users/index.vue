@@ -5,6 +5,21 @@
       <v-spacer />
     </div>
     <v-divider />
+    <v-data-table
+      :headers="headers"
+      :items="users"
+      :options.sync="options"
+      :server-items-length="pagination.total"
+      :page="pagination.page"
+      :items-per-page="pagination.limit"
+      :footer-props="{
+        itemsPerPageOptions: [30, 50, 100, -1]
+      }"
+      fixed-header
+      height="calc(100vh - 350px)"
+      calculate-widths
+      loading-text="Loading..."
+    ></v-data-table>
   </v-sheet>
 </template>
 
@@ -13,6 +28,20 @@ import Vue from 'vue'
 import { Context } from '@nuxt/types'
 
 export default Vue.extend({
+  name: 'Users',
+  data() {
+    return {
+      headers: [
+        { text: 'User ID', value: 'id' },
+        { text: 'E-mail', value: 'email' },
+        { text: 'Username', value: 'username' },
+        { text: 'Nickname', value: 'nickname' },
+        { text: 'PaidDorm', value: 'points' },
+        { text: 'FreeDorm', value: 'freePoints' },
+      ],
+      options: {}
+    }
+  },
   fetch(ctx: Context): Promise<void> | void {
     ctx.store.dispatch('user/all', {
       fn: (proxy: any) => {
@@ -27,6 +56,9 @@ export default Vue.extend({
   computed: {
     users() {
       return this.$store.getters['user/all']
+    },
+    pagination() {
+      return this.$store.getters['user/pagination']
     }
   }
 })
