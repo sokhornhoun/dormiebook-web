@@ -20,6 +20,9 @@ export default {
       baseURL: axios.baseURL,
     },
     apiKey: process.env.API_KEY,
+    recaptcha: {
+      siteKey: process.env.RECAPTCHA_SITE_KEY
+    }
   },
   privateRuntimeConfig: {
     apiKey: process.env.API_KEY,

@@ -23,7 +23,8 @@
       "@types/node",
       "vuetify-dialog",
       "vue-waiting",
-      "@nuxtjs/auth-next"
+      "@nuxtjs/auth-next",
+      "@nuxtjs/recaptcha"
     ]
   },
   "exclude": ["node_modules", ".nuxt", "dist"]
