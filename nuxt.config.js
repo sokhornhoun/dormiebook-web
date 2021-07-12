@@ -8,7 +8,7 @@ export default {
   // Target: https://go.nuxtjs.dev/config-target
   target: 'static',
   router: {
-    // base: process.env.ROUTE_BASE ? `/${process.env.ROUTE_BASE}/` : '',
+    base: process.env.ROUTE_BASE ? `/${process.env.ROUTE_BASE}/` : '',
     middleware: ['auth']
   },
   server: {
