@@ -65,7 +65,7 @@ export default {
   methods: {
     async logout() {
       await this.$auth.logout()
-      await this.$router.replace(this.localePath({ name: 'login' }))
+      await this.$router.push(this.localePath({ name: 'login' }))
     }
   }
 }

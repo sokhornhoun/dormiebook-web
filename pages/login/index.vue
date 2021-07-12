@@ -53,6 +53,7 @@
 
 <script lang="ts">
 import Vue from 'vue'
+import { isValidJson, notifyError, notifyException, parseLodash } from '~/util'
   export default Vue.extend({
     layout: 'empty',
     data () {
@@ -72,19 +73,18 @@ import Vue from 'vue'
           await this.$auth.loginWith('local', { data: this.form })
           await this.$router.push(this.localePath({ name: 'dashboard' }))
         } catch (e) {
-          /*const response: ErrorResponse = {}
+          const response: any = {}
           if (isValidJson(e.request.response)) {
             Object.assign(response, parseLodash(e.request.response))
             if (response && response.errors) {
               this.$errors.fill(response.errors)
             }
           }
-          if (e.request.status === HttpStatusCode.BAD_REQUEST) {
+          if (e.request.status === 400) {
             notifyError({ text: this.$t('error.login') })
             return
           }
-          notifyException(e)*/
-          console.log(e)
+          notifyException(e)
         } finally {
           this.loading = false
         }

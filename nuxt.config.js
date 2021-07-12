@@ -50,6 +50,7 @@ export default {
     { src: '~/plugins/filters' },
     { src: '~/plugins/directives' },
     { src: '~/plugins/injects' },
+    { src: '~/plugins/notification'}
   ],
 
   // Auto import components: https://go.nuxtjs.dev/config-components
