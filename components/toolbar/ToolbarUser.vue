@@ -62,6 +62,9 @@ export default {
       menu: config.toolbar.user,
     }
   },
+  mounted() {
+    console.log(config.toolbar.user)
+  },
   methods: {
     async logout() {
       await this.$auth.logout()
