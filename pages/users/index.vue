@@ -12,8 +12,15 @@
       :server-items-length="pagination.total"
       :page="pagination.page"
       :items-per-page="pagination.limit"
+      class="elevation-1"
       :footer-props="{
-        itemsPerPageOptions: [30, 50, 100, -1]
+        // showFirstLastPage: true,
+        pagination: pagination,
+        itemsPerPageOptions: [30, 50, 100, -1],
+        itemsPerPageText: 'Rows per page',
+        disablePagination: this.$errors.processing,
+        disableItemsPerPage: this.$errors.processing,
+        itemsPerPageAllText: 'All'
       }"
       fixed-header
       height="calc(100vh - 350px)"
@@ -31,6 +38,8 @@ export default Vue.extend({
   name: 'Users',
   data() {
     return {
+      page: 1,
+      limit: 30,
       headers: [
         { text: 'User ID', value: 'id' },
         { text: 'E-mail', value: 'email' },
@@ -59,6 +68,32 @@ export default Vue.extend({
     },
     pagination() {
       return this.$store.getters['user/pagination']
+    }
+  },
+  watch: {
+    options: {
+      handler(this: any, options) {
+        const { page, itemsPerPage} = options
+        if (this.limit === itemsPerPage && this.page === page)
+          return
+        this.limit = itemsPerPage
+        this.page = page
+        this.fetchUsers()
+      },
+      deep: true,
+    },
+  },
+  methods: {
+    async fetchUsers() {
+      await this.$store.dispatch('user/all', {
+        fn: (proxy: any) => {
+          proxy
+            .setParameters({
+              page: this.page,
+              limit: this.limit
+            })
+        }
+      })
     }
   }
 })
