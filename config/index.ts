@@ -12,6 +12,7 @@ import storage from './storage'
 import waiting from './waiting'
 import vuetifyDialog from './dialog'
 import i18n from './i18n'
+import auth from './auth'
 export default {
   // product display information
   product: {
@@ -45,6 +46,7 @@ export default {
   i18n,
   axios,
   proxy,
+  auth,
   storage,
   waiting,
   vuetifyDialog,

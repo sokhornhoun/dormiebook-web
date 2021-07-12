@@ -1,6 +1,6 @@
 import ja from 'vuetify/src/locale/ja'
 import config from './config'
-const { i18n, axios, proxy, storage, waiting, vuetifyDialog } = config
+const { i18n, axios, proxy, auth, storage, waiting, vuetifyDialog } = config
 export default {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
   ssr: false,
@@ -43,6 +43,7 @@ export default {
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
   plugins: [
+    { src: '~/plugins/composition-api'},
     { src: '~/plugins/components', mode: 'client' },
     { src: '~/plugins/axios' },
     { src: '~/plugins/filters' },
@@ -93,6 +94,7 @@ export default {
   i18n,
   axios,
   proxy,
+  auth,
   storage,
   waiting,
   vuetifyDialog,
