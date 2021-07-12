@@ -26,6 +26,7 @@
               autocomplete="off"
               :error-messages="$errors.first('password')"
             />
+            <recaptcha />
           </v-form>
         </v-card-text>
         <v-card-actions>
@@ -70,6 +71,7 @@ import { isValidJson, notifyError, notifyException, parseLodash } from '~/util'
       async authenticate() {
         try {
           this.loading = true
+          this.form.token = await this.$recaptcha.getResponse()
           await this.$auth.loginWith('local', { data: this.form })
           await this.$router.push(this.localePath({ name: 'dashboard' }))
         } catch (e) {
