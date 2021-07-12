@@ -17,7 +17,7 @@ export default {
   },
   publicRuntimeConfig: {
     axios: {
-      baseURL: process.env.API_URL,
+      baseURL: axios.baseURL,
     },
     apiKey: process.env.API_KEY,
   },
