@@ -54,7 +54,7 @@
 <script lang="ts">
 import Vue from 'vue'
 import { isValidJson, notifyError, notifyException, parseLodash } from '~/util'
-  export default Vue.extend({
+export default Vue.extend({
     layout: 'empty',
     data () {
       return {
@@ -90,5 +90,5 @@ import { isValidJson, notifyError, notifyException, parseLodash } from '~/util'
         }
       }
     }
-  })
+})
 </script>

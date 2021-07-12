@@ -5,7 +5,7 @@ const validator = Validator
 const UNPROCESSABLE_ENTITY = 422
 class BaseService extends BaseProxy {
   constructor(endpoint: string, parameters?: any | any[]) {
-    super(`admin/${endpoint}`, parameters)
+    super(endpoint, parameters)
   }
 
   submit(requestType: Method, url: string, form?: any): Promise<any> {
