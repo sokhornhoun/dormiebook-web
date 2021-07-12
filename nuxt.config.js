@@ -1,6 +1,6 @@
 import ja from 'vuetify/src/locale/ja'
 import config from './config'
-const { i18n, axios, proxy, auth, storage, waiting, vuetifyDialog } = config
+const { i18n, axios, proxy, auth, storage, waiting, vuetifyDialog, recaptcha } = config
 export default {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
   ssr: false,
@@ -17,6 +17,9 @@ export default {
   publicRuntimeConfig: {
     axios: {
       baseURL: axios.baseURL,
+    },
+    recaptcha: {
+      siteKey: process.env.RECAPTCHA_SITE_KEY
     },
     apiKey: process.env.API_KEY,
   },
@@ -90,6 +93,7 @@ export default {
     '@nuxtjs/universal-storage',
     'vue-waiting/nuxt',
     'vuetify-dialog/nuxt',
+    '@nuxtjs/recaptcha'
   ],
   i18n,
   axios,
@@ -98,6 +102,7 @@ export default {
   storage,
   waiting,
   vuetifyDialog,
+  recaptcha,
   // Content module configuration: https://go.nuxtjs.dev/config-content
   content: {},
 

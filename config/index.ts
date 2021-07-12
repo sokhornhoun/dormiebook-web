@@ -13,6 +13,7 @@ import waiting from './waiting'
 import vuetifyDialog from './dialog'
 import i18n from './i18n'
 import auth from './auth'
+import recaptcha from './recaptcha'
 export default {
   // product display information
   product: {
@@ -50,4 +51,5 @@ export default {
   storage,
   waiting,
   vuetifyDialog,
+  recaptcha
 }

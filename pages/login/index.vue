@@ -26,7 +26,6 @@
               autocomplete="off"
               :error-messages="$errors.first('password')"
             />
-            <recaptcha />
           </v-form>
         </v-card-text>
         <v-card-actions>
@@ -55,6 +54,7 @@
 <script lang="ts">
 import Vue from 'vue'
   export default Vue.extend({
+    layout: 'empty',
     data () {
       return {
         loading: false,
@@ -68,7 +68,6 @@ import Vue from 'vue'
     methods: {
       async authenticate() {
         try {
-          this.form.token = '' // await this.$recaptcha.getResponse()
           const success = await this.$store.dispatch('system/authentication', {
             data: this.form
           })
