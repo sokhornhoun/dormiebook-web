@@ -1,5 +1,6 @@
 import { UserService } from '~/services'
-import { ALL } from '~/util/vuex/mutation-types'
+import { ALL, DETAIL } from '~/util/vuex/mutation-types'
+import { notifyException } from '~/util'
 
 const userService = new UserService()
 
@@ -13,7 +14,16 @@ const all = async ({ commit }: any, param: any) => {
     commit(ALL, { items: resp.data.items, pagination: resp.data.pagination })
   } catch (e) {}
 }
+const detail = async ({ commit }: any, id: number) => {
+  try {
+    const user = await userService.find(id)
+    commit(DETAIL, user)
+  } catch (e) {
+    notifyException(e)
+  }
+}
 
 export default {
-  all
+  all,
+  detail
 }
