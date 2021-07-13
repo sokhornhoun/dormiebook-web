@@ -13,7 +13,7 @@ export default {
         },
         {
           icon: 'mdi-file-outline',
-          key: 'menu.survey',
+          key: 'menu.users',
           text: 'Users',
           link: '/users',
         },

@@ -1,6 +1,6 @@
 export const menu = {
   dashboard: 'Dashboard',
-  survey: 'Survey',
+  users: 'Users',
   search: 'Search (press "ctrl + /" to focus)',
   logout: 'Logout',
   profile: 'Profile',
