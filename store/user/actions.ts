@@ -16,8 +16,8 @@ const all = async ({ commit }: any, param: any) => {
 }
 const detail = async ({ commit }: any, id: number) => {
   try {
-    const user = await userService.find(id)
-    commit(DETAIL, user)
+    const { data } = await userService.find(id)
+    commit(DETAIL, data)
   } catch (e) {
     notifyException(e)
   }
