@@ -14,19 +14,34 @@
       :items-per-page="pagination.limit"
       class="elevation-1"
       :footer-props="{
-        // showFirstLastPage: true,
         pagination: pagination,
         itemsPerPageOptions: [30, 50, 100, -1],
         itemsPerPageText: 'Rows per page',
         disablePagination: this.$errors.processing,
         disableItemsPerPage: this.$errors.processing,
-        itemsPerPageAllText: 'All'
+        itemsPerPageAllText: 'All',
       }"
       fixed-header
       height="calc(100vh - 350px)"
       calculate-widths
       loading-text="Loading..."
-    ></v-data-table>
+    >
+      <template #[`item.action`]="{ item }">
+        <v-row class="my-auto d-flex flex-nowrap">
+          <nuxt-link
+            class="px-1 text-decoration-none"
+            :to="
+              localePath({
+                name: 'users-id',
+                params: { id: item.id },
+              })
+            "
+          >
+            <v-icon size="18">mdi-eye</v-icon>
+          </nuxt-link>
+        </v-row>
+      </template>
+    </v-data-table>
   </v-sheet>
 </template>
 
@@ -47,6 +62,13 @@ export default Vue.extend({
         { text: 'Nickname', value: 'nickname' },
         { text: 'PaidDorm', value: 'points' },
         { text: 'FreeDorm', value: 'freePoints' },
+        {
+          text: 'Actions',
+          sortable: false,
+          value: 'action',
+          class: 'text-no-wrap',
+          width: '6%',
+        }
       ],
       options: {}
     }
