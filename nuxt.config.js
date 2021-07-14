@@ -9,7 +9,7 @@ export default {
   target: 'static',
   router: {
     base: process.env.ROUTE_BASE ? `/${process.env.ROUTE_BASE}/` : '',
-    middleware: ['auth']
+    middleware: ['auth'],
   },
   server: {
     port: process.env.PORT || 8000,
@@ -21,8 +21,8 @@ export default {
     },
     apiKey: process.env.API_KEY,
     recaptcha: {
-      siteKey: process.env.RECAPTCHA_SITE_KEY
-    }
+      siteKey: process.env.RECAPTCHA_SITE_KEY,
+    },
   },
   privateRuntimeConfig: {
     apiKey: process.env.API_KEY,
@@ -53,7 +53,7 @@ export default {
     { src: '~/plugins/filters' },
     { src: '~/plugins/directives' },
     { src: '~/plugins/injects' },
-    { src: '~/plugins/notification'}
+    { src: '~/plugins/notification' },
   ],
 
   // Auto import components: https://go.nuxtjs.dev/config-components
@@ -96,7 +96,7 @@ export default {
     '@nuxtjs/universal-storage',
     'vue-waiting/nuxt',
     'vuetify-dialog/nuxt',
-    '@nuxtjs/recaptcha'
+    '@nuxtjs/recaptcha',
   ],
   i18n,
   auth,

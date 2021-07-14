@@ -56,41 +56,41 @@
 import Vue from 'vue'
 import { isValidJson, notifyError, notifyException, parseLodash } from '~/util'
 export default Vue.extend({
-    layout: 'empty',
-    data () {
-      return {
-        loading: false,
-        form: {
-          identifier: '',
-          password: '',
-          token: ''
+  layout: 'empty',
+  data() {
+    return {
+      loading: false,
+      form: {
+        identifier: '',
+        password: '',
+        token: '',
+      },
+    }
+  },
+  methods: {
+    async authenticate() {
+      try {
+        this.loading = true
+        this.form.token = await this.$recaptcha.getResponse()
+        await this.$auth.loginWith('local', { data: this.form })
+        await this.$router.push(this.localePath({ name: 'dashboard' }))
+      } catch (e) {
+        const response: any = {}
+        if (isValidJson(e.request.response)) {
+          Object.assign(response, parseLodash(e.request.response))
+          if (response && response.errors) {
+            this.$errors.fill(response.errors)
+          }
         }
+        if (e.request.status === 400) {
+          notifyError({ text: this.$t('error.login') })
+          return
+        }
+        notifyException(e)
+      } finally {
+        this.loading = false
       }
     },
-    methods: {
-      async authenticate() {
-        try {
-          this.loading = true
-          this.form.token = await this.$recaptcha.getResponse()
-          await this.$auth.loginWith('local', { data: this.form })
-          await this.$router.push(this.localePath({ name: 'dashboard' }))
-        } catch (e) {
-          const response: any = {}
-          if (isValidJson(e.request.response)) {
-            Object.assign(response, parseLodash(e.request.response))
-            if (response && response.errors) {
-              this.$errors.fill(response.errors)
-            }
-          }
-          if (e.request.status === 400) {
-            notifyError({ text: this.$t('error.login') })
-            return
-          }
-          notifyException(e)
-        } finally {
-          this.loading = false
-        }
-      }
-    }
+  },
 })
 </script>

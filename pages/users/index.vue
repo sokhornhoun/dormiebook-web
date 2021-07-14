@@ -20,7 +20,7 @@
         itemsPerPageText: 'Rows per page',
         disablePagination: this.$errors.processing,
         disableItemsPerPage: this.$errors.processing,
-        itemsPerPageAllText: 'All'
+        itemsPerPageAllText: 'All',
       }"
       fixed-header
       height="calc(100vh - 350px)"
@@ -48,18 +48,14 @@ export default Vue.extend({
         { text: 'PaidDorm', value: 'points' },
         { text: 'FreeDorm', value: 'freePoints' },
       ],
-      options: {}
+      options: {},
     }
   },
   fetch(ctx: Context): Promise<void> | void {
     ctx.store.dispatch('user/all', {
       fn: (proxy: any) => {
-        proxy
-          .setParameters({
-            page: 1,
-            limit: 30
-          })
-      }
+        proxy.setParameters({ page: 1, limit: 30 })
+      },
     })
   },
   computed: {
@@ -68,14 +64,15 @@ export default Vue.extend({
     },
     pagination() {
       return this.$store.getters['user/pagination']
-    }
+    },
   },
   watch: {
     options: {
-      handler(this: any, options) {
-        const { page, itemsPerPage} = options
-        if (this.limit === itemsPerPage && this.page === page)
+      handler(this: any, options: any) {
+        const { page, itemsPerPage } = options
+        if (this.limit === itemsPerPage && this.page === page) {
           return
+        }
         this.limit = itemsPerPage
         this.page = page
         this.fetchUsers()
@@ -87,14 +84,10 @@ export default Vue.extend({
     async fetchUsers() {
       await this.$store.dispatch('user/all', {
         fn: (proxy: any) => {
-          proxy
-            .setParameters({
-              page: this.page,
-              limit: this.limit
-            })
-        }
+          proxy.setParameters({ page: this.page, limit: this.limit })
+        },
       })
-    }
-  }
+    },
+  },
 })
 </script>
