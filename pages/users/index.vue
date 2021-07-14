@@ -68,7 +68,7 @@ export default Vue.extend({
           value: 'action',
           class: 'text-no-wrap',
           width: '6%',
-        }
+        },
       ],
       options: {},
     }
