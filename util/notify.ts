@@ -25,7 +25,7 @@ function notify(data: any): void {
 
 export function notifyException(
   error: any | Error,
-  fallbackTextLangPath?: string,
+  fallbackTextLangPath?: string
 ): void {
   const { response = null, message } = error || {}
 

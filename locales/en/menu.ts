@@ -4,4 +4,5 @@ export const menu = {
   search: 'Search (press "ctrl + /" to focus)',
   logout: 'Logout',
   profile: 'Profile',
+  news: 'News',
 }
