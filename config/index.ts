@@ -51,5 +51,5 @@ export default {
   storage,
   waiting,
   vuetifyDialog,
-  recaptcha
+  recaptcha,
 }

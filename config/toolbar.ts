@@ -19,4 +19,14 @@ export default {
       link: '/users/edit',
     },
   ],
+
+  // new dropdown menu
+  news: [
+    {
+      icon: 'mdi-account-box-outline',
+      key: 'menu.profile',
+      text: 'Profile',
+      link: '/users/edit',
+    },
+  ],
 }

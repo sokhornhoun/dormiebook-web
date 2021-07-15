@@ -17,6 +17,12 @@ export default {
           text: 'Users',
           link: '/users',
         },
+        {
+          icon: 'mdi-file-outline',
+          key: 'menu.news',
+          text: 'News',
+          link: '/news',
+        },
       ],
     },
   ],

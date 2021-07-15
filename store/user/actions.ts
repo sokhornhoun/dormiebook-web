@@ -25,5 +25,5 @@ const detail = async ({ commit }: any, id: number) => {
 
 export default {
   all,
-  detail
+  detail,
 }

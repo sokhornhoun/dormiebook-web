@@ -17,7 +17,7 @@ export default {
   },
   publicRuntimeConfig: {
     axios: {
-      baseURL: axios.baseURL,
+      baseURL: process.env.PROXY === 'true' ? '/api' : process.env.API_URL,
     },
     apiKey: process.env.API_KEY,
     recaptcha: {
