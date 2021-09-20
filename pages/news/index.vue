@@ -1,10 +1,22 @@
 <template>
-  <v-sheet tile elevation="2">
-    <div class="d-flex px-2 pt-2 mb-2">
-      <div class="display-1">News</div>
+  <v-card>
+    <v-card-title>
+      News
       <v-spacer />
-    </div>
-    <v-divider />
+      <v-btn
+        :to="localePath({ name: 'news-create' })"
+        class="mx-2"
+        fab
+        small
+        dark
+        color="indigo"
+      >
+        <v-icon dark> mdi-plus </v-icon>
+      </v-btn>
+    </v-card-title>
+    <v-card-text>
+      <user-search />
+    </v-card-text>
     <v-data-table
       :headers="headers"
       :items="news"
@@ -12,18 +24,10 @@
       :server-items-length="pagination.total"
       :page="pagination.page"
       :items-per-page="pagination.limit"
-      class="elevation-1"
+      class="v-data-table elevation-1"
       :footer-props="{
-        pagination: pagination,
         itemsPerPageOptions: [30, 50, 100, -1],
-        itemsPerPageText: 'Rows per page',
-        disablePagination: this.$errors.processing,
-        disableItemsPerPage: this.$errors.processing,
-        itemsPerPageAllText: 'All',
       }"
-      fixed-header
-      height="calc(100vh - 350px)"
-      calculate-widths
       loading-text="Loading..."
     >
       <template #[`item.id`]="{ item }">
@@ -32,7 +36,7 @@
         </span>
       </template>
       <template #[`item.tags`]="{ item }">
-        <v-chip v-for="tags in item.tags" :key="tags" color="primary">
+        <v-chip v-for="(tags, index) in item.tags" :key="index" color="primary">
           {{ tags.name }}
         </v-chip>
       </template>
@@ -43,22 +47,10 @@
         <v-icon v-if="item.isDraft" light> mdi-email-open </v-icon>
       </template>
       <template #[`item.action`]="{ item }">
-        <v-row class="my-auto d-flex flex-nowrap">
-          <nuxt-link
-            class="px-1 text-decoration-none"
-            :to="
-              localePath({
-                name: 'news-id',
-                params: { id: item.id },
-              })
-            "
-          >
-            <v-icon size="18">mdi-eye</v-icon>
-          </nuxt-link>
-        </v-row>
+        <v-icon color="error" left> mdi-delete </v-icon>
       </template>
     </v-data-table>
-  </v-sheet>
+  </v-card>
 </template>
 
 <script lang="ts">
