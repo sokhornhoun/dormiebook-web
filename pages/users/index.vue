@@ -1,48 +1,42 @@
 <template>
-  <v-sheet tile elevation="2">
-    <div class="d-flex px-2 pt-2 mb-2">
-      <div class="display-1">List Users</div>
+  <v-card>
+    <v-card-title>
+      Users
       <v-spacer />
-    </div>
+      <v-btn
+        :to="localePath({ name: 'user-create' })"
+        class="mx-2"
+        fab
+        small
+        dark
+        color="indigo"
+      >
+        <v-icon dark> mdi-plus </v-icon>
+      </v-btn>
+    </v-card-title>
     <v-divider />
     <v-data-table
       :headers="headers"
       :items="users"
-      :options.sync="options"
       :server-items-length="pagination.total"
-      :page="pagination.page"
-      :items-per-page="pagination.limit"
-      class="elevation-1"
+      :items-per-page.sync="limit"
+      :page.sync="currentPage"
+      :options.sync="options"
       :footer-props="{
-        pagination: pagination,
         itemsPerPageOptions: [30, 50, 100, -1],
-        itemsPerPageText: 'Rows per page',
-        disablePagination: this.$errors.processing,
-        disableItemsPerPage: this.$errors.processing,
-        itemsPerPageAllText: 'All',
       }"
-      fixed-header
-      height="calc(100vh - 350px)"
-      calculate-widths
+      :loading="recordLoading"
       loading-text="Loading..."
+      class="v-data-table elevation-1"
     >
+      <template #[`item.id`]="{ item }">
+        <a @click="showItem(item.id)">{{ item.id }}</a>
+      </template>
       <template #[`item.action`]="{ item }">
-        <v-row class="my-auto d-flex flex-nowrap">
-          <nuxt-link
-            class="px-1 text-decoration-none"
-            :to="
-              localePath({
-                name: 'users-id',
-                params: { id: item.id },
-              })
-            "
-          >
-            <v-icon size="18">mdi-eye</v-icon>
-          </nuxt-link>
-        </v-row>
+        <v-icon color="error" left> mdi-delete </v-icon>
       </template>
     </v-data-table>
-  </v-sheet>
+  </v-card>
 </template>
 
 <script lang="ts">
@@ -109,6 +103,9 @@ export default Vue.extend({
           proxy.setParameters({ page: this.page, limit: this.limit })
         },
       })
+    },
+    showItem(id: any) {
+      this.$router.push(this.localePath({ name: 'users-id', params: { id } }))
     },
   },
 })

@@ -73,7 +73,7 @@ export default Vue.extend({
         this.loading = true
         this.form.token = await this.$recaptcha.getResponse()
         await this.$auth.loginWith('local', { data: this.form })
-        await this.$router.push(this.localePath({ name: 'dashboard' }))
+        await this.$router.push(this.localePath({ name: 'users' }))
       } catch (e) {
         const response: any = {}
         if (isValidJson(e.request.response)) {
