@@ -32,13 +32,8 @@
       <template #[`item.id`]="{ item }">
         <a @click="showItem(item.id)">{{ item.id }}</a>
       </template>
-      <template v-slot:[`item.action`]="{ item }">
-        <v-icon
-          color="error"
-          left
-        >
-          mdi-delete
-        </v-icon>
+      <template #[`item.action`]="{ item }">
+        <v-icon color="error" left> mdi-delete </v-icon>
       </template>
     </v-data-table>
   </v-card>

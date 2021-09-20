@@ -31,9 +31,9 @@
       loading-text="Loading..."
     >
       <template #[`item.id`]="{ item }">
-        <span style="cursor: pointer" @click="showItem(item.id)">
+        <a @click="showItem(item.id)">
           {{ item.id }}
-        </span>
+        </a>
       </template>
       <template #[`item.tags`]="{ item }">
         <v-chip v-for="(tags, index) in item.tags" :key="index" color="primary">

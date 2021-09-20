@@ -61,7 +61,7 @@ export default {
       items: [
         {
           icon: 'mdi-account',
-          title: 'User',
+          title: 'Users',
           to: '/users',
         },
         {
