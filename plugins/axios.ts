@@ -17,7 +17,7 @@ export default function (ctx: Context) {
     if (isUndefined(config.headers.common)) {
       Object.assign(config.headers, { common: {} })
     }
-    config.headers.common.Accept = 'application/json'
+    config.headers.common.Accept = 'application/json;api.v=1'
     config.headers.common['Accept-Language'] = app.i18n.locale || 'en'
     config.headers.common['x-api-key'] = apiKey
   })
