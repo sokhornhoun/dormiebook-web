@@ -20,6 +20,7 @@ export default function (ctx: Context) {
     config.headers.common.Accept = 'application/json;api.v=1'
     config.headers.common['Accept-Language'] = app.i18n.locale || 'en'
     config.headers.common['x-api-key'] = apiKey
+    config.headers.common.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
   })
   $axios.onError((error: AxiosError) => {
     const { response } = error
