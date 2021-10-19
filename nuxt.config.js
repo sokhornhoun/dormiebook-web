@@ -1,5 +1,5 @@
 import config from './config'
-const { i18n, axios, auth, storage, waiting, recaptcha } = config
+const { i18n, axios, auth, storage, waiting, recaptcha, googleFonts } = config
 export default {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
   ssr: false,
@@ -74,6 +74,7 @@ export default {
     '@nuxtjs/stylelint-module',
     'nuxt-i18n',
     '@nuxtjs/date-fns',
+    '@nuxtjs/google-fonts',
   ],
 
   // Modules: https://go.nuxtjs.dev/config-modules
@@ -94,6 +95,7 @@ export default {
   storage,
   waiting,
   recaptcha,
+  googleFonts,
 
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {},

@@ -13,6 +13,7 @@ import waiting from './waiting'
 import i18n from './i18n'
 import auth from './auth'
 import recaptcha from './recaptcha'
+import googleFonts from './googleFonts'
 export default {
   // product display information
   product: {
@@ -50,4 +51,5 @@ export default {
   storage,
   waiting,
   recaptcha,
+  googleFonts
 }
