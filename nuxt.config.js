@@ -1,6 +1,5 @@
-import en from 'vuetify/src/locale/en'
 import config from './config'
-const { i18n, axios, auth, storage, waiting, vuetifyDialog, recaptcha } = config
+const { i18n, axios, auth, storage, waiting, recaptcha } = config
 export default {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
   ssr: false,
@@ -67,22 +66,6 @@ export default {
     '@nuxtjs/stylelint-module',
     'nuxt-i18n',
     '@nuxtjs/date-fns',
-    // https://go.nuxtjs.dev/vuetify
-    [
-      '@nuxtjs/vuetify',
-      {
-        customVariables: ['~/assets/scss/vuetify/variables/_index.scss'],
-        optionsPath: '~/configs/vuetify.ts',
-        treeShake: true,
-        defaultAssets: {
-          font: false,
-        },
-        lang: {
-          locales: { en },
-          current: 'en',
-        },
-      },
-    ],
   ],
 
   // Modules: https://go.nuxtjs.dev/config-modules
@@ -92,10 +75,8 @@ export default {
     '@nuxtjs/axios',
     '@nuxtjs/auth-next',
     // https://go.nuxtjs.dev/content
-    '@nuxt/content',
     '@nuxtjs/universal-storage',
     'vue-waiting/nuxt',
-    'vuetify-dialog/nuxt',
     '@nuxtjs/recaptcha',
   ],
   i18n,
@@ -103,10 +84,7 @@ export default {
   axios,
   storage,
   waiting,
-  vuetifyDialog,
   recaptcha,
-  // Content module configuration: https://go.nuxtjs.dev/config-content
-  content: {},
 
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {},
