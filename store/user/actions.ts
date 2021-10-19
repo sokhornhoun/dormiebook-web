@@ -1,6 +1,6 @@
 import { UserService } from '~/services'
 import { ALL, DETAIL } from '~/util/vuex/mutation-types'
-import { notifyException } from '~/util'
+import { notifyException, notifySuccess } from '~/util'
 
 const userService = new UserService()
 
@@ -23,7 +23,62 @@ const detail = async ({ commit }: any, id: string) => {
   }
 }
 
+const create = async ({ dispatch }: any, payload: any) => {
+  const { waitType = 'loading', data } = payload
+  userService.removeParameters(['page', 'limit'])
+  try {
+    await dispatch('waiting/start', `create.${waitType}`, {
+      root: true,
+    })
+    const resp = await userService.submit(
+      'post',
+      `${userService.endpoint}/signup/email`,
+      data
+    )
+    if (resp.success) {
+      notifySuccess({ text: resp.message })
+    }
+    return resp
+  } catch (e) {
+    if (e.request.status !== 422) {
+      notifyException(e)
+    }
+  } finally {
+    await dispatch('waiting/end', `create.${waitType}`, {
+      root: true,
+    })
+  }
+}
+
+const setPassword = async ({ dispatch }: any, payload: any) => {
+  const { waitType = 'loading', data } = payload
+  userService.removeParameters(['page', 'limit'])
+  try {
+    await dispatch('waiting/start', `create.${waitType}`, {
+      root: true,
+    })
+    const resp = await userService.submit(
+      'post',
+      `${userService.endpoint}/signup/pass`,
+      data
+    )
+    if (resp.success) {
+      notifySuccess({ text: resp.message })
+    }
+    return resp
+  } catch (e) {
+    if (e.request.status !== 422) {
+      notifyException(e)
+    }
+  } finally {
+    await dispatch('waiting/end', `create.${waitType}`, {
+      root: true,
+    })
+  }
+}
 export default {
   all,
   detail,
+  create,
+  setPassword,
 }
