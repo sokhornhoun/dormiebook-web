@@ -10,7 +10,6 @@ export default function (ctx: Context) {
   const {
     app,
     $axios,
-    $dialog,
     $config: { apiKey },
   } = ctx
   $axios.onRequest((config: AxiosRequestConfig) => {
@@ -21,20 +20,5 @@ export default function (ctx: Context) {
     config.headers.common['Accept-Language'] = app.i18n.locale || 'en'
     config.headers.common['x-api-key'] = apiKey
     config.headers.common.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
-  })
-  $axios.onError((error: AxiosError) => {
-    const { response } = error
-    const code = response && response.status
-    if (code !== 422) {
-      $dialog.notify
-        .error(
-          get(
-            error?.response?.data,
-            'error',
-            app.i18n.t('error.unexpectedError')
-          )
-        )
-        .then(() => {})
-    }
   })
 }

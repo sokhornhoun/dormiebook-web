@@ -1,5 +1,4 @@
 // import Vue from 'vue'
-export * from './animate'
 export * from './clipboard'
 export * from './vue-shortkey'
 export * from './vuelidate'

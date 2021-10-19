@@ -8,7 +8,7 @@ export default {
   target: 'static',
   router: {
     base: process.env.ROUTE_BASE ? `/${process.env.ROUTE_BASE}/` : '',
-    middleware: ['auth'],
+    // middleware: ['auth'],
   },
   server: {
     port: process.env.PORT || 8000,
@@ -39,10 +39,18 @@ export default {
       { hid: 'description', name: 'description', content: '' },
     ],
     link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
+    script: [
+      {
+        src: "/js/libraries.js",
+      },
+      {
+        src: '/js/scripts.js',
+      },
+    ]
   },
 
   // Global CSS: https://go.nuxtjs.dev/config-css
-  css: ['~/assets/scss/theme.scss'],
+  css: ['~/assets/css/styles.css'],
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
   plugins: [
