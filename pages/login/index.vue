@@ -30,6 +30,7 @@
         <div class="c-form__item"><recaptcha /></div>
         <div class="c-form__submit__outer">
           <button class="c-form__submit c-button" type="submit">
+            <template v-if="authLoading"> <b-spinner small /> </template>
             ログイン
           </button>
         </div>
@@ -50,6 +51,7 @@
 
 <script lang="ts">
 import Vue from 'vue'
+import { mapWaitingGetters } from 'vue-waiting'
 import { notifyError } from '~/util'
 export default Vue.extend({
   name: 'Login',
@@ -61,6 +63,11 @@ export default Vue.extend({
         token: '',
       },
     }
+  },
+  computed: {
+    ...mapWaitingGetters({
+      authLoading: ['authentication.loading'],
+    }),
   },
   methods: {
     async authenticate() {
