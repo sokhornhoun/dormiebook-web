@@ -2,9 +2,9 @@
   <main class="l-main">
     <section class="l-container--single">
       <form class="c-form" @submit.prevent="authenticate">
-        <h1 class="c-heading--lv1">ログイン</h1>
+        <h1 class="c-heading--lv1">{{ $t('label.login.login') }}</h1>
         <div class="c-form__item">
-          <div class="c-form__title">ユーザーネーム</div>
+          <div class="c-form__title">{{ $t('label.login.identifier') }}</div>
           <div class="c-form__body">
             <input
               v-model="form.identifier"
@@ -16,7 +16,7 @@
           </div>
         </div>
         <div class="c-form__item">
-          <dt class="c-form__title">メールアドレス</dt>
+          <dt class="c-form__title">{{ $t('label.login.password') }}</dt>
           <dd class="c-form__body">
             <input
               v-model="form.password"
@@ -31,7 +31,7 @@
         <div class="c-form__submit__outer">
           <button class="c-form__submit c-button" type="submit">
             <template v-if="authLoading"> <b-spinner small /> </template>
-            ログイン
+            {{ $t('label.login.login') }}
           </button>
         </div>
         <div class="c-form__suggest">
