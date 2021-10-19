@@ -1,7 +1,6 @@
 // import Vue from 'vue'
 export * from './clipboard'
 export * from './vue-shortkey'
-export * from './vuelidate'
 /*
 const load = (component: any) => {
   return () => {
