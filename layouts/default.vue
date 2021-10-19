@@ -1,8 +1,9 @@
 <template>
   <div class="l-bodyInner">
     <div class="l-container--huge">
-      <navigation-main-manu />
+      <navigation-app-header />
       <div class="l-header__overlay"></div>
+      <notifications />
       <main class="l-main is-top">
         <nuxt />
       </main>

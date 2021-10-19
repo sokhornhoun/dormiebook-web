@@ -21,4 +21,10 @@ export default function (ctx: Context) {
     config.headers.common['x-api-key'] = apiKey
     config.headers.common.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
   })
+  $axios.onError((error: AxiosError) => {
+    const code = error.response && error.response.status
+    if (code === 400) {
+      // redirect('/400')
+    }
+  })
 }
