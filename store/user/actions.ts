@@ -14,7 +14,7 @@ const all = async ({ commit }: any, param: any) => {
     commit(ALL, { items: resp.data.items, pagination: resp.data.pagination })
   } catch (e) {}
 }
-const detail = async ({ commit }: any, id: number) => {
+const detail = async ({ commit }: any, id: string) => {
   try {
     const { data } = await userService.find(id)
     commit(DETAIL, data)
