@@ -8,7 +8,8 @@
           <div class="c-form__body">
             <input
               v-model="form.identifier"
-              :error-messages="$errors.first('identifier')"
+              :invalid-feedback="$errors.first('identifier')"
+              :state="$errors.nullState('identifier')"
               class="c-form-input"
               type="text"
             />
@@ -17,14 +18,13 @@
         <div class="c-form__item">
           <dt class="c-form__title">メールアドレス</dt>
           <dd class="c-form__body">
-            <label>
-              <input
-                v-model="form.password"
-                class="c-form-input"
-                type="password"
-                :error-messages="$errors.first('password')"
-              />
-            </label>
+            <input
+              v-model="form.password"
+              :invalid-feedback="$errors.first('password')"
+              :state="$errors.nullState('password')"
+              class="c-form-input"
+              type="password"
+            />
           </dd>
         </div>
         <div class="c-form__item"><recaptcha /></div>
@@ -36,7 +36,7 @@
         <div class="c-form__suggest">
           アカウントをお持ちでない方は<a
             class="c-form__suggest__link"
-            href="../signup/"
+            href="signup/"
             >サインアップ</a
           >
         </div>

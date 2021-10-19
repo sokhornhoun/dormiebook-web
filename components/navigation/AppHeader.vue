@@ -17,7 +17,7 @@
       <nav class="l-header__nav">
         <div class="l-header__nav__profile">
           <a class="l-header__nav__profile__link" href="./member_edit/">
-            <!--            <img src="~/assets/images/common/picture-profile.png" />-->
+            <img src="@/assets/images/common/picture-profile.png" />
             ユーザーネーム
           </a>
         </div>
@@ -47,7 +47,7 @@
         />
         <label class="l-header__member is-login" for="header-member-check">
           <a class="l-header__member__link" href="./member_edit/">
-            <img src="~/assets/images/common/picture-profile.png" />
+            <img src="@/assets/images/common/picture-profile.png" />
             ユーザーネーム
           </a>
         </label>
