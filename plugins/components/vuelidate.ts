@@ -1,4 +1,4 @@
 import Vue from 'vue'
-import Vuelidate from 'vuelidate'
+import FormValidator from 'laravel-vue-form-validator'
 
-Vue.use(Vuelidate)
+Vue.use(FormValidator)
