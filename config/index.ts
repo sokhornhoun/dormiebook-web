@@ -10,7 +10,6 @@ import axios from './axios'
 import proxy from './proxy'
 import storage from './storage'
 import waiting from './waiting'
-import vuetifyDialog from './dialog'
 import i18n from './i18n'
 import auth from './auth'
 import recaptcha from './recaptcha'
@@ -50,6 +49,5 @@ export default {
   auth,
   storage,
   waiting,
-  vuetifyDialog,
   recaptcha,
 }

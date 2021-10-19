@@ -19,9 +19,7 @@
       "nuxt-i18n",
       "@nuxt/types",
       "@nuxtjs/axios",
-      "@nuxt/content",
       "@types/node",
-      "vuetify-dialog",
       "vue-waiting",
       "@nuxtjs/auth-next",
       "@nuxtjs/recaptcha"

@@ -1,39 +1,60 @@
 <template>
-  <v-list nav done>
-    <v-list-item v-for="(item, i) in items" :key="i" :to="item.to" router exact>
-      <v-list-item-action>
-        <v-icon>{{ item.icon }}</v-icon>
-      </v-list-item-action>
-      <v-list-item-content>
-        <v-list-item-title v-text="item.title" />
-      </v-list-item-content>
-    </v-list-item>
-  </v-list>
+  <header class="l-header">
+    <div class="l-header__inner">
+      <input class="l-header__nav__switch" id="header-nav-check" type="checkbox">
+      <label class="l-header__menu__button" for=header-nav-check>
+        <span class="l-header__menu__button__bar -top"></span>
+        <span class="l-header__menu__button__bar -middle"></span>
+        <span class="l-header__menu__button__bar -bottom"></span>
+      </label>
+      <h1 class="l-header__sitename"><a class="l-header__sitename__link" href="./">Boomar</a></h1>
+      <nav class="l-header__nav">
+        <div class="l-header__nav__profile">
+          <a class="l-header__nav__profile__link" href="./member_edit/">
+            <img src="~/assets/images/common/picture-profile.png">
+            ユーザーネーム
+          </a>
+        </div>
+        <ul class="l-header__nav__list">
+          <li class="l-header__nav__item"><a class="l-header__nav__link" href="./event/">イベント</a></li>
+          <li class="l-header__nav__item"><a class="l-header__nav__link" href="./news/">ニュース</a></li>
+          <li class="l-header__nav__item is-sp"><a class="l-header__nav__link" href="./deposit/">入金</a></li>
+          <li class="l-header__nav__item is-sp"><a class="l-header__nav__link" href="./payment/">出金</a></li>
+        </ul>
+        <div class="l-header__nav__logout">
+          <button class="c-button" type="button">ログアウト</button>
+        </div>
+      </nav>
+      <div class="l-header__button">
+        <input class="l-header__member__check" type="checkbox" id="header-member-check">
+        <label class="l-header__member is-login" for="header-member-check">
+          <a class="l-header__member__link" href="./member_edit/">
+            <img src="~/assets/images/common/picture-profile.png">
+            ユーザーネーム
+          </a>
+        </label>
+        <ul class="l-header__member__menu is-pc">
+          <li class="l-header__member__menu__item">
+            <a class="l-header__member__menu__link" href="./member_edit/">プロフィール</a>
+          </li>
+          <li class="l-header__member__menu__item">
+            <a class="l-header__member__menu__link" href="./deposit/">入金</a>
+          </li>
+          <li class="l-header__member__menu__item">
+            <a class="l-header__member__menu__link" href="./payment/">出金</a>
+          </li>
+          <li class="l-header__member__menu__item">
+            <a class="l-header__member__menu__link" href="./DUMMY">ログアウト</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
 </template>
 
 <script>
-export default {
-  props: {
-    menu: {
-      type: Array,
-      default: () => [],
-    },
-  },
-  data() {
-    return {
-      items: [
-        {
-          icon: 'mdi-account',
-          title: 'Users',
-          to: '/users',
-        },
-        {
-          icon: 'mdi-account',
-          title: 'News',
-          to: '/news',
-        },
-      ],
-    }
-  },
-}
+  export default {
+    name: 'MainMenu'
+  }
 </script>
+
