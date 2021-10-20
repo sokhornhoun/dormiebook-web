@@ -63,13 +63,16 @@ export default Vue.extend({
   methods: {
     async onSetPassword() {
       try {
-        this.form.token = await this.$recaptcha.getResponse()
+        const { token } = this.$route.query
+        this.form.token = token
         const response = await this.$store.dispatch('user/setPassword', {
           data: this.form,
         })
-        await this.$recaptcha.reset()
+        if (response === true) {
+          await this.$router.push(this.localePath({ name: 'login' }))
+        }
       } catch (e) {
-        notifyError({ text: 'Please confirm you are not a robot.' })
+        notifyError(e)
       }
     },
   },

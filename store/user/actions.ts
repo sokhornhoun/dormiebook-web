@@ -38,7 +38,7 @@ const create = async ({ dispatch }: any, payload: any) => {
     if (resp.success) {
       notifySuccess({ text: resp.message })
     }
-    return resp
+    return true
   } catch (e) {
     if (e.request.status !== 422) {
       notifyException(e)
