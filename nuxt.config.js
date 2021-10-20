@@ -41,12 +41,12 @@ export default {
     link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
     script: [
       {
-        src: "/js/libraries.js",
+        src: '/js/libraries.js',
       },
       {
         src: '/js/scripts.js',
       },
-    ]
+    ],
   },
 
   // Global CSS: https://go.nuxtjs.dev/config-css
@@ -88,6 +88,7 @@ export default {
     '@nuxtjs/universal-storage',
     'vue-waiting/nuxt',
     '@nuxtjs/recaptcha',
+    'bootstrap-vue/nuxt',
   ],
   i18n,
   auth,

@@ -28,33 +28,13 @@
             </a>
           </article>
         </div>
-        <div class="c-pager">
-          <div class="c-pager__item c-pager__control -prev">
-            <a
-              class="c-pager__link"
-              href="../DUMMY"
-              aria-label="Page Previous"
-            ></a>
-          </div>
-          <div class="c-pager__item">
-            <a class="c-pager__link" href="../DUMMY">1</a>
-          </div>
-          <div class="c-pager__item">
-            <a class="c-pager__link is-current" href="../DUMMY">2</a>
-          </div>
-          <div class="c-pager__item">
-            <a class="c-pager__link" href="../DUMMY">3</a>
-          </div>
-          <div class="c-pager__item">
-            <a class="c-pager__link" href="../DUMMY">4</a>
-          </div>
-          <div class="c-pager__item">
-            <a class="c-pager__link" href="../DUMMY">5</a>
-          </div>
-          <div class="c-pager__item c-pager__control -next">
-            <a class="c-pager__link" href="../DUMMY" aria-label="Page Next"></a>
-          </div>
-        </div>
+        <div class="c-pager"></div>
+        <common-pagination
+          :current-page="pagination.page"
+          :per-page="pagination.limit"
+          :records="pagination.totalRecords"
+          @page-click="fetchNews"
+        />
       </div>
     </section>
   </main>
@@ -68,14 +48,13 @@ export default Vue.extend({
   data() {
     return {
       page: 1,
-      limit: 30,
-      options: {},
+      limit: 10,
     }
   },
   fetch(ctx: Context): Promise<void> | void {
     ctx.store.dispatch('news/all', {
       fn: (proxy: any) => {
-        proxy.setParameters({ page: 1, limit: 30 })
+        proxy.setParameters({ page: 1, limit: 10 })
       },
     })
   },
@@ -87,25 +66,11 @@ export default Vue.extend({
       return this.$store.getters['news/pagination']
     },
   },
-  watch: {
-    options: {
-      handler(this: any, options: any) {
-        const { page, itemsPerPage } = options
-        if (this.limit === itemsPerPage && this.page === page) {
-          return
-        }
-        this.limit = itemsPerPage
-        this.page = page
-        this.fetchNews()
-      },
-      deep: true,
-    },
-  },
   methods: {
     async fetchNews() {
       await this.$store.dispatch('news/all', {
         fn: (proxy: any) => {
-          proxy.setParameters({ page: this.page, limit: this.limit })
+          proxy.setParameters({ page: 1, limit: 10 })
         },
       })
     },
