@@ -1,0 +1,51 @@
+<template>
+  <section class="l-container--single">
+    <form class="c-form" @submit.prevent="actionSave">
+      <h1 class="c-heading--lv1">{{ $t('label.password_reset.title') }}</h1>
+      <MBTextField
+        v-model="form.password"
+        :label="$t('label.password_reset.password')"
+        type="password"
+        name="password"
+        :error-messages="$errors.first('password')"
+      />
+      <MBTextField
+        v-model="form.passwordConfirm"
+        :label="$t('label.password_reset.confirmPassword')"
+        type="password"
+        name="passwordConfirm"
+        :note="$t('label.password_reset.node')"
+        :error-messages="$errors.first('passwordConfirm')"
+      />
+      <div class="c-form__submit__outer">
+        <button class="c-form__submit c-button" type="submit"> {{ $t('common.reset') }} </button>
+      </div>
+    </form>
+    <div class="c-form__return"><a class="c-form__return__link" href="../"> {{ $t('common.backTop') }} </a></div>
+  </section>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import MBTextField from '~/components/MBTextField.vue'
+export default Vue.extend({
+  name: 'PasswordReset',
+  components: { MBTextField },
+  data() {
+    return {
+      form: {
+        token: '',
+        password: '',
+        passwordConfirm: '',
+      },
+    }
+  },
+  methods: {
+    async actionSave() {
+      const query: any = this.$route.query
+      this.form.token = query.token
+      await this.$store.dispatch('user/passwordNew', { data: this.form })
+    }
+  },
+})
+</script>

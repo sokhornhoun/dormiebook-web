@@ -1,4 +1,4 @@
-export const menu = {
+export default {
   dashboard: 'Dashboard',
   users: 'Users',
   search: 'Search (press "ctrl + /" to focus)',

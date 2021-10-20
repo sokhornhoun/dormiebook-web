@@ -45,10 +45,12 @@ export function notifyException(
     }
   }
 
-  notify({
-    type: NotifyType.ERROR,
-    text,
-  })
+  if (error.request.status !== 422) {
+    notify({
+      type: NotifyType.ERROR,
+      text,
+    })
+  }
 }
 
 export function notifySuccess(data: NotificationInterface): void {

@@ -40,9 +40,7 @@ const create = async ({ dispatch }: any, payload: any) => {
     }
     return true
   } catch (e) {
-    if (e.request.status !== 422) {
-      notifyException(e)
-    }
+    notifyException(e)
   } finally {
     await dispatch('waiting/end', `create.${waitType}`, {
       root: true,
@@ -67,18 +65,61 @@ const setPassword = async ({ dispatch }: any, payload: any) => {
     }
     return resp
   } catch (e) {
-    if (e.request.status !== 422) {
-      notifyException(e)
-    }
+    notifyException(e)
   } finally {
     await dispatch('waiting/end', `create.${waitType}`, {
       root: true,
     })
   }
 }
+
+const reminderEmail = async ({ dispatch }: any, payload: any) => {
+  const { waitType = 'loading', data } = payload
+  userService.removeParameters(['page', 'limit'])
+  try {
+    await dispatch('waiting/start', `reminder.${waitType}`, {
+      root: true,
+    })
+    const resp = await userService.passReset(data)
+    if (resp.success) {
+      notifySuccess({ text: resp.message })
+    }
+    return resp
+  } catch (e) {
+    notifyException(e)
+  } finally {
+    await dispatch('waiting/end', `reminder.${waitType}`, {
+      root: true,
+    })
+  }
+}
+
+const passwordNew = async ({ dispatch }: any, payload: any) => {
+  const { waitType = 'loading', data } = payload
+  userService.removeParameters(['page', 'limit'])
+  try {
+    await dispatch('waiting/start', `passwordNew.${waitType}`, {
+      root: true,
+    })
+    const resp = await userService.passNew(data)
+    if (resp.success) {
+      notifySuccess({ text: resp.message })
+    }
+    return resp
+  } catch (e) {
+    notifyException(e)
+  } finally {
+    await dispatch('waiting/end', `passwordNew.${waitType}`, {
+      root: true,
+    })
+  }
+}
+
 export default {
   all,
   detail,
   create,
   setPassword,
+  reminderEmail,
+  passwordNew,
 }
