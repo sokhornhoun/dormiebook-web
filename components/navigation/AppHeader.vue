@@ -39,7 +39,7 @@
           <button class="c-button" type="button">ログアウト</button>
         </div>
       </nav>
-      <div class="l-header__button">
+      <div v-if="loggedIn" class="l-header__button">
         <input
           id="header-member-check"
           class="l-header__member__check"
@@ -70,12 +70,29 @@
           </li>
         </ul>
       </div>
+      <div v-if="!loggedIn" class="l-header__button">
+        <div class="l-header__login">
+          <a class="l-header__login__link" href="../login/">ログイン</a>
+        </div>
+        <div class="l-header__member is-pc">
+          <a class="l-header__member__link" href="../signup/">
+            <img src="@/assets/images/common/picture-profile.png">
+            サインアップ
+          </a>
+        </div>
+      </div>
     </div>
   </header>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import Vue from 'vue'
+export default Vue.extend({
   name: 'AppHeader',
-}
+  computed: {
+    loggedIn() {
+      return this.$auth.loggedIn
+    }
+  }
+})
 </script>
