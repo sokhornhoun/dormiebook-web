@@ -31,7 +31,7 @@ export default {
     titleTemplate: `%s - ${process.env.npm_package_title}`,
     title: process.env.npm_package_titl,
     htmlAttrs: {
-      lang: 'en',
+      lang: 'ja',
     },
     meta: [
       { charset: 'utf-8' },
@@ -72,7 +72,6 @@ export default {
     '@nuxt/typescript-build',
     // https://go.nuxtjs.dev/stylelint
     '@nuxtjs/stylelint-module',
-    'nuxt-i18n',
     '@nuxtjs/date-fns',
     '@nuxtjs/google-fonts',
   ],
@@ -88,6 +87,7 @@ export default {
     '@nuxtjs/universal-storage',
     'vue-waiting/nuxt',
     '@nuxtjs/recaptcha',
+    '@nuxtjs/i18n'
   ],
   i18n,
   auth,

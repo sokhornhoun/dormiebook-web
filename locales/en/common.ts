@@ -1,4 +1,4 @@
-export const common = {
+export default {
   add: 'Add',
   cancel: 'Cancel',
   delete: 'Delete',
@@ -6,4 +6,6 @@ export const common = {
   ok: 'OK',
   confirm: 'Confirm',
   warning: 'Warning',
+  send: 'Send',
+  backTop: 'Back to top'
 }
