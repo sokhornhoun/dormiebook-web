@@ -1,7 +1,7 @@
 import BaseService from '~/services/base.service'
 
-export class AdminNewsService extends BaseService {
+export class NewsService extends BaseService {
   constructor(props = {}) {
-    super('admin/news', props)
+    super('news', props)
   }
 }
