@@ -2,7 +2,8 @@
   <dl class="c-form__item">
     <dt class="c-form__title"> {{ label }} </dt>
     <dd class="c-form__body">
-      <input v-model="textField" class="c-form-input" type="text" :name="name">
+      <input v-model="textField" class="c-form-input" :type="type" :name="name">
+      <div class="c-form__notes"> {{ note }} </div>
     </dd>
     <dt class="c-form__title" style="color: red"> {{ errorMessages }} </dt>
   </dl>
@@ -16,6 +17,10 @@ export default {
       type: String,
       required: true
     },
+    type: {
+      type: String,
+      default: 'text'
+    },
     label: {
       type: String,
       default: ''
@@ -25,6 +30,10 @@ export default {
       default: 'password'
     },
     errorMessages: {
+      type: String,
+      default: ''
+    },
+    note: {
       type: String,
       default: ''
     }
