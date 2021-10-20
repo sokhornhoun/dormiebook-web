@@ -1,33 +1,26 @@
-let locales = [
+const locales = [
   {
     code: 'en',
     file: 'en/index.ts',
     name: 'English',
     iso: 'en-US',
+    flag: 'us',
   },
   {
     code: 'ja',
     file: 'ja/index.ts',
     name: '日本',
     iso: 'ja-JP',
+    flag: 'jp',
   },
 ]
-if (process.env.APP_LANGES) {
-  locales = locales.filter(
-    (local) => process.env.APP_LANGES || ''.split(',').includes(local.code)
-  )
-}
+const locale = process.env.LOCALE || 'ja'
 export default {
   locales,
-  nuxtI18n: {
-    messages: [],
-  },
-  strategy: 'no_prefix',
-  defaultLocale: process.env.LOCALE || 'ja',
+  defaultLocale: locale,
   lazy: true,
   vueI18n: {
-    fallbackLocale: 'ja',
-    messages: {},
+    fallbackLocale: locale,
   },
   langDir: 'locales/',
   vueI18nLoader: true,
@@ -37,14 +30,11 @@ export default {
     syncMessages: true,
     syncRouteParams: true,
   },
-  detectBrowserLanguage: false,
-  /*
+  // detectBrowserLanguage: false,
   detectBrowserLanguage: {
     useCookie: true,
-    cookieDomain: null,
     cookieKey: 'i18n_redirected',
     alwaysRedirect: true,
-    fallbackLocale: null,
+    fallbackLocale: locale,
   },
-   */
 }

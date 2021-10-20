@@ -16,13 +16,13 @@
       "@/*": ["./*"]
     },
     "types": [
-      "nuxt-i18n",
       "@nuxt/types",
       "@nuxtjs/axios",
       "@types/node",
       "vue-waiting",
       "@nuxtjs/auth-next",
-      "@nuxtjs/recaptcha"
+      "@nuxtjs/recaptcha",
+      "@nuxtjs/i18n"
     ]
   },
   "exclude": ["node_modules", ".nuxt", "dist"]
