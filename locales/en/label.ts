@@ -8,4 +8,10 @@ export default {
     title: 'Password reminder',
     email: 'Email address',
   },
+  password_reset: {
+    title: 'Password reset',
+    password: 'Password',
+    confirmPassword: 'Password (confirmation)',
+    node: 'Contains annotations. Contains annotations.'
+  }
 }

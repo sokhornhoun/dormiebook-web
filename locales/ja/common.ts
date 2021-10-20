@@ -7,5 +7,6 @@ export default {
   confirm: '確認',
   warning: '注意',
   send: '送信',
-  backTop: 'トップへ戻る'
+  backTop: 'トップへ戻る',
+  reset: 'リセット'
 }

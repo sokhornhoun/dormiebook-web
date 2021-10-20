@@ -7,5 +7,6 @@ export default {
   confirm: 'Confirm',
   warning: 'Warning',
   send: 'Send',
-  backTop: 'Back to top'
+  backTop: 'Back to top',
+  reset: 'Reset'
 }

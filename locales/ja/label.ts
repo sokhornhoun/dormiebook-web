@@ -8,4 +8,10 @@ export default {
     title: 'パスワードリマインダー',
     email: 'メールアドレス',
   },
+  password_reset: {
+    title: 'パスワードリセット',
+    password: 'パスワード',
+    confirmPassword: 'パスワード(確認)',
+    node: '注釈が入ります。注釈が入ります。'
+  }
 }
