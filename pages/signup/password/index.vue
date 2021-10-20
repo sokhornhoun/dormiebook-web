@@ -63,8 +63,8 @@ export default Vue.extend({
   methods: {
     async onSetPassword() {
       try {
-        const { token } = this.$route.query
-        this.form.token = token
+        const query: any = this.$route.query
+        this.form.token = query.token
         const response = await this.$store.dispatch('user/setPassword', {
           data: this.form,
         })
