@@ -14,7 +14,7 @@
         :label="$t('label.password_reset.confirmPassword')"
         type="password"
         name="passwordConfirm"
-        :node="$t('label.password_reset.node')"
+        :note="$t('label.password_reset.node')"
         :error-messages="$errors.first('passwordConfirm')"
       />
       <div class="c-form__submit__outer">
