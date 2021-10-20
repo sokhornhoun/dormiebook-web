@@ -4,6 +4,7 @@
     <dd class="c-form__body">
       <input v-model="textField" class="c-form-input" type="text" :name="name">
     </dd>
+    <dt class="c-form__title" style="color: red"> {{ errorMessages }} </dt>
   </dl>
 </template>
 
@@ -22,6 +23,10 @@ export default {
     name: {
       type: String,
       default: 'password'
+    },
+    errorMessages: {
+      type: String,
+      default: ''
     }
   },
   computed: {
