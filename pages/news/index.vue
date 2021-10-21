@@ -7,34 +7,25 @@
       <div class="c-pageContents l-container--middle">
         <div v-for="(item, index) in news" :key="index" class="p-news__list">
           <article class="p-news__item c-topics__item">
-            <a class="c-topics__link" href="/news/detail/">
+            <a class="c-topics__link" @click="showItem(item.id)">
               <time class="c-topics__date" datetime="2021-01-01">
                 {{ item.postedAt | simpleDateFormat('YYYY-MM-DD') }}</time
               >
-              <div class="c-topics__label -new">
-                <nuxt-link
-                  :to="
-                    localePath({
-                      name: 'news-id',
-                      params: { id: item.id },
-                    })
-                  "
-                  >新着</nuxt-link
-                >
-              </div>
+              <div class="c-topics__label -new">新着</div>
               <div class="c-topics__title">
                 {{ item.title }}
               </div>
             </a>
           </article>
         </div>
-        <div class="c-pager"></div>
-        <common-pagination
-          :current-page="pagination.page"
-          :per-page="pagination.limit"
-          :records="pagination.totalRecords"
-          @page-click="fetchNews"
-        />
+        <div class="c-pager">
+          <common-pagination
+            :current-page="pagination.page"
+            :per-page="pagination.limit"
+            :records="pagination.totalRecords"
+            @page-click="fetchNews"
+          />
+        </div>
       </div>
     </section>
   </main>
@@ -67,16 +58,16 @@ export default Vue.extend({
     },
   },
   methods: {
-    async fetchNews() {
+    async fetchNews(page: number) {
       await this.$store.dispatch('news/all', {
         fn: (proxy: any) => {
-          proxy.setParameters({ page: 1, limit: 10 })
+          proxy.setParameters({ page, limit: 10 })
         },
       })
     },
-    // showItem(id: string) {
-    //   this.$router.push(this.localePath({ name: 'news-id', params: { id } }))
-    // },
+    showItem(id: string) {
+      this.$router.push(this.localePath({ name: 'news-id', params: { id } }))
+    },
   },
 })
 </script>

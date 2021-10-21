@@ -88,7 +88,7 @@ export default {
     'vue-waiting/nuxt',
     '@nuxtjs/recaptcha',
     'bootstrap-vue/nuxt',
-    '@nuxtjs/i18n'
+    '@nuxtjs/i18n',
   ],
   i18n,
   auth,
