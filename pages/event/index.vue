@@ -81,7 +81,7 @@ export default Vue.extend({
   data() {
     return {
       slickOptions: {
-        autoplay: true,
+        autoplay: false,
         infinite: true,
         arrows: true,
         dots: false,
