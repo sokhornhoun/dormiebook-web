@@ -48,7 +48,7 @@
     /* イベントページ スライダー
     ***************************************/
 
-    $(window).on('load resize', function () {
+    /*$(window).on('load resize', function () {
       $('[data-js="event-page-slider"]').not('.slick-initialized').slick({
         autoplay: false,
         infinite: true,
@@ -62,7 +62,7 @@
           settings: "unslick"
         }]
       });
-    });
+    });*/
     /***************************************/
 
     /* ページTOPへ
