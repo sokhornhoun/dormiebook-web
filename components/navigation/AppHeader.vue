@@ -23,10 +23,10 @@
         </div>
         <ul class="l-header__nav__list">
           <li class="l-header__nav__item">
-            <a class="l-header__nav__link" href="./event/">Book</a>
+            <a class="l-header__nav__link" href="./event/">イベント</a>
           </li>
           <li class="l-header__nav__item">
-            <a class="l-header__nav__link" href="./news/">Menu</a>
+            <a class="l-header__nav__link" href="./news/">ニュース</a>
           </li>
           <li class="l-header__nav__item is-sp">
             <a class="l-header__nav__link" href="./deposit/">入金</a>
