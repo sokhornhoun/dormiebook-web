@@ -11,7 +11,13 @@
               <time class="c-topics__date" datetime="2021-01-01">
                 {{ item.postedAt | simpleDateFormat('YYYY-MM-DD') }}</time
               >
-              <div class="c-topics__label -new">新着</div>
+              <div
+                v-for="tags in item.tags"
+                :key="tags.id"
+                class="c-topics__label -new"
+              >
+                {{ tags.name }}
+              </div>
               <div class="c-topics__title">
                 {{ item.title }}
               </div>
