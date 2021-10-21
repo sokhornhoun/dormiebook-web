@@ -1,5 +1,5 @@
 import config from './config'
-const { i18n, axios, auth, storage, waiting, recaptcha, googleFonts } = config
+const { i18n, axios, auth, storage, waiting, recaptcha, googleFonts, bootstrapVue } = config
 export default {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
   ssr: false,
@@ -97,7 +97,7 @@ export default {
   waiting,
   recaptcha,
   googleFonts,
-
+  bootstrapVue,
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {},
 }
