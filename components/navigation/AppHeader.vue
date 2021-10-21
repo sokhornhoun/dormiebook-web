@@ -22,8 +22,8 @@
           </a>
         </div>
         <ul class="l-header__nav__list">
-          <li class="l-header__nav__item is-sp">
-            <a v-if="!loggedIn" class="l-header__nav__link" href="../signup/">サインアップ</a>
+          <li v-if="!loggedIn" class="l-header__nav__item is-sp">
+            <a class="l-header__nav__link" href="../signup/"> サインアップ</a>
           </li>
           <li class="l-header__nav__item">
             <a class="l-header__nav__link" href="./event/">イベント</a>
@@ -69,10 +69,7 @@
             <a class="l-header__member__menu__link" href="./payment/">出金</a>
           </li>
           <li class="l-header__member__menu__item">
-            <a
-              class="l-header__member__menu__link"
-              href="./DUMMY"
-              @click="logout()"
+            <a class="l-header__member__menu__link" href="#" @click="logout()"
               >ログアウト</a
             >
           </li>
