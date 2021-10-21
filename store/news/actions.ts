@@ -1,8 +1,8 @@
-import { AdminNewsService } from '~/services'
+import { NewsService } from '~/services'
 import { ALL, DETAIL } from '~/util/vuex/mutation-types'
 import { notifyException } from '~/util'
 
-const newsService = new AdminNewsService()
+const newsService = new NewsService()
 
 const all = async ({ commit }: any, param: any) => {
   const { fn } = param
