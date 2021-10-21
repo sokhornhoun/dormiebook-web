@@ -53,7 +53,7 @@
             <article v-for="(event, index) in eventBets " class="p-event__item" :key="index">
               <slick
                 ref="slick"
-                :options="slickOptions"
+                v-bind="slickOptions"
               >
               <a class="p-event__link" href="../event/detail/">
                 <time class="p-event__postdate" datetime="2021-05-08"> {{ event.date }} </time>
