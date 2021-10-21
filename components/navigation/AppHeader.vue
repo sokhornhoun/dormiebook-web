@@ -15,13 +15,18 @@
         <a class="l-header__sitename__link" href="./">Boomar</a>
       </h1>
       <nav class="l-header__nav">
-        <div class="l-header__nav__profile">
+        <div v-if="loggedIn" class="l-header__nav__profile">
           <a class="l-header__nav__profile__link" href="./member_edit/">
             <img src="@/assets/images/common/picture-profile.png" />
             ユーザーネーム
           </a>
         </div>
         <ul class="l-header__nav__list">
+          <li v-if="!loggedIn" class="l-header__nav__item is-sp">
+            <a class="l-header__nav__link" href="../login/">{{
+              $t('app.navbar.login')
+            }}</a>
+          </li>
           <li v-if="!loggedIn" class="l-header__nav__item is-sp">
             <a class="l-header__nav__link" href="../signup/">
               {{ $t('app.navbar.signup') }}</a
@@ -93,7 +98,7 @@
         </ul>
       </div>
       <div v-if="!loggedIn" class="l-header__button">
-        <div class="l-header__login">
+        <div class="l-header__login is-pc">
           <a class="l-header__login__link" href="../login/">{{
             $t('app.navbar.login')
           }}</a>
