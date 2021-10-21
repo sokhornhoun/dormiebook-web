@@ -74,6 +74,7 @@ export default {
     '@nuxtjs/stylelint-module',
     '@nuxtjs/date-fns',
     '@nuxtjs/google-fonts',
+    '@aceforth/nuxt-optimized-images',
   ],
 
   // Modules: https://go.nuxtjs.dev/config-modules
@@ -98,6 +99,11 @@ export default {
   recaptcha,
   googleFonts,
   bootstrapVue,
+  optimizedImages: {
+    optimizeImages: true
+  },
   // Build Configuration: https://go.nuxtjs.dev/config-build
-  build: {},
+  build: {
+    babel: { compact: true }
+  },
 }
