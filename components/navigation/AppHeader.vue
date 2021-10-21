@@ -25,17 +25,17 @@
           <li class="l-header__nav__item">
             <a class="l-header__nav__link" href="./event/">イベント</a>
           </li>
-          <li class="l-header__nav__item">
+          <li v-if="loggedIn" class="l-header__nav__item">
             <a class="l-header__nav__link" href="./news/">ニュース</a>
           </li>
-          <li class="l-header__nav__item is-sp">
+          <li v-if="loggedIn" class="l-header__nav__item is-sp">
             <a class="l-header__nav__link" href="./deposit/">入金</a>
           </li>
-          <li class="l-header__nav__item is-sp">
+          <li v-if="loggedIn" class="l-header__nav__item is-sp">
             <a class="l-header__nav__link" href="./payment/">出金</a>
           </li>
         </ul>
-        <div class="l-header__nav__logout">
+        <div v-if="loggedIn" class="l-header__nav__logout">
           <button class="c-button" type="button" @click="logout()">
             ログアウト
           </button>
