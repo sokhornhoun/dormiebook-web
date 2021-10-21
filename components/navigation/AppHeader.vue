@@ -15,28 +15,48 @@
         <a class="l-header__sitename__link" href="./">Boomar</a>
       </h1>
       <nav class="l-header__nav">
-        <div class="l-header__nav__profile">
+        <div v-if="loggedIn" class="l-header__nav__profile">
           <a class="l-header__nav__profile__link" href="./member_edit/">
             <img src="@/assets/images/common/picture-profile.png" />
             ユーザーネーム
           </a>
         </div>
         <ul class="l-header__nav__list">
-          <li class="l-header__nav__item">
-            <a class="l-header__nav__link" href="./event/">イベント</a>
+          <li v-if="!loggedIn" class="l-header__nav__item is-sp">
+            <a class="l-header__nav__link" href="../login/">{{
+              $t('menu.navbar.login')
+            }}</a>
+          </li>
+          <li v-if="!loggedIn" class="l-header__nav__item is-sp">
+            <a class="l-header__nav__link" href="../signup/">
+              {{ $t('menu.navbar.signup') }}</a
+            >
           </li>
           <li class="l-header__nav__item">
-            <a class="l-header__nav__link" href="./news/">ニュース</a>
+            <a class="l-header__nav__link" href="./event/">{{
+              $t('menu.navbar.book')
+            }}</a>
           </li>
-          <li class="l-header__nav__item is-sp">
-            <a class="l-header__nav__link" href="./deposit/">入金</a>
+          <li class="l-header__nav__item">
+            <a class="l-header__nav__link" href="./news/">{{
+              $t('menu.navbar.news')
+            }}</a>
           </li>
-          <li class="l-header__nav__item is-sp">
-            <a class="l-header__nav__link" href="./payment/">出金</a>
+          <li v-if="loggedIn" class="l-header__nav__item is-sp">
+            <a class="l-header__nav__link" href="./deposit/">{{
+              $t('menu.navbar.deposit')
+            }}</a>
+          </li>
+          <li v-if="loggedIn" class="l-header__nav__item is-sp">
+            <a class="l-header__nav__link" href="./payment/">{{
+              $t('menu.navbar.withdrawal')
+            }}</a>
           </li>
         </ul>
-        <div class="l-header__nav__logout">
-          <button class="c-button" type="button">ログアウト</button>
+        <div v-if="loggedIn" class="l-header__nav__logout">
+          <button class="c-button" type="button" @click="logout()">
+            {{ $t('menu.navbar.logout') }}
+          </button>
         </div>
       </nav>
       <div v-if="loggedIn" class="l-header__button">
@@ -48,36 +68,45 @@
         <label class="l-header__member is-login" for="header-member-check">
           <a class="l-header__member__link" href="./member_edit/">
             <img src="@/assets/images/common/picture-profile.png" />
-            ユーザーネーム
+            {{ $t('menu.navbar.username') }}
           </a>
         </label>
         <ul class="l-header__member__menu is-pc">
           <li class="l-header__member__menu__item">
-            <a class="l-header__member__menu__link" href="./member_edit/"
-              >プロフィール</a
-            >
+            <a class="l-header__member__menu__link" href="./member_edit/">{{
+              $t('menu.navbar.profile')
+            }}</a>
           </li>
           <li class="l-header__member__menu__item">
-            <a class="l-header__member__menu__link" href="./deposit/">入金</a>
+            <a class="l-header__member__menu__link" href="./deposit/">{{
+              $t('menu.navbar.deposit')
+            }}</a>
           </li>
           <li class="l-header__member__menu__item">
-            <a class="l-header__member__menu__link" href="./payment/">出金</a>
+            <a class="l-header__member__menu__link" href="./payment/">{{
+              $t('menu.navbar.withdrawal')
+            }}</a>
           </li>
           <li class="l-header__member__menu__item">
-            <a class="l-header__member__menu__link" href="./DUMMY"
-              >ログアウト</a
+            <a
+              class="l-header__member__menu__link"
+              href="#"
+              @click="logout()"
+              >{{ $t('menu.navbar.logout') }}</a
             >
           </li>
         </ul>
       </div>
       <div v-if="!loggedIn" class="l-header__button">
-        <div class="l-header__login">
-          <a class="l-header__login__link" href="../login/">ログイン</a>
+        <div class="l-header__login is-pc">
+          <a class="l-header__login__link" href="../login/">{{
+            $t('menu.navbar.login')
+          }}</a>
         </div>
         <div class="l-header__member is-pc">
           <a class="l-header__member__link" href="../signup/">
-            <img src="@/assets/images/common/picture-profile.png">
-            サインアップ
+            <img src="@/assets/images/common/picture-profile.png" />
+            {{ $t('menu.navbar.signup') }}
           </a>
         </div>
       </div>
@@ -92,7 +121,13 @@ export default Vue.extend({
   computed: {
     loggedIn() {
       return this.$auth.loggedIn
-    }
-  }
+    },
+  },
+  methods: {
+    async logout() {
+      await this.$auth.logout()
+      await this.$router.replace(this.localePath({ name: 'login' }))
+    },
+  },
 })
 </script>
