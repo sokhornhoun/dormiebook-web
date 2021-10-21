@@ -22,10 +22,13 @@
           </a>
         </div>
         <ul class="l-header__nav__list">
+          <li class="l-header__nav__item is-sp">
+            <a v-if="!loggedIn" class="l-header__nav__link" href="../signup/">サインアップ</a>
+          </li>
           <li class="l-header__nav__item">
             <a class="l-header__nav__link" href="./event/">イベント</a>
           </li>
-          <li v-if="loggedIn" class="l-header__nav__item">
+          <li class="l-header__nav__item">
             <a class="l-header__nav__link" href="./news/">ニュース</a>
           </li>
           <li v-if="loggedIn" class="l-header__nav__item is-sp">
