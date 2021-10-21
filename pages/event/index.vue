@@ -10,11 +10,16 @@
       <section class="p-event__section">
         <h2 class="p-event__section__heading"><i class="p-event__section__heading__symbol -bet" aria-hidden="true"></i>新着イベント</h2>
         <div class="p-event__list" data-js="event-page-slider">
-          <article v-for="(event, index) in eventBets " class="p-event__item" :key="index">
-            <slick
-              ref="slick"
-              v-bind="slickOptions"
-            >
+          <VueSlickCarousel ref="slick"
+                            :arrows="true"
+                            :infinite="true"
+                            :slidesToShow="3"
+                            :slidesToScroll="1"
+                            :centerMode="true"
+                            :responsive="responsive"
+                            class="p-event__list"
+                            data-js="event-page-slider">
+            <article v-for="(event, index) in eventBets " class="p-event__item" :key="index">
               <a class="p-event__link" href="../event/detail/">
                 <time class="p-event__postdate" datetime="2021-05-08"> {{ event.date }} </time>
                 <img :src="event.image">
@@ -23,18 +28,23 @@
                   <time class="p-event__deadline" datetime="2021-05-31"> {{ event.deadline }} </time>
                 </div>
               </a>
-            </slick>
-          </article>
+            </article>
+          </VueSlickCarousel>
         </div>
       </section>
       <section class="p-event__section">
         <h2 class="p-event__section__heading"><i class="p-event__section__heading__symbol -bet" aria-hidden="true"></i>締め切りが近いイベント</h2>
         <div class="p-event__list" data-js="event-page-slider">
-          <article v-for="(event, index) in eventBets " class="p-event__item" :key="index">
-            <slick
-              ref="slick"
-              v-bind="slickOptions"
-            >
+          <VueSlickCarousel ref="slick"
+                            :arrows="true"
+                            :infinite="true"
+                            :slidesToShow="3"
+                            :slidesToScroll="1"
+                            :centerMode="true"
+                            :responsive="responsive"
+                            class="p-event__list"
+                            data-js="event-page-slider">
+            <article v-for="(event, index) in eventBets " class="p-event__item" :key="index">
               <a class="p-event__link" href="../event/detail/">
                 <time class="p-event__postdate" datetime="2021-05-08"> {{ event.date }} </time>
                 <img :src="event.image">
@@ -43,18 +53,22 @@
                   <time class="p-event__deadline" datetime="2021-05-31"> {{ event.deadline }} </time>
                 </div>
               </a>
-            </slick>
-          </article>
+            </article>
+          </VueSlickCarousel>
         </div>
       </section>
       <section class="p-event__section">
         <h2 class="p-event__section__heading"><i class="p-event__section__heading__symbol -bet" aria-hidden="true"></i>ベット数の多いイベント</h2>
-        <div class="p-event__list" data-js="event-page-slider">
+        <VueSlickCarousel ref="slick"
+                          :arrows="true"
+                          :infinite="true"
+                          :slidesToShow="3"
+                          :slidesToScroll="1"
+                          :centerMode="true"
+                          :responsive="responsive"
+                          class="p-event__list"
+                          data-js="event-page-slider">
             <article v-for="(event, index) in eventBets " class="p-event__item" :key="index">
-              <slick
-                ref="slick"
-                v-bind="slickOptions"
-              >
               <a class="p-event__link" href="../event/detail/">
                 <time class="p-event__postdate" datetime="2021-05-08"> {{ event.date }} </time>
                 <img :src="event.image">
@@ -63,9 +77,8 @@
                   <time class="p-event__deadline" datetime="2021-05-31"> {{ event.deadline }} </time>
                 </div>
               </a>
-              </slick>
             </article>
-        </div>
+        </VueSlickCarousel>
       </section>
       <div class="p-event__toall c-button__outer">
         <a class="p-event__toall__button c-button" href="../DUMMY">全てのイベントを見る</a>
@@ -74,27 +87,19 @@
   </section>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-export default Vue.extend({
+<script>
+import VueSlickCarousel from 'vue-slick-carousel'
+import 'vue-slick-carousel/dist/vue-slick-carousel.css'
+export default {
   name: 'Event',
+  // doc prop | https://github.com/gs-shop/vue-slick-carousel/blob/master/src/defaultProps.js
+  components: { VueSlickCarousel },
   data() {
     return {
-      slickOptions: {
-        autoplay: false,
-        infinite: true,
-        arrows: true,
-        dots: false,
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        centerMode: true,
-        centerPadding: 110,
-        variableWidth: true,
-        responsive: [{
-          breakpoint: 768,
-          settings: "unslick"
-        }]
-      },
+      responsive: [{
+        breakpoint: 768,
+        settings: "unslick"
+      }],
       eventBets: [
         {
           image: require('@/assets/images/common/banner-event.png'),
@@ -126,6 +131,6 @@ export default Vue.extend({
         }
       ],
     }
-  }
-})
+  },
+}
 </script>

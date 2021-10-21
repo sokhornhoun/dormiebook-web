@@ -13,6 +13,9 @@
       </label>
       <h1 class="l-header__sitename">
         <a class="l-header__sitename__link" href="./">Boomar</a>
+        <!--<nuxt-link class="l-header__sitename__link" :to="localePath({ name: 'index' })">
+          Boomar
+        </nuxt-link>-->
       </h1>
       <nav class="l-header__nav">
         <div class="l-header__nav__profile">
@@ -23,7 +26,10 @@
         </div>
         <ul class="l-header__nav__list">
           <li class="l-header__nav__item">
-            <a class="l-header__nav__link" href="./event/">イベント</a>
+            <!--<a class="l-header__nav__link" href="./event/">イベント</a>-->
+            <nuxt-link class="l-header__sitename__link" :to="localePath({ name: 'event' })">
+              イベント
+            </nuxt-link>
           </li>
           <li class="l-header__nav__item">
             <a class="l-header__nav__link" href="./news/">ニュース</a>
