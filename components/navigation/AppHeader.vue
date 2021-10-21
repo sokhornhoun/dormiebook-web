@@ -50,9 +50,11 @@
             >
           </li>
           <li class="l-header__nav__item">
-            <a class="l-header__nav__link" href="./news/">{{
-              $t('menu.navbar.news')
-            }}</a>
+            <nuxt-link
+              class="l-header__nav__link"
+              :to="localePath({ name: 'news' })"
+              >{{ $t('menu.navbar.news') }}</nuxt-link
+            >
           </li>
           <li v-if="loggedIn" class="l-header__nav__item is-sp">
             <a class="l-header__nav__link" href="./deposit/">{{
@@ -111,15 +113,20 @@
       </div>
       <div v-if="!loggedIn" class="l-header__button">
         <div class="l-header__login is-pc">
-          <a class="l-header__login__link" href="../login/">{{
-            $t('menu.navbar.login')
-          }}</a>
+          <nuxt-link
+            :to="localePath({ name: 'login' })"
+            class="l-header__login__link"
+            >{{ $t('menu.navbar.login') }}</nuxt-link
+          >
         </div>
         <div class="l-header__member is-pc">
-          <a class="l-header__member__link" href="../signup/">
+          <nuxt-link
+            :to="localePath({ name: 'signup' })"
+            class="l-header__member__link"
+          >
             <img src="@/assets/images/common/picture-profile.png" />
             {{ $t('menu.navbar.signup') }}
-          </a>
+          </nuxt-link>
         </div>
       </div>
     </div>
