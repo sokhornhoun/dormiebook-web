@@ -23,10 +23,10 @@
         </div>
         <ul class="l-header__nav__list">
           <li class="l-header__nav__item">
-            <a class="l-header__nav__link" href="./event/">イベント</a>
+            <a class="l-header__nav__link" href="./event/">Book</a>
           </li>
           <li class="l-header__nav__item">
-            <a class="l-header__nav__link" href="./news/">ニュース</a>
+            <a class="l-header__nav__link" href="./news/">Menu</a>
           </li>
           <li class="l-header__nav__item is-sp">
             <a class="l-header__nav__link" href="./deposit/">入金</a>
@@ -36,7 +36,9 @@
           </li>
         </ul>
         <div class="l-header__nav__logout">
-          <button class="c-button" type="button">ログアウト</button>
+          <button class="c-button" type="button" @click="logout()">
+            ログアウト
+          </button>
         </div>
       </nav>
       <div v-if="loggedIn" class="l-header__button">
@@ -64,7 +66,10 @@
             <a class="l-header__member__menu__link" href="./payment/">出金</a>
           </li>
           <li class="l-header__member__menu__item">
-            <a class="l-header__member__menu__link" href="./DUMMY"
+            <a
+              class="l-header__member__menu__link"
+              href="./DUMMY"
+              @click="logout()"
               >ログアウト</a
             >
           </li>
@@ -76,7 +81,7 @@
         </div>
         <div class="l-header__member is-pc">
           <a class="l-header__member__link" href="../signup/">
-            <img src="@/assets/images/common/picture-profile.png">
+            <img src="@/assets/images/common/picture-profile.png" />
             サインアップ
           </a>
         </div>
@@ -92,7 +97,13 @@ export default Vue.extend({
   computed: {
     loggedIn() {
       return this.$auth.loggedIn
-    }
-  }
+    },
+  },
+  methods: {
+    async logout() {
+      await this.$auth.logout()
+      await this.$router.replace(this.localePath({ name: 'login' }))
+    },
+  },
 })
 </script>
