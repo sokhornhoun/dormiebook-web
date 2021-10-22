@@ -2999,7 +2999,7 @@ iframe {
     padding: 16px 0;
   }
   .p-news__item:first-child {
-    padding-top: 0;
+    padding-top: 16px;
   }
   .p-news__article__title {
     font-size: 28px;
