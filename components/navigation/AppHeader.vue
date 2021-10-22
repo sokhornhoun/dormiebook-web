@@ -21,8 +21,12 @@
       <nav class="l-header__nav">
         <div v-if="loggedIn" class="l-header__nav__profile">
           <a class="l-header__nav__profile__link" href="./member_edit/">
-            <img src="@/assets/images/common/picture-profile.png" />
-            ユーザーネーム
+            <img
+              v-if="!user.icon"
+              src="@/assets/images/common/picture-profile.png"
+            />
+            <img v-if="user.icon" :src="user.icon" />
+            {{ $t('menu.navbar.username') }}
           </a>
         </div>
         <ul class="l-header__nav__list">
@@ -81,8 +85,11 @@
         />
         <label class="l-header__member is-login" for="header-member-check">
           <a class="l-header__member__link" href="./member_edit/">
-            <img src="@/assets/images/common/picture-profile.png" />
-            {{ $t('menu.navbar.username') }}
+            <img
+              v-if="!user.icon"
+              src="@/assets/images/common/picture-profile.png"
+            />
+            <img v-if="user.icon" :src="user.icon" />
           </a>
         </label>
         <ul class="l-header__member__menu is-pc">
@@ -140,6 +147,9 @@ export default Vue.extend({
   computed: {
     loggedIn() {
       return this.$auth.loggedIn
+    },
+    user() {
+      return this.$auth.user
     },
   },
   methods: {
