@@ -2,19 +2,20 @@
   <main class="l-main">
     <section class="l-container--single">
       <form ref="form" class="c-form" @submit.prevent="register">
-        <h1 class="c-heading--lv1">サインアップ</h1>
-        <dl class="c-form__item">
-          <dt class="c-form__title">ユーザーネーム</dt>
-          <dd class="c-form__body">
-            <input v-model="form.username" class="c-form-input" type="text" />
-          </dd>
-        </dl>
-        <dl class="c-form__item">
-          <dt class="c-form__title">メールアドレス</dt>
-          <dd class="c-form__body">
-            <input v-model="form.email" class="c-form-input" type="email" />
-          </dd>
-        </dl>
+        <h1 class="c-heading--lv1">{{ $t('label.signup.title') }}</h1>
+        <MBTextField
+          v-model="form.username"
+          :label="$t('label.signup.username')"
+          name="username"
+          :error-messages="$errors.first('username')"
+        />
+        <MBTextField
+          v-model="form.email"
+          :label="$t('label.signup.email')"
+          type="email"
+          name="email"
+          :error-messages="$errors.first('email')"
+        />
         <div class="c-form__item"><recaptcha /></div>
         <div class="c-form__submit__outer">
           <button class="c-form__submit c-button" type="submit">
@@ -40,8 +41,10 @@
 import Vue from 'vue'
 import { mapWaitingGetters } from 'vue-waiting'
 import { notifyError } from '~/util'
+import MBTextField from '~/components/MBTextField.vue'
 export default Vue.extend({
   name: 'Signup',
+  components: { MBTextField },
   data() {
     return {
       form: {

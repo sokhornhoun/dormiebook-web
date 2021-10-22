@@ -13,5 +13,10 @@ export default {
     password: 'パスワード',
     confirmPassword: 'パスワード(確認)',
     node: '注釈が入ります。注釈が入ります。'
-  }
+  },
+  signup: {
+    title: 'サインアップ',
+    username: 'ユーザー名',
+    email: '電子メールアドレス',
+  },
 }

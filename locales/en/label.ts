@@ -14,4 +14,9 @@ export default {
     confirmPassword: 'Password (confirmation)',
     node: 'Contains annotations. Contains annotations.',
   },
+  signup: {
+    title: 'Signup',
+    username: 'Username',
+    email: 'Email address',
+  },
 }
