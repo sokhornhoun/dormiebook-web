@@ -1,4 +1,4 @@
-import { notifyException, notifySuccess } from '~/util'
+import { notifyException } from '~/util'
 
 const auth = async ({ dispatch }: any, payload: any) => {
   const { waitType = 'loading', data } = payload
@@ -7,7 +7,6 @@ const auth = async ({ dispatch }: any, payload: any) => {
       root: true,
     })
     await window.$nuxt.$auth.loginWith('local', { data })
-    notifySuccess({ text: 'User login Success ' })
     return true
   } catch (e) {
     notifyException(e)
