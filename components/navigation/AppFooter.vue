@@ -4,22 +4,38 @@
       <nav class="l-footer__nav">
         <ul class="l-footer__nav__list">
           <li class="l-footer__nav__item">
-            <a class="l-footer__nav__link" href="./terms/">利用規約</a>
-          </li>
-          <li class="l-footer__nav__item">
-            <a class="l-footer__nav__link" href="./privacy/"
-              >プライバシーポリシー</a
+            <nuxt-link
+              :to="localePath({ name: 'terms' })"
+              class="l-footer__nav__link"
+              >利用規約</nuxt-link
             >
           </li>
           <li class="l-footer__nav__item">
-            <a class="l-footer__nav__link" href="./cookie/">クッキーポリシー</a>
+            <nuxt-link
+              :to="localePath({ name: 'privacy' })"
+              class="l-footer__nav__link"
+              >プライバシーポリシー</nuxt-link
+            >
           </li>
           <li class="l-footer__nav__item">
-            <a class="l-footer__nav__link" href="./company/">運営会社概要</a>
+            <nuxt-link
+              :to="localePath({ name: 'cookie' })"
+              class="l-footer__nav__link"
+              >クッキーポリシー</nuxt-link
+            >
           </li>
           <li class="l-footer__nav__item">
-            <a class="l-footer__nav__link" href="./inquiry/"
-              >お問い合わせ(FAQ)</a
+            <nuxt-link
+              :to="localePath({ name: 'company' })"
+              class="l-footer__nav__link"
+              >運営会社概要</nuxt-link
+            >
+          </li>
+          <li class="l-footer__nav__item">
+            <nuxt-link
+              :to="localePath({ name: 'inquiry' })"
+              class="l-footer__nav__link"
+              >お問い合わせ(FAQ)</nuxt-link
             >
           </li>
         </ul>
