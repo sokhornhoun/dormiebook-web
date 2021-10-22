@@ -104,6 +104,7 @@ const passwordNew = async ({ dispatch }: any, payload: any) => {
     const resp = await userService.passNew(data)
     if (resp.success) {
       notifySuccess({ text: resp.message })
+      await window.$nuxt.$router.push(window.$nuxt.localePath({ name: 'login' }))
     }
     return resp
   } catch (e) {
