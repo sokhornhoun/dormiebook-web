@@ -1,8 +1,8 @@
 export default {
   login: {
     login: 'ログイン',
-    identifier: 'ユーザーネーム',
-    password: 'メールアドレス',
+    identifier: 'Email/Username',
+    password: 'Password',
   },
   reminder: {
     title: 'Password reminder',
@@ -12,6 +12,6 @@ export default {
     title: 'Password reset',
     password: 'Password',
     confirmPassword: 'Password (confirmation)',
-    node: 'Contains annotations. Contains annotations.'
-  }
+    node: 'Contains annotations. Contains annotations.',
+  },
 }

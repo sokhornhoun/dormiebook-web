@@ -27,6 +27,13 @@
             />
           </dd>
         </div>
+        <div class="c-form-forget">
+          <nuxt-link
+            class="c-form__suggest__link"
+            :to="localePath({ name: 'reminder' })"
+            >パスワード忘れ</nuxt-link
+          >
+        </div>
         <div class="c-form__item"><recaptcha /></div>
         <div class="c-form__submit__outer">
           <button class="c-form__submit c-button" type="submit">
