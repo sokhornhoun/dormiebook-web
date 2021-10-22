@@ -1,3 +1,4 @@
 export * from './clipboard'
 export * from './vue-shortkey'
-// export * from './slick-carousel'
+export * from './bootstrap-vue'
+

@@ -1,5 +1,5 @@
 import config from './config'
-const { i18n, axios, auth, storage, waiting, recaptcha, googleFonts, bootstrapVue } = config
+const { i18n, axios, auth, storage, waiting, recaptcha, googleFonts } = config
 export default {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
   ssr: false,
@@ -88,7 +88,7 @@ export default {
     '@nuxtjs/universal-storage',
     'vue-waiting/nuxt',
     '@nuxtjs/recaptcha',
-    'bootstrap-vue/nuxt',
+    // 'bootstrap-vue/nuxt',
     '@nuxtjs/i18n',
   ],
   i18n,
@@ -98,7 +98,7 @@ export default {
   waiting,
   recaptcha,
   googleFonts,
-  bootstrapVue,
+  // bootstrapVue,
   optimizedImages: {
     optimizeImages: true
   },
