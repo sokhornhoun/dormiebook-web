@@ -1,8 +1,8 @@
 export default {
   login: {
     login: 'ログイン',
-    identifier: 'ユーザーネーム',
-    password: 'メールアドレス',
+    identifier: 'メールアドレス / ユーザ名 ',
+    password: 'パスワード',
   },
   reminder: {
     title: 'パスワードリマインダー',
