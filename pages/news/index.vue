@@ -9,14 +9,10 @@
           <article class="p-news__item c-topics__item">
             <a class="c-topics__link" @click="showItem(item.id)">
               <time class="c-topics__date" datetime="2021-01-01">
-                {{ item.postedAt | simpleDateFormat('YYYY-MM-DD') }}</time
+                {{ item.postedAt | simpleDateFormat('YYYY/MM/DD') }}</time
               >
-              <div
-                v-for="tags in item.tags"
-                :key="tags.id"
-                class="c-topics__label -new"
-              >
-                {{ tags.name }}
+              <div class="c-topics__label -new">
+                {{ item.tags[0].name }}
               </div>
               <div class="c-topics__title">
                 {{ item.title }}
