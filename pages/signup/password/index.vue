@@ -67,6 +67,9 @@ export default Vue.extend({
         const response = await this.$store.dispatch('user/setPassword', {
           data: this.form,
         })
+        if (response === true) {
+          await this.$router.push(this.localePath({ name: 'login' }))
+        }
       } catch (e) {
         notifyError(e)
       }

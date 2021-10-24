@@ -62,8 +62,9 @@ const setPassword = async ({ dispatch }: any, payload: any) => {
     )
     if (resp.success) {
       notifySuccess({ text: resp.message })
+      return true
     }
-    return resp
+    return false
   } catch (e) {
     notifyException(e)
   } finally {
@@ -71,6 +72,7 @@ const setPassword = async ({ dispatch }: any, payload: any) => {
       root: true,
     })
   }
+  return false
 }
 
 const reminderEmail = async ({ dispatch }: any, payload: any) => {
@@ -84,7 +86,6 @@ const reminderEmail = async ({ dispatch }: any, payload: any) => {
     if (resp.success) {
       notifySuccess({ text: resp.message })
     }
-    await window.$nuxt.$router.push(window.$nuxt.localePath({ name: 'login' }))
   } catch (e) {
     notifyException(e)
   } finally {
