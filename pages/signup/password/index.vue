@@ -21,7 +21,6 @@
               class="c-form-input"
               type="password"
             />
-            <div class="c-form__notes">注釈が入ります。注釈が入ります。</div>
           </dd>
         </dl>
         <div class="c-form__submit__outer">
@@ -68,9 +67,6 @@ export default Vue.extend({
         const response = await this.$store.dispatch('user/setPassword', {
           data: this.form,
         })
-        if (response === true) {
-          await this.$router.push(this.localePath({ name: 'login' }))
-        }
       } catch (e) {
         notifyError(e)
       }

@@ -84,7 +84,7 @@ const reminderEmail = async ({ dispatch }: any, payload: any) => {
     if (resp.success) {
       notifySuccess({ text: resp.message })
     }
-    return resp
+    await window.$nuxt.$router.push(window.$nuxt.localePath({ name: 'login' }))
   } catch (e) {
     notifyException(e)
   } finally {
