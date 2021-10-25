@@ -2167,7 +2167,6 @@ iframe {
 
 .p-top__section__more__button::after {
   font-family: "Material Icons";
-  content: '\e145';
 }
 
 .p-top__event__link {
@@ -3088,7 +3087,7 @@ iframe {
     max-width: 740px;
   }
   .p-top__hero__slider__picture {
-    opacity: 0;
+    opacity: 1;
     position: relative;
     height: 510px;
     -webkit-transition: 0.6s opacity cubic-bezier(0.4, 0, 1, 1);
