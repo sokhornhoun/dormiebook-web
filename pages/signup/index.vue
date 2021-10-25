@@ -23,15 +23,20 @@
           </button>
         </div>
         <div class="c-form__suggest">
-          アカウントをお持ちの方は<a
+          アカウントをお持ちの方は
+          <nuxt-link
+            :to="localePath({ name: 'login' })"
             class="c-form__suggest__link"
-            href="../login/"
-            >ログイン</a
+          > ログイン </nuxt-link
           >
         </div>
       </form>
       <div class="c-form__return">
-        <a class="c-form__return__link" href="../">トップへ戻る</a>
+        <nuxt-link
+          :to="localePath({ name: 'index' })"
+          class="c-form__return__link"
+        > {{ $t('common.backTop') }} </nuxt-link
+        >
       </div>
     </section>
   </main>

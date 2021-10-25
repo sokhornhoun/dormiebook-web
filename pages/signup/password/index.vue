@@ -33,7 +33,11 @@
         </div>
       </form>
       <div class="c-form__return">
-        <a class="c-form__return__link" href="../">トップへ戻る</a>
+        <nuxt-link
+          :to="localePath({ name: 'index' })"
+          class="c-form__return__link"
+        > {{ $t('common.backTop') }} </nuxt-link
+        >
       </div>
     </section>
   </main>
