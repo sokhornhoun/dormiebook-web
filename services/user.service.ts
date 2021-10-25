@@ -5,6 +5,10 @@ export class UserService extends BaseService {
     super('users', props)
   }
 
+  async getPointHistory() {
+    return await this.submit('get', `${this.endpoint}/pointHistory` )
+  }
+
   async passReset(data: any) {
     return await this.submit('post', `${this.endpoint}/password/reset`, data )
   }
