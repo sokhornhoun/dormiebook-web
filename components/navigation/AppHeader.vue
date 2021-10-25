@@ -84,19 +84,24 @@
           type="checkbox"
         />
         <label class="l-header__member is-login" for="header-member-check">
-          <a class="l-header__member__link" href="./member_edit/">
+          <nuxt-link
+            :to="localePath({ name: 'profile-id' })"
+            class="l-header__member__link"
+          >
             <img
               v-if="!user.icon"
               src="@/assets/images/common/picture-profile.png"
             />
             <img v-if="user.icon" :src="user.icon" />
-          </a>
+          </nuxt-link>
         </label>
         <ul class="l-header__member__menu is-pc">
           <li class="l-header__member__menu__item">
-            <a class="l-header__member__menu__link" href="./member_edit/">{{
-              $t('menu.navbar.profile')
-            }}</a>
+            <nuxt-link
+              :to="localePath({ name: 'profile-id' })"
+              class="l-header__member__menu__link"
+              >{{ $t('menu.navbar.profile') }}</nuxt-link
+            >
           </li>
           <li class="l-header__member__menu__item">
             <a class="l-header__member__menu__link" href="./deposit/">{{
