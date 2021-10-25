@@ -26,7 +26,7 @@
               src="@/assets/images/common/picture-profile.png"
             />
             <img v-if="user.icon" :src="user.icon" />
-            {{ $t('menu.navbar.username') }}
+            {{ user.username }}
           </a>
         </div>
         <ul class="l-header__nav__list">
@@ -93,6 +93,7 @@
               src="@/assets/images/common/picture-profile.png"
             />
             <img v-if="user.icon" :src="user.icon" />
+            {{ user.username }}
           </nuxt-link>
         </label>
         <ul class="l-header__member__menu is-pc">
