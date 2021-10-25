@@ -2,7 +2,8 @@
   <section class="l-container--single">
     <form class="c-form" @submit.prevent="actionSave">
       <h1 class="c-heading--lv1">{{ $t('label.reminder.title') }}</h1>
-      <MBTextField v-model="email" :label="$t('label.reminder.email')" :error-messages="$errors.first('email')" name="password" />
+      <MBTextField v-model="form.email" :label="$t('label.reminder.email')" :error-messages="$errors.first('email')" name="email" />
+      <div class="c-form__item"><recaptcha /></div>
       <div class="c-form__submit__outer">
         <button class="c-form__submit c-button" type="submit">{{ $t('common.send') }}</button>
       </div>
@@ -14,17 +15,27 @@
 <script lang="ts">
 import Vue from 'vue'
 import MBTextField from '~/components/MBTextField.vue'
+import { notifyError } from '~/util'
 export default Vue.extend({
   name: 'Reminder',
   components: { MBTextField },
   data() {
     return {
-      email: '',
+      form: {
+        email: '',
+        token: '',
+      }
     }
   },
   methods: {
     async actionSave() {
-      await this.$store.dispatch('user/reminderEmail', { data: { email: this.email } })
+      try {
+        this.form.token = await this.$recaptcha.getResponse()
+        await this.$store.dispatch('user/reminderEmail', { data: this.form })
+        await this.$recaptcha.reset()
+      } catch (e) {
+        notifyError({ text: 'Please confirm you are not a robot.' })
+      }
     }
   }
 })
