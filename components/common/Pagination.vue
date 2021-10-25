@@ -47,6 +47,9 @@ export default {
 }
 </script>
 <style>
+.pagination {
+  display: flex;
+}
 .page-item.disabled .page-link {
   background-color: transparent;
 }
