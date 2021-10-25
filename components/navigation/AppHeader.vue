@@ -20,14 +20,17 @@
       </h1>
       <nav class="l-header__nav">
         <div v-if="loggedIn" class="l-header__nav__profile">
-          <a class="l-header__nav__profile__link" href="./member_edit/">
+          <nuxt-link
+            :to="localePath({ name: 'profile-id' })"
+            class="l-header__nav__profile__link"
+          >
             <img
               v-if="!user.icon"
               src="@/assets/images/common/picture-profile.png"
             />
             <img v-if="user.icon" :src="user.icon" />
             {{ user.username }}
-          </a>
+          </nuxt-link>
         </div>
         <ul class="l-header__nav__list">
           <li v-if="!loggedIn" class="l-header__nav__item is-sp">
@@ -64,14 +67,14 @@
             <nuxt-link
               :to="localePath({ name: 'deposit' })"
               class="l-header__member__menu__link"
-            >{{ $t('menu.navbar.deposit') }}</nuxt-link
+              >{{ $t('menu.navbar.deposit') }}</nuxt-link
             >
           </li>
           <li v-if="loggedIn" class="l-header__nav__item is-sp">
             <nuxt-link
               :to="localePath({ name: 'payment' })"
               class="l-header__member__menu__link"
-            >{{ $t('menu.navbar.deposit') }}</nuxt-link
+              >{{ $t('menu.navbar.deposit') }}</nuxt-link
             >
           </li>
         </ul>
@@ -112,14 +115,14 @@
             <nuxt-link
               :to="localePath({ name: 'deposit' })"
               class="l-header__member__menu__link"
-            >{{ $t('menu.navbar.deposit') }}</nuxt-link
+              >{{ $t('menu.navbar.deposit') }}</nuxt-link
             >
           </li>
           <li class="l-header__member__menu__item">
             <nuxt-link
               :to="localePath({ name: 'payment' })"
               class="l-header__member__menu__link"
-            >{{ $t('menu.navbar.payment') }}</nuxt-link
+              >{{ $t('menu.navbar.payment') }}</nuxt-link
             >
           </li>
           <li class="l-header__member__menu__item">
