@@ -1895,6 +1895,20 @@ iframe {
   font-weight: 700;
 }
 
+.p-news_tags {
+  display: flex;
+  padding: 0 0 10px;
+}
+.p-news__article__tags {
+  float: left;
+  margin-right: 10px;
+  color: #f7f8fb;
+  display: block;
+  background-color: #ff5454;
+  border-radius: 100vw;
+  padding: 0 10px;
+}
+
 .p-news__article__info {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -3836,6 +3850,7 @@ iframe {
     font-size: 1.8rem;
     line-height: 1.5;
   }
+
   .p-news__article__info {
     margin-bottom: 12px;
     padding: 10px 0;
