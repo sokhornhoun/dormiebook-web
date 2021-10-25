@@ -2460,6 +2460,7 @@ iframe {
     width: 34px;
     height: 34px;
     margin-right: 10px;
+    border-radius: 50%;
   }
   .is-login .l-header__member__link::after {
     position: absolute;
@@ -3398,6 +3399,7 @@ iframe {
     width: 40px;
     height: 40px;
     margin-right: 5%;
+    border-radius: 50%;
   }
   .l-header__nav__list {
     border-top: 1px solid #ccc;
