@@ -20,21 +20,22 @@
       </h1>
       <nav class="l-header__nav">
         <div v-if="loggedIn" class="l-header__nav__profile">
-          <a class="l-header__nav__profile__link" href="./member_edit/">
-            <img
-              v-if="!user.icon"
-              src="@/assets/images/common/picture-profile.png"
-            />
+          <nuxt-link
+            :to="localePath({ name: 'profile-id' })"
+            class="l-header__nav__profile__link"
+          ><img
+            v-if="!user.icon"
+            src="@/assets/images/common/picture-profile.png"
+          />
             <img v-if="user.icon" :src="user.icon" />
-            {{ user.username }}
-          </a>
+            {{ user.username }}</nuxt-link
+          >
         </div>
         <ul class="l-header__nav__list">
           <li v-if="!loggedIn" class="l-header__nav__item is-sp">
             <nuxt-link
               :to="localePath({ name: 'login' })"
               class="l-header__nav__link"
-              href="../login/"
               >{{ $t('menu.navbar.login') }}</nuxt-link
             >
           </li>
@@ -71,7 +72,7 @@
             <nuxt-link
               :to="localePath({ name: 'payment' })"
               class="l-header__member__menu__link"
-            >{{ $t('menu.navbar.deposit') }}</nuxt-link
+            >{{ $t('menu.navbar.payment') }}</nuxt-link
             >
           </li>
         </ul>
