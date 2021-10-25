@@ -62,6 +62,7 @@ import { mapWaitingGetters } from 'vue-waiting'
 import { notifyError } from '~/util'
 export default Vue.extend({
   name: 'Login',
+  layout: 'empty',
   data() {
     return {
       form: {

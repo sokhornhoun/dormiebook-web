@@ -1577,6 +1577,7 @@ iframe {
   display: block;
   position: relative;
   border: 1px solid #ff5454;
+  margin-left: 12px;
 }
 
 .p-event__link img {
