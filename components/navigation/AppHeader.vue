@@ -126,7 +126,6 @@
           <li class="l-header__member__menu__item">
             <a
               class="l-header__member__menu__link"
-              href="#"
               @click="logout()"
               >{{ $t('menu.navbar.logout') }}</a
             >
