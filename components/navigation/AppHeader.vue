@@ -61,14 +61,18 @@
             >
           </li>
           <li v-if="loggedIn" class="l-header__nav__item is-sp">
-            <a class="l-header__nav__link" href="./deposit/">{{
-              $t('menu.navbar.deposit')
-            }}</a>
+            <nuxt-link
+              :to="localePath({ name: 'deposit' })"
+              class="l-header__member__menu__link"
+            >{{ $t('menu.navbar.deposit') }}</nuxt-link
+            >
           </li>
           <li v-if="loggedIn" class="l-header__nav__item is-sp">
-            <a class="l-header__nav__link" href="./payment/">{{
-              $t('menu.navbar.withdrawal')
-            }}</a>
+            <nuxt-link
+              :to="localePath({ name: 'payment' })"
+              class="l-header__member__menu__link"
+            >{{ $t('menu.navbar.deposit') }}</nuxt-link
+            >
           </li>
         </ul>
         <div v-if="loggedIn" class="l-header__nav__logout">
@@ -104,14 +108,18 @@
             >
           </li>
           <li class="l-header__member__menu__item">
-            <a class="l-header__member__menu__link" href="./deposit/">{{
-              $t('menu.navbar.deposit')
-            }}</a>
+            <nuxt-link
+              :to="localePath({ name: 'deposit' })"
+              class="l-header__member__menu__link"
+            >{{ $t('menu.navbar.deposit') }}</nuxt-link
+            >
           </li>
           <li class="l-header__member__menu__item">
-            <a class="l-header__member__menu__link" href="./payment/">{{
-              $t('menu.navbar.withdrawal')
-            }}</a>
+            <nuxt-link
+              :to="localePath({ name: 'payment' })"
+              class="l-header__member__menu__link"
+            >{{ $t('menu.navbar.payment') }}</nuxt-link
+            >
           </li>
           <li class="l-header__member__menu__item">
             <a

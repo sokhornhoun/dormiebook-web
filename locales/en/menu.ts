@@ -15,5 +15,6 @@ export default {
     withdrawal: 'Withdrawal',
     book: 'Book',
     username: 'Username',
+    payment: '支払い',
   },
 }
