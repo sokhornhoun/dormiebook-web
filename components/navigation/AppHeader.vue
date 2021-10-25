@@ -50,7 +50,7 @@
           <li class="l-header__nav__item">
             <nuxt-link
               class="l-header__nav__link"
-              :to="localePath({ name: 'event' })"
+              :to="localePath({ name: 'book' })"
               >{{ $t('menu.navbar.book') }}</nuxt-link
             >
           </li>
