@@ -17,6 +17,7 @@ const locales = [
 const locale = process.env.LOCALE || 'ja'
 export default {
   locales,
+  strategy: 'no_prefix',
   defaultLocale: locale,
   lazy: true,
   vueI18n: {
@@ -30,11 +31,5 @@ export default {
     syncMessages: true,
     syncRouteParams: true,
   },
-  // detectBrowserLanguage: false,
-  detectBrowserLanguage: {
-    useCookie: true,
-    cookieKey: 'i18n_redirected',
-    alwaysRedirect: true,
-    fallbackLocale: locale,
-  },
+  detectBrowserLanguage: false,
 }
