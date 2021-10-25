@@ -3593,6 +3593,13 @@ iframe {
   }
   .c-pager {
     margin-top: 16px;
+    justify-content: flex-start;
+  }
+  .c-pager .mobile-prev {
+    margin-right: 11px;
+  }
+  .c-pager .pagination .page-link {
+    margin-left: 8px !important;
   }
   .c-pager__item {
     width: 9.3vw;
@@ -3829,7 +3836,7 @@ iframe {
     line-height: 1.1;
   }
   .p-news__item:first-child .c-topics__link {
-    padding-top: 0;
+    padding-top: 0 16px;
   }
   .p-news__article__title {
     font-size: 18px;

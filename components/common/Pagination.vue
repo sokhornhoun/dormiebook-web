@@ -7,7 +7,7 @@
       hide-goto-end-buttons
       prev-text="<"
       next-text=">"
-      prev-class="c-pager__item c-pager__control -prev"
+      prev-class="c-pager__item c-pager__control -prev mobile-prev"
       next-class="c-pager__item c-pager__control -next"
       :per-page="perPage"
       class="c-pager__item"
