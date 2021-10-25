@@ -45,6 +45,7 @@ import { mapWaitingGetters } from 'vue-waiting'
 import { notifyError } from '~/util'
 export default Vue.extend({
   name: 'SetPassword',
+  layout: 'empty',
   data() {
     return {
       form: {

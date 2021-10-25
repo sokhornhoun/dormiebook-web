@@ -45,6 +45,7 @@ import MBTextField from '~/components/MBTextField.vue'
 export default Vue.extend({
   name: 'Signup',
   components: { MBTextField },
+  layout: 'empty',
   data() {
     return {
       form: {

@@ -30,6 +30,7 @@ import MBTextField from '~/components/MBTextField.vue'
 export default Vue.extend({
   name: 'PasswordReset',
   components: { MBTextField },
+  layout: 'empty',
   data() {
     return {
       form: {

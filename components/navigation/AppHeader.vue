@@ -65,7 +65,7 @@
             <nuxt-link
               :to="localePath({ name: 'deposit' })"
               class="l-header__member__menu__link"
-            >{{ $t('menu.navbar.deposit') }}</nuxt-link
+              >{{ $t('menu.navbar.deposit') }}</nuxt-link
             >
           </li>
           <li v-if="loggedIn" class="l-header__nav__item is-sp">
@@ -113,14 +113,14 @@
             <nuxt-link
               :to="localePath({ name: 'deposit' })"
               class="l-header__member__menu__link"
-            >{{ $t('menu.navbar.deposit') }}</nuxt-link
+              >{{ $t('menu.navbar.deposit') }}</nuxt-link
             >
           </li>
           <li class="l-header__member__menu__item">
             <nuxt-link
               :to="localePath({ name: 'payment' })"
               class="l-header__member__menu__link"
-            >{{ $t('menu.navbar.payment') }}</nuxt-link
+              >{{ $t('menu.navbar.payment') }}</nuxt-link
             >
           </li>
           <li class="l-header__member__menu__item">
