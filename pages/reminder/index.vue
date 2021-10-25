@@ -2,13 +2,22 @@
   <section class="l-container--single">
     <form class="c-form" @submit.prevent="actionSave">
       <h1 class="c-heading--lv1">{{ $t('label.reminder.title') }}</h1>
-      <MBTextField v-model="form.email" :label="$t('label.reminder.email')" :error-messages="$errors.first('email')" name="email" />
+      <MBTextField
+        v-model="form.email"
+        :label="$t('label.reminder.email')"
+        :error-messages="$errors.first('email')"
+        name="email"
+      />
       <div class="c-form__item"><recaptcha /></div>
       <div class="c-form__submit__outer">
-        <button class="c-form__submit c-button" type="submit">{{ $t('common.send') }}</button>
+        <button class="c-form__submit c-button" type="submit">
+          {{ $t('common.send') }}
+        </button>
       </div>
     </form>
-    <div class="c-form__return"><a class="c-form__return__link" href="../">{{ $t('common.backTop') }}</a></div>
+    <div class="c-form__return">
+      <a class="c-form__return__link" href="../">{{ $t('common.backTop') }}</a>
+    </div>
   </section>
 </template>
 
@@ -19,12 +28,13 @@ import { notifyError } from '~/util'
 export default Vue.extend({
   name: 'Reminder',
   components: { MBTextField },
+  layout: 'empty',
   data() {
     return {
       form: {
         email: '',
         token: '',
-      }
+      },
     }
   },
   methods: {
@@ -36,8 +46,7 @@ export default Vue.extend({
       } catch (e) {
         notifyError({ text: 'Please confirm you are not a robot.' })
       }
-    }
-  }
+    },
+  },
 })
 </script>
-
