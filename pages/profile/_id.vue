@@ -2,7 +2,7 @@
   <main class="l-main">
     <section class="p-memberEdit c-mypage l-container--middle">
       <div class="c-mypage__inner">
-        <h1 class="c-mypage__heading">メンバー情報編集</h1>
+        <h1 class="c-mypage__heading">{{ $t('label.profile.title') }}</h1>
         <form class="p-memberEdit__form" action="">
           <div class="p-memberEdit__basic">
             <div class="p-memberEdit__basic__picture">
@@ -21,53 +21,66 @@
             </div>
             <div class="p-memberEdit__basic__list">
               <dl class="c-form__item">
-                <dt class="c-form__title">ユーザー名</dt>
+                <dt class="c-form__title">
+                  {{ $t('label.profile.username') }}
+                </dt>
                 <dd class="c-form__body">
                   <input
                     class="c-form-input"
                     type="text"
                     name="username"
-                    placeholder="username"
+                    :placeholder="detail.username"
                   />
                 </dd>
               </dl>
               <dl class="c-form__item">
-                <dt class="c-form__title">メールアドレス</dt>
+                <dt class="c-form__title">{{ $t('label.profile.email') }}</dt>
                 <dd class="c-form__body">
                   <input
                     class="c-form-input"
                     type="text"
                     name="mailaddress"
-                    placeholder="sample@mail.com"
+                    :placeholder="detail.email"
                   />
                 </dd>
               </dl>
               <dl class="c-form__item">
-                <dt class="c-form__title">パスワード</dt>
+                <dt class="c-form__title">
+                  {{ $t('label.profile.password') }}
+                </dt>
                 <dd class="c-form__body">
-                  <input class="c-form-input" type="password" name="password" />
+                  <input
+                    class="c-form-input"
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                  />
                 </dd>
               </dl>
             </div>
           </div>
           <dl class="p-memberEdit__form__item">
             <dt class="p-memberEdit__form__title">
-              所持ポイント<br />
+              {{ $t('label.profile.point') }}<br />
               <a
                 class="p-memberEdit__form__title__link"
                 href="../point_history/"
-                >ポイント履歴</a
+                >{{ $t('label.profile.point_his') }}</a
               >
             </dt>
             <dd class="p-memberEdit__form__body p-memberEdit__point">
-              000,000,000 pt
+              {{ detail.points + detail.freePoints }} pt
             </dd>
           </dl>
           <dl class="p-memberEdit__form__item">
-            <dt class="p-memberEdit__form__title">ウォレット</dt>
+            <dt class="p-memberEdit__form__title">
+              {{ $t('label.profile.wallet') }}
+            </dt>
             <dd class="p-memberEdit__form__body">
               <dl class="p-memberEdit__form__input__outer c-form__item">
-                <dt class="c-form__title">通貨</dt>
+                <dt class="c-form__title">
+                  {{ $t('label.profile.currency') }}
+                </dt>
                 <dd class="c-form__body">
                   <div class="c-form-pulldown__outer">
                     <select class="c-form-pulldown" name="currency">
@@ -80,16 +93,16 @@
                 </dd>
               </dl>
               <dl class="c-form__item">
-                <dt class="c-form__title">ウォレットアドレス</dt>
+                <dt class="c-form__title">{{ $t('label.profile.address') }}</dt>
                 <dd class="c-form__body">
                   <input
                     class="c-form-input"
                     type="text"
                     name="walletaddress"
-                    placeholder="walletaddress"
+                    placeholder="Wallet Address"
                   />
                   <button class="p-memberEdit__form__button" type="button">
-                    ウォレットを追加
+                    {{ $t('label.profile.add_wallet') }}
                   </button>
                 </dd>
               </dl>
@@ -97,7 +110,7 @@
           </dl>
           <div class="c-button__outer">
             <button class="c-mypage__submit c-button" type="submit">
-              更新
+              {{ $t('label.profile.update') }}
             </button>
           </div>
         </form>
@@ -108,7 +121,17 @@
 
 <script lang="ts">
 import Vue from 'vue'
+import { Context } from '@nuxt/types'
 export default Vue.extend({
   name: 'ProfileDetail',
+  fetch(ctx: Context): Promise<void> | void {
+    const { id } = ctx.params
+    ctx.store.dispatch('user/detail', id)
+  },
+  computed: {
+    detail() {
+      return this.$store.getters['user/detail']
+    },
+  },
 })
 </script>

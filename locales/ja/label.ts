@@ -19,4 +19,17 @@ export default {
     username: 'ユーザー名',
     email: '電子メールアドレス',
   },
+  profile: {
+    title: 'メンバー情報編集',
+    username: 'ユーザー名',
+    email: 'メールアドレス',
+    password: 'パスワード',
+    point: '所持ポイント',
+    point_his: 'ポイント履歴',
+    wallet: 'ウォレット',
+    currency: '通貨',
+    address: 'ウォレットアドレス',
+    add_wallet: 'ウォレットを追加',
+    update: '更新',
+  },
 }
