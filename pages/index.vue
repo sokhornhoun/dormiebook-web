@@ -29,7 +29,7 @@
           <h2 class="p-top__section__heading">新着イベント</h2>
           <div class="p-top__section__more is-sp">
             <nuxt-link
-              :to="localePath({ name: 'event' })"
+              :to="localePath({ name: 'book' })"
               class="p-top__section__more__button"
               >さらに</nuxt-link
             >
@@ -53,7 +53,7 @@
               :key="index"
               class="p-event__item"
             >
-              <a class="p-event__link" href="../event/detail/">
+              <a class="p-event__link" @click="showBookDetail">
                 <time class="p-event__postdate" datetime="2021-05-08">
                   {{ event.date }}
                 </time>
@@ -176,6 +176,9 @@ export default {
   methods: {
     showItem(id) {
       this.$router.push(this.localePath({ name: 'news-id', params: { id } }))
+    },
+    showBookDetail() {
+      this.$router.push(this.localePath({ name: 'book-id', params: { id: 'simple' } }))
     },
   },
 }

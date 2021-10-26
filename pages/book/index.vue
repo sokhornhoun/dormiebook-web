@@ -36,7 +36,7 @@
               :key="index"
               class="p-event__item"
             >
-              <a class="p-event__link" href="../event/detail/">
+              <a class="p-event__link" @click="showBookDetail">
                 <time class="p-event__postdate" datetime="2021-05-08">
                   {{ event.date }}
                 </time>
@@ -77,7 +77,7 @@
               :key="index"
               class="p-event__item"
             >
-              <a class="p-event__link" href="../event/detail/">
+              <a class="p-event__link" @click="showBookDetail">
                 <time class="p-event__postdate" datetime="2021-05-08">
                   {{ event.date }}
                 </time>
@@ -117,7 +117,7 @@
             :key="index"
             class="p-event__item"
           >
-            <a class="p-event__link" href="../event/detail/">
+            <a class="p-event__link" @click="showBookDetail">
               <time class="p-event__postdate" datetime="2021-05-08">
                 {{ event.date }}
               </time>
@@ -188,5 +188,10 @@ export default {
       ],
     }
   },
+  methods: {
+    showBookDetail() {
+      this.$router.push(this.localePath({ name: 'book-id', params: { id: 'simple' } }))
+    },
+  }
 }
 </script>
