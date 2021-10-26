@@ -81,124 +81,18 @@
           </div>
         </div>
         <div class="p-top__news__list">
-          <article class="p-top__news__item c-topics__item">
-            <a class="c-topics__link" href="./news/detail/">
-              <time class="c-topics__date" datetime="2021-01-01"
-                >2021/01/01</time
+          <article
+            v-for="(news, index) in getNews"
+            :key="index"
+            class="p-top__news__item c-topics__item"
+          >
+            <a class="c-topics__link" @click="showItem(news.id)">
+              <time class="c-topics__date" datetime="2021-01-01">
+                {{ news.postedAt | simpleDateFormat('YYYY/MM/DD') }}</time
               >
-              <div class="c-topics__label -new">新着</div>
+              <div class="c-topics__label -new">{{ news.tags[0].name }}</div>
               <div class="c-topics__title">
-                ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。
-              </div>
-            </a>
-          </article>
-          <article class="p-top__news__item c-topics__item">
-            <a class="c-topics__link" href="./news/detail/">
-              <time class="c-topics__date" datetime="2021-01-01"
-                >2021/01/01</time
-              >
-              <div class="c-topics__label -new">新着</div>
-              <div class="c-topics__title">
-                ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。
-              </div>
-            </a>
-          </article>
-          <article class="p-top__news__item c-topics__item">
-            <a class="c-topics__link" href="./news/detail/">
-              <time class="c-topics__date" datetime="2021-01-01"
-                >2021/01/01</time
-              >
-              <div class="c-topics__label -new">新着</div>
-              <div class="c-topics__title">
-                ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。
-              </div>
-            </a>
-          </article>
-          <article class="p-top__news__item c-topics__item">
-            <a class="c-topics__link" href="./news/detail/">
-              <time class="c-topics__date" datetime="2021-01-01"
-                >2021/01/01</time
-              >
-              <div class="c-topics__label -new">新着</div>
-              <div class="c-topics__title">
-                ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。
-              </div>
-            </a>
-          </article>
-          <article class="p-top__news__item c-topics__item">
-            <a class="c-topics__link" href="./news/detail/">
-              <time class="c-topics__date" datetime="2021-01-01"
-                >2021/01/01</time
-              >
-              <div class="c-topics__label -new">新着</div>
-              <div class="c-topics__title">
-                ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。
-              </div>
-            </a>
-          </article>
-          <article class="p-top__news__item c-topics__item">
-            <a class="c-topics__link" href="./news/detail/">
-              <time class="c-topics__date" datetime="2021-01-01"
-                >2021/01/01</time
-              >
-              <div class="c-topics__label -new">新着</div>
-              <div class="c-topics__title">
-                ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。
-              </div>
-            </a>
-          </article>
-          <article class="p-top__news__item c-topics__item">
-            <a class="c-topics__link" href="./news/detail/">
-              <time class="c-topics__date" datetime="2021-01-01"
-                >2021/01/01</time
-              >
-              <div class="c-topics__label -new">新着</div>
-              <div class="c-topics__title">
-                ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。
-              </div>
-            </a>
-          </article>
-          <article class="p-top__news__item c-topics__item">
-            <a class="c-topics__link" href="./news/detail/">
-              <time class="c-topics__date" datetime="2021-01-01"
-                >2021/01/01</time
-              >
-              <div class="c-topics__label -new">新着</div>
-              <div class="c-topics__title">
-                ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。
-              </div>
-            </a>
-          </article>
-          <article class="p-top__news__item c-topics__item">
-            <a class="c-topics__link" href="./news/detail/">
-              <time class="c-topics__date" datetime="2021-01-01"
-                >2021/01/01</time
-              >
-              <div class="c-topics__label -new">新着</div>
-              <div class="c-topics__title">
-                ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。
-              </div>
-            </a>
-          </article>
-          <article class="p-top__news__item c-topics__item">
-            <a class="c-topics__link" href="./news/detail/">
-              <time class="c-topics__date" datetime="2021-01-01"
-                >2021/01/01</time
-              >
-              <div class="c-topics__label -new">新着</div>
-              <div class="c-topics__title">
-                ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。
-              </div>
-            </a>
-          </article>
-          <article class="p-top__news__item c-topics__item">
-            <a class="c-topics__link" href="./news/detail/">
-              <time class="c-topics__date" datetime="2021-01-01"
-                >2021/01/01</time
-              >
-              <div class="c-topics__label -new">新着</div>
-              <div class="c-topics__title">
-                ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。ニュースタイトルが入ります。
+                {{ news.title }}
               </div>
             </a>
           </article>
@@ -261,9 +155,27 @@ export default {
       ],
     }
   },
+  async fetch({ store }) {
+    await store.dispatch('news/all', {
+      fn: (proxy) => {
+        proxy.setParameters({ page: 1, limit: 10 })
+      },
+    })
+  },
   computed: {
     loggedIn() {
       return this.$auth.loggedIn
+    },
+    getNews() {
+      return this.$store.getters['news/all']
+    },
+    pagination() {
+      return this.$store.getters['news/pagination']
+    },
+  },
+  methods: {
+    showItem(id) {
+      this.$router.push(this.localePath({ name: 'news-id', params: { id } }))
     },
   },
 }
