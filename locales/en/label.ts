@@ -19,4 +19,17 @@ export default {
     username: 'Username',
     email: 'Email address',
   },
+  profile: {
+    title: 'User Profile',
+    username: 'Username',
+    email: 'Email',
+    password: 'Password',
+    point: 'Points',
+    point_his: 'Point History',
+    wallet: 'User Wallet',
+    currency: 'Currency',
+    address: 'Wallet Address',
+    add_wallet: 'Add Wallet Address',
+    update: 'Update',
+  },
 }
