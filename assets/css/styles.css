@@ -3613,10 +3613,10 @@ iframe {
     justify-content: flex-start;
   }
   .c-pager .mobile-prev {
-    margin-right: 11px;
+    margin-right: 8px;
   }
   .c-pager .pagination .page-link {
-    margin-left: 8px !important;
+    margin-left: 4px !important;
   }
   .c-pager__item {
     width: 9.3vw;
