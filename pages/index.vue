@@ -87,7 +87,7 @@
             class="p-top__news__item c-topics__item"
           >
             <nuxt-link
-              :to="localePath({ name: 'news-id' })"
+              :to="localePath({ name: 'news-id', params: { id } })"
               class="c-topics__link"
             >
               <time class="c-topics__date" datetime="2021-01-01">
