@@ -13,12 +13,14 @@
             <time class="p-news__article__date" datetime="2021-01-01">
               {{ detail.postedAt | simpleDateFormat('YYYY/MM/DD HH:MM') }}</time
             >
-            <div
-              v-for="tags in detail.tags"
-              :key="tags.id"
-              class="p-news__article__label c-topics__label -new"
-            >
-              {{ tags.name }}
+            <div class="p-news_tags">
+              <div
+                v-for="tags in detail.tags"
+                :key="tags.id"
+                class="p-news__article__label c-topics__label -new"
+              >
+                {{ tags.name }}
+              </div>
             </div>
           </div>
           <div class="p-news__article__body">

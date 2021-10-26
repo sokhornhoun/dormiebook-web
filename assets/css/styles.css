@@ -1395,6 +1395,9 @@ iframe {
 
 .c-topics__label.-new {
   background-color: #ff5454;
+  display: block;
+  float: left;
+  margin: 3px;
 }
 
 .c-topics__label.-event {
