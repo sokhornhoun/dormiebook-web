@@ -23,10 +23,10 @@
           <nuxt-link
             :to="localePath({ name: 'profile-id' })"
             class="l-header__nav__profile__link"
-          ><img
-            v-if="!user.icon"
-            src="@/assets/images/common/picture-profile.png"
-          />
+            ><img
+              v-if="!user.icon"
+              src="@/assets/images/common/picture-profile.png"
+            />
             <img v-if="user.icon" :src="user.icon" />
             {{ user.username }}</nuxt-link
           >
@@ -72,7 +72,7 @@
             <nuxt-link
               :to="localePath({ name: 'payment' })"
               class="l-header__member__menu__link"
-            >{{ $t('menu.navbar.payment') }}</nuxt-link
+              >{{ $t('menu.navbar.payment') }}</nuxt-link
             >
           </li>
         </ul>
@@ -88,7 +88,11 @@
           class="l-header__member__check"
           type="checkbox"
         />
-        <label class="l-header__member is-login" for="header-member-check">
+        <label
+          class="l-header__member is-login"
+          for="header-member-check"
+          @click="openMenu"
+        >
           <nuxt-link
             :to="localePath({ name: 'profile-id' })"
             class="l-header__member__link"
@@ -101,7 +105,11 @@
             {{ user.username }}
           </nuxt-link>
         </label>
-        <ul class="l-header__member__menu is-pc">
+        <ul
+          id="header__member__menu"
+          class="l-header__member__menu is-pc"
+          @click="closeMenu"
+        >
           <li class="l-header__member__menu__item">
             <nuxt-link
               :to="localePath({ name: 'profile-id' })"
@@ -124,11 +132,9 @@
             >
           </li>
           <li class="l-header__member__menu__item">
-            <a
-              class="l-header__member__menu__link"
-              @click="logout()"
-              >{{ $t('menu.navbar.logout') }}</a
-            >
+            <a class="l-header__member__menu__link" @click="logout()">{{
+              $t('menu.navbar.logout')
+            }}</a>
           </li>
         </ul>
       </div>
@@ -158,6 +164,11 @@
 import Vue from 'vue'
 export default Vue.extend({
   name: 'AppHeader',
+  data() {
+    return {
+      toggledNav: false,
+    }
+  },
   computed: {
     loggedIn() {
       return this.$auth.loggedIn
@@ -166,10 +177,22 @@ export default Vue.extend({
       return this.$auth.user
     },
   },
+  watch: {
+    $route() {
+      this.toggledNav = false
+    },
+  },
   methods: {
     async logout() {
       await this.$auth.logout()
       await this.$router.replace(this.localePath({ name: 'login' }))
+    },
+    closeMenu() {
+      document.getElementById('header__member__menu').style.display = 'none'
+      window.location.reload()
+    },
+    openMenu() {
+      document.getElementById('header__member__menu').style.display = 'block'
     },
   },
 })
