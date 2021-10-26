@@ -178,11 +178,17 @@ export default Vue.extend({
       await this.$router.replace(this.localePath({ name: 'login' }))
     },
     closeMenu() {
-      document.getElementById('header__member__menu').style.display = 'none'
+      const closeId = document.getElementById('header__member__menu')
+      if (closeId !== null) {
+        closeId.style.display = 'none'
+      }
       window.location.reload()
     },
     openMenu() {
-      document.getElementById('header__member__menu').style.display = 'block'
+      const openId = document.getElementById('header__member__menu')
+      if (openId !== null) {
+        openId.style.display = 'block'
+      }
     },
   },
 })
