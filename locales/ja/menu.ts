@@ -15,6 +15,6 @@ export default {
     withdrawal: '出金',
     book: 'ブック',
     username: 'ユーザーネーム',
-    payment: '支払い',
+    payment: '出金',
   },
 }
