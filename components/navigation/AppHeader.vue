@@ -164,22 +164,12 @@
 import Vue from 'vue'
 export default Vue.extend({
   name: 'AppHeader',
-  data() {
-    return {
-      toggledNav: false,
-    }
-  },
   computed: {
     loggedIn() {
       return this.$auth.loggedIn
     },
     user() {
       return this.$auth.user
-    },
-  },
-  watch: {
-    $route() {
-      this.toggledNav = false
     },
   },
   methods: {
