@@ -46,16 +46,18 @@
           <nuxt-link
             :to="localePath({ name: 'signup' })"
             class="c-form__suggest__link"
-          > ログイン </nuxt-link
           >
+            サインアップ
+          </nuxt-link>
         </div>
       </form>
       <div class="c-form__return">
         <nuxt-link
           :to="localePath({ name: 'index' })"
           class="c-form__return__link"
-        > {{ $t('common.backTop') }} </nuxt-link
         >
+          {{ $t('common.backTop') }}
+        </nuxt-link>
       </div>
     </section>
   </main>
