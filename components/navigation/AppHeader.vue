@@ -21,7 +21,7 @@
       <nav class="l-header__nav">
         <div v-if="loggedIn" class="l-header__nav__profile">
           <nuxt-link
-            :to="localePath({ name: 'profile-id' })"
+            :to="localePath({ name: 'profile-id', params: { id: user.id } })"
             class="l-header__nav__profile__link"
             ><img
               v-if="!user.icon"
@@ -112,7 +112,7 @@
         >
           <li class="l-header__member__menu__item">
             <nuxt-link
-              :to="localePath({ name: 'profile-id' })"
+              :to="localePath({ name: 'profile-id', params: { id: user.id } })"
               class="l-header__member__menu__link"
               >{{ $t('menu.navbar.profile') }}</nuxt-link
             >
