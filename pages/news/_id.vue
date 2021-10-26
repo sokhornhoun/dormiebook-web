@@ -25,7 +25,7 @@
             <div class="p-news__article__label c-topics__label -new">新着</div>
           </div>
           <div class="p-news__article__body">
-            <img :src="detail.icon" />
+            <img :src="detail.icon" class="p-news-img" />
             <p>
               {{ detail.content }}
             </p>

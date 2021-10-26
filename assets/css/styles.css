@@ -1896,17 +1896,20 @@ iframe {
 }
 
 .p-news_tags {
-  display: flex;
+  display: flow-root;
   padding: 0 0 10px;
 }
 .p-news__article__tags {
   float: left;
-  margin-right: 10px;
+  margin: 4px;
   color: #f7f8fb;
   display: block;
   background-color: #ff5454;
   border-radius: 100vw;
   padding: 0 10px;
+}
+.p-news-img {
+  max-width: 500px;
 }
 
 .p-news__article__info {
