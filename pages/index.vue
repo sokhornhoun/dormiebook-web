@@ -86,10 +86,7 @@
             :key="index"
             class="p-top__news__item c-topics__item"
           >
-            <nuxt-link
-              :to="localePath({ name: 'news-id', params: { id } })"
-              class="c-topics__link"
-            >
+            <a class="c-topics__link" @click="showItem(news.id)">
               <time class="c-topics__date" datetime="2021-01-01">
                 {{ news.postedAt | simpleDateFormat('YYYY/MM/DD') }}</time
               >
@@ -97,7 +94,7 @@
               <div class="c-topics__title">
                 {{ news.title }}
               </div>
-            </nuxt-link>
+            </a>
           </article>
         </div>
       </section>
@@ -174,6 +171,11 @@ export default {
     },
     pagination() {
       return this.$store.getters['news/pagination']
+    },
+  },
+  methods: {
+    showItem(id) {
+      this.$router.push(this.localePath({ name: 'news-id', params: { id } }))
     },
   },
 }
