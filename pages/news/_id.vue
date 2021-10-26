@@ -6,15 +6,6 @@
       </div>
       <div class="c-pageContents l-container--middle">
         <article class="p-news__article">
-          <div class="p-news_tags">
-            <div
-              v-for="tags in detail.tags"
-              :key="tags.id"
-              class="p-news__article__tags"
-            >
-              {{ tags.name }}
-            </div>
-          </div>
           <h2 class="p-news__article__title">
             {{ detail.title }}
           </h2>
@@ -22,7 +13,13 @@
             <time class="p-news__article__date" datetime="2021-01-01">
               {{ detail.postedAt | simpleDateFormat('YYYY/MM/DD HH:MM') }}</time
             >
-            <div class="p-news__article__label c-topics__label -new">新着</div>
+            <div
+              v-for="tags in detail.tags"
+              :key="tags.id"
+              class="p-news__article__label c-topics__label -new"
+            >
+              {{ tags.name }}
+            </div>
           </div>
           <div class="p-news__article__body">
             <img :src="detail.icon" class="p-news-img" />
