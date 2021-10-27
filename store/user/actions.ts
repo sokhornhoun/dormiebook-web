@@ -18,9 +18,7 @@ const detail = async ({ commit }: any, id: string) => {
   try {
     const { data } = await userService.find(id)
     commit(DETAIL, data)
-  } catch (e) {
-    notifyException(e)
-  }
+  } catch (e) {}
 }
 
 const create = async ({ dispatch }: any, payload: any) => {
