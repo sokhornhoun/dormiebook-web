@@ -132,11 +132,6 @@
           </article>
         </VueSlickCarousel>
       </section>
-      <div class="p-event__toall c-button__outer">
-        <a class="p-event__toall__button c-button" href="../DUMMY"
-          >全てのイベントを見る</a
-        >
-      </div>
     </div>
   </section>
 </template>
