@@ -18,8 +18,12 @@
           >Boomar</nuxt-link
         >
       </h1>
-      <nav class="l-header__nav">
-        <div v-if="loggedIn" class="l-header__nav__profile">
+      <nav class="l-header__nav" @click="closeMenuMobile">
+        <div
+          v-if="loggedIn"
+          class="l-header__nav__profile"
+          @click="closeMenuMobile"
+        >
           <nuxt-link
             :to="localePath({ name: 'profile-id', params: { id: user.id } })"
             class="l-header__nav__profile__link"
@@ -31,7 +35,7 @@
             {{ user.username }}</nuxt-link
           >
         </div>
-        <ul class="l-header__nav__list">
+        <ul class="l-header__nav__list" @click="closeMenuMobile">
           <li v-if="!loggedIn" class="l-header__nav__item is-sp">
             <nuxt-link
               :to="localePath({ name: 'login' })"
@@ -94,7 +98,7 @@
           @click="openMenu"
         >
           <nuxt-link
-            :to="localePath({ name: 'profile-id' })"
+            :to="localePath({ name: 'profile-id', params: { id: user.id } })"
             class="l-header__member__link"
           >
             <img
@@ -150,6 +154,7 @@
           <nuxt-link
             :to="localePath({ name: 'signup' })"
             class="l-header__member__link"
+            @click="closeMenuMobile"
           >
             <img src="@/assets/images/common/picture-profile.png" />
             {{ $t('menu.navbar.signup') }}
@@ -190,6 +195,14 @@ export default Vue.extend({
         openId.style.display = 'block'
       }
     },
+    closeMenuMobile() {
+      const closeId = document.getElementById(
+        'header-nav-check'
+      ) as HTMLInputElement
+      if (closeId !== null) {
+        closeId.checked = false
+      }
+    },
   },
 })
 </script>
@@ -199,7 +212,7 @@ export default Vue.extend({
   text-decoration: none;
 }
 .l-header__nav__item a:hover {
-  color: white;
+  color: #ff3636;
   text-decoration: none;
 }
 </style>
