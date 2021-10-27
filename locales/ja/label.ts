@@ -17,7 +17,7 @@ export default {
   signup: {
     title: 'サインアップ',
     username: 'ユーザー名',
-    email: '電子メールアドレス',
+    email: 'メールアドレス',
   },
   profile: {
     title: 'メンバー情報編集',
