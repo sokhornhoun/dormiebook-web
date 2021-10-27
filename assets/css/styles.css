@@ -1395,6 +1395,9 @@ iframe {
 
 .c-topics__label.-new {
   background-color: #ff5454;
+  display: block;
+  float: left;
+  margin: 3px;
 }
 
 .c-topics__label.-event {
@@ -1898,6 +1901,7 @@ iframe {
 .p-news_tags {
   display: flow-root;
   padding: 0 0 10px;
+  margin-top: 15px;
 }
 .p-news__article__tags {
   float: left;
