@@ -784,7 +784,6 @@ template {
 *:before {
   -webkit-box-sizing: border-box;
           box-sizing: border-box;
-  margin-top: 10px;
 }
 
 h1,
@@ -1044,7 +1043,9 @@ iframe {
   max-height: 100vw;
   overflow: inherit;
 }
-
+.c-form__item {
+  margin-top: 20px;
+}
 .c-button, .c-button--return {
   display: -webkit-box;
   display: -ms-flexbox;
