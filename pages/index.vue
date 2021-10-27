@@ -126,14 +126,14 @@ export default {
       eventBets: [
         {
           image: require('@/assets/images/common/banner-event.png'),
-          data: '2021/05/08',
+          date: '2021/05/08',
           status: '投票受付中',
           deadline: '2021/05/31 00:00まで',
           state: 'p-event__status__outer -voting',
         },
         {
           image: require('@/assets/images/common/banner-event.png'),
-          data: '2021/05/08',
+          date: '2021/05/08',
           status: '投票終了',
           deadline: '2021/05/31 00:00まで',
           state: 'p-event__status__outer -votingends',
@@ -147,7 +147,7 @@ export default {
         },
         {
           image: require('@/assets/images/common/banner-event.png'),
-          data: '2021/05/08',
+          date: '2021/05/08',
           status: '投票受付中',
           deadline: '2021/05/31 00:00まで',
           state: 'p-event__status__outer -voting',
