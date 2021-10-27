@@ -784,6 +784,7 @@ template {
 *:before {
   -webkit-box-sizing: border-box;
           box-sizing: border-box;
+  margin-top: 10px;
 }
 
 h1,
@@ -1177,6 +1178,7 @@ iframe {
 .c-form__suggest__link {
   color: #ff3636;
   text-decoration: underline;
+  float: right;
 }
 
 .c-form__suggest__link:hover {
