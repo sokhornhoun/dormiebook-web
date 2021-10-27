@@ -79,7 +79,7 @@
           </div>
           <div class="c-button__outer">
             <button class="c-mypage__submit c-button" type="submit">
-              購入
+              出金
             </button>
           </div>
         </form>

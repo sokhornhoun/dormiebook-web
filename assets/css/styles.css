@@ -1043,7 +1043,9 @@ iframe {
   max-height: 100vw;
   overflow: inherit;
 }
-
+.c-form__item {
+  margin-top: 20px;
+}
 .c-button, .c-button--return {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -1177,6 +1179,7 @@ iframe {
 .c-form__suggest__link {
   color: #ff3636;
   text-decoration: underline;
+  float: right;
 }
 
 .c-form__suggest__link:hover {
