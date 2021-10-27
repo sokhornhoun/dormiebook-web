@@ -6,7 +6,11 @@
         <form class="p-memberEdit__form" action="">
           <div class="p-memberEdit__basic">
             <div class="p-memberEdit__basic__picture">
-              <img src="@/assets/images/common/picture-profile.png" />
+              <img
+                v-if="!detail.icon"
+                src="@/assets/images/common/picture-profile.png"
+              />
+              <img v-if="detail.icon" :src="detail.icon" />
               <label
                 class="p-memberEdit__basic__picture__label"
                 for="member_picture"
