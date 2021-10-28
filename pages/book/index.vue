@@ -41,9 +41,9 @@
               </time>
               <img src="@/assets/images/common/banner-event.png" />
               <div :class="getState(event.status)">
-                <div class="p-event__status">{{ event.status }}</div>
+                <div class="p-event__status">{{ getStatus(event.status) }}</div>
                 <time class="p-event__deadline" datetime="2021-05-31">
-                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }}
+                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }} まで
                 </time>
               </div>
             </a>
@@ -80,9 +80,9 @@
               </time>
               <img src="@/assets/images/common/banner-event.png" />
               <div :class="getState(event.status)">
-                <div class="p-event__status">{{ event.status }}</div>
+                <div class="p-event__status">{{ getStatus(event.status) }}</div>
                 <time class="p-event__deadline" datetime="2021-05-31">
-                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }}
+                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }} まで
                 </time>
               </div>
             </a>
@@ -119,9 +119,9 @@
               </time>
               <img src="@/assets/images/common/banner-event.png" />
               <div :class="getState(event.status)">
-                <div class="p-event__status">{{ event.status }}</div>
+                <div class="p-event__status">{{ getStatus(event.status) }}</div>
                 <time class="p-event__deadline" datetime="2021-05-31">
-                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }}
+                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }} まで
                 </time>
               </div>
             </a>
@@ -187,6 +187,26 @@ export default {
           stateClass = 'p-event__status__outer -voting'
       }
       return stateClass
+    },
+    getStatus(status) {
+      let statusJapan = ''
+      switch (status) {
+        case 'Open' :
+          statusJapan = '投票受付中'
+          break
+        case 'Closed':
+          statusJapan = '投票終了'
+          break
+        case 'Result':
+          statusJapan = 'イベント終了'
+          break
+        case 'Canceled':
+          statusJapan = 'イベントキャンセル'
+          break
+        default:
+          statusJapan = '投票受付中'
+      }
+      return statusJapan
     }
   }
 }
