@@ -4,13 +4,6 @@
       <h1 class="c-pageTitle__heading">イベント</h1>
     </div>
     <div class="c-pageContents l-container--middle">
-      <form class="p-event__search">
-        <input
-          class="p-event__search__input c-form-input"
-          type="text"
-          placeholder="ゲーム検索"
-        />
-      </form>
       <section v-if="getBooks.length > 0" class="p-event__section">
         <h2 class="p-event__section__heading">
           <i
