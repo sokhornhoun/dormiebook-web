@@ -86,9 +86,40 @@
   </section>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-export default Vue.extend({
+<script>
+import * as $ from '@/assets/js/libraries'
+export default {
   name: 'EventDetail',
-})
+  mounted() {
+    var betAcnt = 0;
+    var betAcnt_ubound = $('[data-js="betA-counter"]').attr('data-cnt');
+    $({
+      count: betAcnt
+    }).animate({
+      count: betAcnt + betAcnt_ubound
+    }, {
+      duration: 2600,
+      easing: 'swing',
+      progress: function progress() {
+        $('[data-js="betA-counter"]').find('.p-event__article__bet__guage__label__counter').text(Math.ceil(this.count));
+      }
+    });
+    var betBcnt = 0;
+    var betBcnt_ubound = $('[data-js="betB-counter"]').attr('data-cnt');
+    $({
+      count: betBcnt
+    }).animate({
+      count: betBcnt + betBcnt_ubound
+    }, {
+      duration: 2600,
+      easing: 'swing',
+      progress: function progress() {
+        $('[data-js="betB-counter"]').find('.p-event__article__bet__guage__label__counter').text(Math.ceil(this.count));
+      }
+    });
+    $('[data-js="betA-counter"]').css('width', betAcnt_ubound + '%');
+    $('[data-js="betB-counter"]').css('width', betBcnt_ubound + '%');
+    $('.p-event__article__bet__guage').addClass('is-start');
+  }
+}
 </script>
