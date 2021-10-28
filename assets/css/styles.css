@@ -1179,7 +1179,6 @@ iframe {
 .c-form__suggest__link {
   color: #ff3636;
   text-decoration: underline;
-  float: right;
 }
 
 .c-form__suggest__link:hover {
