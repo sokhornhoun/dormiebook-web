@@ -64,7 +64,7 @@
                     <time class="p-event__deadline" datetime="2021-05-31">
                       {{
                         event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm')
-                      }}
+                      }}まで
                     </time>
                   </div>
                 </a>
