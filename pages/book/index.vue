@@ -1,7 +1,7 @@
 <template>
   <section class="p-event">
     <div class="c-pageTitle">
-      <h1 class="c-pageTitle__heading">イベント</h1>
+      <h1 class="c-pageTitle__heading">ブック一覧</h1>
     </div>
     <div class="c-pageContents l-container--middle">
       <form class="p-event__search">
