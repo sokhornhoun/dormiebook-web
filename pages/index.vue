@@ -47,7 +47,7 @@
               :responsive="responsive"
               class="p-event__list"
               data-js="event-page-slider"
-              :autoplay="false"
+              :autoplay="true"
             >
               <article
                 v-for="(event, index) in getBooks"
