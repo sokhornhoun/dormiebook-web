@@ -31,5 +31,6 @@ export default {
     address: 'Wallet Address',
     add_wallet: 'Add Wallet Address',
     update: 'Update',
+    pt: 'pt',
   },
 }

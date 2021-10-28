@@ -12,7 +12,7 @@ export default {
     title: 'パスワードリセット',
     password: 'パスワード',
     confirmPassword: 'パスワード(確認)',
-    node: '注釈が入ります。注釈が入ります。'
+    node: '注釈が入ります。注釈が入ります。',
   },
   signup: {
     title: 'サインアップ',
@@ -31,5 +31,6 @@ export default {
     address: 'ウォレットアドレス',
     add_wallet: 'ウォレットを追加',
     update: '更新',
+    pt: 'ポイント',
   },
 }
