@@ -35,38 +35,42 @@
             >
           </div>
         </div>
-        <div class="p-top__event__list" data-js="event-slider">
-          <VueSlickCarousel
-            ref="slick"
-            :arrows="true"
-            :infinite="true"
-            :slides-to-show="3"
-            :slides-to-scroll="1"
-            :center-mode="true"
-            :responsive="responsive"
-            class="p-event__list"
-            data-js="event-page-slider"
-            :autoplay="true"
-          >
-            <article
-              v-for="(event, index) in eventBets"
-              :key="index"
-              class="p-event__item"
+        <div class="p-top__event__list1 p-top__event__list">
+          <section v-if="getBooks.length > 0" class="p-event__section">
+            <VueSlickCarousel
+              ref="slick2"
+              :arrows="true"
+              :infinite="true"
+              :slides-to-show="3"
+              :slides-to-scroll="1"
+              :center-mode="true"
+              :responsive="responsive"
+              class="p-event__list"
+              data-js="event-page-slider"
+              :autoplay="true"
             >
-              <a class="p-event__link" @click="showBookDetail">
-                <time class="p-event__postdate" datetime="2021-05-08">
-                  {{ event.date }}
-                </time>
-                <img :src="event.image" />
-                <div :class="event.state">
-                  <div class="p-event__status">{{ event.status }}</div>
-                  <time class="p-event__deadline" datetime="2021-05-31">
-                    {{ event.deadline }}
+              <article
+                v-for="(event, index) in getBooks"
+                :key="index"
+                class="p-event__item"
+              >
+                <a class="p-event__link" @click="showBookDetail">
+                  <time class="p-event__postdate" datetime="2021-05-08">
+                    {{ event.postDate | simpleDateFormat }}
                   </time>
-                </div>
-              </a>
-            </article>
-          </VueSlickCarousel>
+                  <img src="@/assets/images/common/banner-event.png" />
+                  <div :class="getState(event.status)">
+                    <div class="p-event__status">{{ event.status }}</div>
+                    <time class="p-event__deadline" datetime="2021-05-31">
+                      {{
+                        event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm')
+                      }}まで
+                    </time>
+                  </div>
+                </a>
+              </article>
+            </VueSlickCarousel>
+          </section>
         </div>
       </section>
       <section class="p-top__news p-top__section">
@@ -123,42 +127,17 @@ export default {
           settings: 'unslick',
         },
       ],
-      eventBets: [
-        {
-          image: require('@/assets/images/common/banner-event.png'),
-          date: '2021/05/08',
-          status: '投票受付中',
-          deadline: '2021/05/31 00:00まで',
-          state: 'p-event__status__outer -voting',
-        },
-        {
-          image: require('@/assets/images/common/banner-event.png'),
-          date: '2021/05/08',
-          status: '投票終了',
-          deadline: '2021/05/31 00:00まで',
-          state: 'p-event__status__outer -votingends',
-        },
-        {
-          image: require('@/assets/images/common/banner-event.png'),
-          data: '2021/05/08',
-          status: 'イベント終了',
-          deadline: '2021/05/31 00:00まで',
-          state: 'p-event__status__outer -finish',
-        },
-        {
-          image: require('@/assets/images/common/banner-event.png'),
-          date: '2021/05/08',
-          status: '投票受付中',
-          deadline: '2021/05/31 00:00まで',
-          state: 'p-event__status__outer -voting',
-        },
-      ],
     }
   },
   async fetch({ store }) {
     await store.dispatch('news/all', {
       fn: (proxy) => {
         proxy.setParameters({ page: 1, limit: 10 })
+      },
+    })
+    await store.dispatch('book/all', {
+      fn: (proxy) => {
+        proxy.setParameters({ page: 1, limit: 30 })
       },
     })
   },
@@ -172,22 +151,39 @@ export default {
     pagination() {
       return this.$store.getters['news/pagination']
     },
+    getBooks() {
+      return this.$store.getters['book/all']
+    },
   },
   methods: {
     showItem(id) {
       this.$router.push(this.localePath({ name: 'news-id', params: { id } }))
     },
     showBookDetail() {
-      this.$router.push(this.localePath({ name: 'book-id', params: { id: 'simple' } }))
+      this.$router.push(
+        this.localePath({ name: 'book-id', params: { id: 'simple' } })
+      )
+    },
+    getState(status) {
+      let stateClass = ''
+      switch (status) {
+        case 'Open':
+          stateClass = 'p-event__status__outer -voting'
+          break
+        case 'Closed':
+          stateClass = 'p-event__status__outer -votingends'
+          break
+        case 'Result':
+          stateClass = 'p-event__status__outer -finish'
+          break
+        case 'Canceled':
+          stateClass = 'p-event__status__outer -votingends'
+          break
+        default:
+          stateClass = 'p-event__status__outer -voting'
+      }
+      return stateClass
     },
   },
 }
 </script>
-<style>
-.p-top__event__list .slick-active {
-  width: 320px !important;
-}
-.p-top__event__list .slick-list {
-  padding: 0 10px !important;
-}
-</style>

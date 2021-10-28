@@ -4,13 +4,6 @@
       <h1 class="c-pageTitle__heading">イベント</h1>
     </div>
     <div class="c-pageContents l-container--middle">
-      <form class="p-event__search">
-        <input
-          class="p-event__search__input c-form-input"
-          type="text"
-          placeholder="ゲーム検索"
-        />
-      </form>
       <section v-if="getBooks.length > 0" class="p-event__section">
         <h2 class="p-event__section__heading">
           <i
@@ -43,7 +36,8 @@
               <div :class="getState(event.status)">
                 <div class="p-event__status">{{ getStatus(event.status) }}</div>
                 <time class="p-event__deadline" datetime="2021-05-31">
-                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }} まで
+                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }}
+                  まで
                 </time>
               </div>
             </a>
@@ -82,7 +76,8 @@
               <div :class="getState(event.status)">
                 <div class="p-event__status">{{ getStatus(event.status) }}</div>
                 <time class="p-event__deadline" datetime="2021-05-31">
-                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }} まで
+                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }}
+                  まで
                 </time>
               </div>
             </a>
@@ -121,7 +116,8 @@
               <div :class="getState(event.status)">
                 <div class="p-event__status">{{ getStatus(event.status) }}</div>
                 <time class="p-event__deadline" datetime="2021-05-31">
-                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }} まで
+                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }}
+                  まで
                 </time>
               </div>
             </a>
@@ -166,12 +162,14 @@ export default {
   },
   methods: {
     showBookDetail() {
-      this.$router.push(this.localePath({ name: 'book-id', params: { id: 'simple' } }))
+      this.$router.push(
+        this.localePath({ name: 'book-id', params: { id: 'simple' } })
+      )
     },
     getState(status) {
       let stateClass = ''
       switch (status) {
-        case 'Open' :
+        case 'Open':
           stateClass = 'p-event__status__outer -voting'
           break
         case 'Closed':
@@ -191,7 +189,7 @@ export default {
     getStatus(status) {
       let statusJapan = ''
       switch (status) {
-        case 'Open' :
+        case 'Open':
           statusJapan = '投票受付中'
           break
         case 'Closed':
@@ -207,7 +205,7 @@ export default {
           statusJapan = '投票受付中'
       }
       return statusJapan
-    }
-  }
+    },
+  },
 }
 </script>
