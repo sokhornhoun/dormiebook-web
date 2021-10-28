@@ -95,7 +95,6 @@
         <label
           class="l-header__member is-login"
           for="header-member-check"
-          @click="openMenu"
         >
           <nuxt-link
             :to="localePath({ name: 'profile-id', params: { id: user.id } })"
@@ -183,16 +182,11 @@ export default Vue.extend({
       await this.$router.replace(this.localePath({ name: 'login' }))
     },
     closeMenu() {
-      const closeId = document.getElementById('header__member__menu')
+      const closeId = document.getElementById(
+        'header-member-check'
+      ) as HTMLInputElement
       if (closeId !== null) {
-        closeId.style.display = 'none'
-      }
-      window.location.reload()
-    },
-    openMenu() {
-      const openId = document.getElementById('header__member__menu')
-      if (openId !== null) {
-        openId.style.display = 'block'
+        closeId.checked = false
       }
     },
     closeMenuMobile() {
