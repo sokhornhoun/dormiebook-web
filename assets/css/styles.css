@@ -3906,6 +3906,9 @@ iframe {
   .p-news__article__picture {
     margin: 22px 0;
   }
+  .p-news-img {
+    max-width: 100%;
+  }
   .p-payment__point {
     margin-bottom: 22px;
     padding: 20px 5%;
