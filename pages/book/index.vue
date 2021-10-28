@@ -127,7 +127,7 @@ export default {
       return this.$store.getters['book/pagination']
     },
   },
-  mounted() {
+  created() {
     $('[data-js="event-page-slider"]').not('.slick-initialized').slick({
       autoplay: false,
       infinite: true,
