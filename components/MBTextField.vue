@@ -1,42 +1,47 @@
 <template>
   <dl class="c-form__item">
-    <dt class="c-form__title"> {{ label }} </dt>
+    <dt class="c-form__title">{{ label }}</dt>
     <dd class="c-form__body">
-      <input v-model="textField" class="c-form-input" :type="type" :name="name">
-      <div class="c-form__notes"> {{ note }} </div>
+      <input
+        v-model="textField"
+        class="c-form-input"
+        :type="type"
+        :name="name"
+      />
+      <div class="c-form__notes">{{ note }}</div>
     </dd>
-    <dt class="c-form__title" style="color: red"> {{ errorMessages }} </dt>
+    <dt class="c-form__title" style="color: red">{{ errorMessages }}</dt>
   </dl>
 </template>
 
 <script>
 export default {
-  name: 'MB-TextField',
+  name: 'MBTextField',
   props: {
     value: {
       type: String,
-      required: true
+      required: true,
     },
     type: {
       type: String,
-      default: 'text'
+      default: 'text',
     },
     label: {
       type: String,
-      default: ''
+      default: '',
     },
     name: {
       type: String,
-      default: 'password'
+      default: 'password',
     },
     errorMessages: {
       type: String,
-      default: ''
+      default: '',
     },
     note: {
       type: String,
-      default: ''
-    }
+      default: '',
+    },
   },
   computed: {
     textField: {
@@ -50,4 +55,3 @@ export default {
   },
 }
 </script>
-

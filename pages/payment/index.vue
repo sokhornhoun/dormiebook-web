@@ -5,7 +5,9 @@
       <div class="p-payment__point">
         <dl class="p-payment__point__item">
           <dt class="p-payment__point__title">出金可能ポイント</dt>
-          <dd class="p-payment__point__display -withdrawable">000,000,000 pt</dd>
+          <dd class="p-payment__point__display -withdrawable">
+            000,000,000 pt
+          </dd>
         </dl>
         <dl class="p-payment__point__item">
           <dt class="p-payment__point__title">所持ポイント</dt>
@@ -17,7 +19,9 @@
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">出金通貨種別選択</dt>
             <dd class="c-mypage__form__select__body">
-              <div class="c-mypage__form__select__pulldown c-form-pulldown__outer">
+              <div
+                class="c-mypage__form__select__pulldown c-form-pulldown__outer"
+              >
                 <select class="c-form-pulldown" name="select_currency">
                   <option></option>
                   <option value="1">BTC</option>
@@ -29,7 +33,9 @@
           </dl>
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">通貨レート</dt>
-            <dd class="c-mypage__form__select__body"><span class="c-mypage__rate">$34,924.30</span></dd>
+            <dd class="c-mypage__form__select__body">
+              <span class="c-mypage__rate">$34,924.30</span>
+            </dd>
           </dl>
         </div>
         <div class="c-mypage__form__inner">
@@ -37,20 +43,30 @@
             <dt class="c-mypage__form__select__title">出金ポイント</dt>
             <dd class="c-mypage__form__select__body">
               <div class="c-mypage__form__select__input">
-                <input class="c-form-input" type="text" placeholder="000,000,000">
+                <input
+                  class="c-form-input"
+                  type="text"
+                  placeholder="000,000,000"
+                />
               </div>
             </dd>
           </dl>
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">換金金額</dt>
-            <dd class="c-mypage__form__select__body"><span class="p-payment__exchange">$100,000,000</span></dd>
+            <dd class="c-mypage__form__select__body">
+              <span class="p-payment__exchange">$100,000,000</span>
+            </dd>
           </dl>
         </div>
         <div class="c-mypage__form__inner">
           <dl class="c-mypage__form__select">
-            <dt class="c-mypage__form__select__title">ウォレットアドレス選択</dt>
+            <dt class="c-mypage__form__select__title">
+              ウォレットアドレス選択
+            </dt>
             <dd class="c-mypage__form__select__body">
-              <div class="c-mypage__form__select__pulldown c-form-pulldown__outer">
+              <div
+                class="c-mypage__form__select__pulldown c-form-pulldown__outer"
+              >
                 <select class="c-form-pulldown" name="walletaddress">
                   <option></option>
                   <option value="1">ウォレットアドレス1</option>
@@ -70,7 +86,6 @@
 
 <script>
 export default {
-  name: 'Payment'
+  name: 'Payment',
 }
 </script>
-

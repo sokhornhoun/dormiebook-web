@@ -5,32 +5,60 @@
       <form class="p-memberEdit__form" action="">
         <div class="p-memberEdit__basic">
           <div class="p-memberEdit__basic__picture">
-            <img src="@/assets/images/common/picture-profile.png">
-            <label class="p-memberEdit__basic__picture__label" for="member_picture">
-              <input class="p-memberEdit__basic__picture__input" id="member_picture" type="file" aria-label="画像を選択する">
+            <img src="@/assets/images/common/picture-profile.png" />
+            <label
+              class="p-memberEdit__basic__picture__label"
+              for="member_picture"
+            >
+              <input
+                id="member_picture"
+                class="p-memberEdit__basic__picture__input"
+                type="file"
+                aria-label="画像を選択する"
+              />
             </label>
           </div>
           <div class="p-memberEdit__basic__list">
             <dl class="c-form__item">
               <dt class="c-form__title">ユーザー名</dt>
-              <dd class="c-form__body"><input class="c-form-input" type="text" name="username" placeholder="username"></dd>
+              <dd class="c-form__body">
+                <input
+                  class="c-form-input"
+                  type="text"
+                  name="username"
+                  placeholder="username"
+                />
+              </dd>
             </dl>
             <dl class="c-form__item">
               <dt class="c-form__title">メールアドレス</dt>
-              <dd class="c-form__body"><input class="c-form-input" type="text" name="mailaddress" placeholder="sample@mail.com"></dd>
+              <dd class="c-form__body">
+                <input
+                  class="c-form-input"
+                  type="text"
+                  name="mailaddress"
+                  placeholder="sample@mail.com"
+                />
+              </dd>
             </dl>
             <dl class="c-form__item">
               <dt class="c-form__title">パスワード</dt>
-              <dd class="c-form__body"><input class="c-form-input" type="password" name="password"></dd>
+              <dd class="c-form__body">
+                <input class="c-form-input" type="password" name="password" />
+              </dd>
             </dl>
           </div>
         </div>
         <dl class="p-memberEdit__form__item">
           <dt class="p-memberEdit__form__title">
-            所持ポイント<br>
-            <a class="p-memberEdit__form__title__link" href="../point_history/">ポイント履歴</a>
+            所持ポイント<br />
+            <a class="p-memberEdit__form__title__link" href="../point_history/"
+              >ポイント履歴</a
+            >
           </dt>
-          <dd class="p-memberEdit__form__body p-memberEdit__point">000,000,000 pt</dd>
+          <dd class="p-memberEdit__form__body p-memberEdit__point">
+            000,000,000 pt
+          </dd>
         </dl>
         <dl class="p-memberEdit__form__item">
           <dt class="p-memberEdit__form__title">ウォレット</dt>
@@ -51,8 +79,15 @@
             <dl class="c-form__item">
               <dt class="c-form__title">ウォレットアドレス</dt>
               <dd class="c-form__body">
-                <input class="c-form-input" type="text" name="walletaddress" placeholder="walletaddress">
-                <button class="p-memberEdit__form__button" type="button">ウォレットを追加</button>
+                <input
+                  class="c-form-input"
+                  type="text"
+                  name="walletaddress"
+                  placeholder="walletaddress"
+                />
+                <button class="p-memberEdit__form__button" type="button">
+                  ウォレットを追加
+                </button>
               </dd>
             </dl>
           </dd>
@@ -67,7 +102,6 @@
 
 <script>
 export default {
-  name: 'ProfileEdit'
+  name: 'ProfileEdit',
 }
 </script>
-

@@ -1,8 +1,8 @@
 <template>
   <div class="progress-bar">
     <div class="info">
-      <label>{{label}}</label>
-      <label class="percentage">{{percentage}}%   </label>
+      <label>{{ label }}</label>
+      <label class="percentage">{{ percentage }}% </label>
     </div>
     <div class="background-bar"></div>
     <transition appear @before-appear="beforeEnter" @after-appear="enter">
@@ -17,12 +17,12 @@ export default {
   props: {
     value: {
       type: Number,
-      required: true
+      required: true,
     },
     label: {
       type: String,
-      default: ''
-    }
+      default: '',
+    },
   },
   computed: {
     percentage: {
@@ -32,82 +32,81 @@ export default {
       set(value) {
         this.$emit('input', value)
       },
-    }
+    },
   },
   methods: {
-    beforeEnter (el) {
+    beforeEnter(el) {
       el.style.width = 0
     },
-    enter (el) {
+    enter(el) {
       el.style.width = `${this.percentage}%`
       el.style.transition = `width 1s linear`
-    }
+    },
   },
 }
 </script>
 
 <style lang="scss">
-  $greydark: #c0cac9;
-  $black: #333;
-  $screen: #eff3f4;
-  $pink:  #ff298a;
-  $grey: #dedfe0;
+$greydark: #c0cac9;
+$black: #333;
+$screen: #eff3f4;
+$pink: #ff298a;
+$grey: #dedfe0;
 
+#app {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  vertical-align: middle;
+  height: 100vh;
+}
+.container {
+  width: 400px;
+  height: 90px;
+  display: inline-grid;
+  align-items: center;
+}
 
-  #app {
+.active {
+  label {
+    color: $pink !important;
+  }
+  .tracker-bar {
+    background: $pink !important;
+  }
+}
+.progress-bar {
+  width: 100%;
+  label {
+    color: grey;
+  }
+
+  .info {
+    font-size: 17px;
+    justify-content: space-between;
     display: flex;
-    align-items: center;
-    flex-direction: column;
-    justify-content: center;
-    text-align    : center;
-    vertical-align: middle;
-    height: 100vh;
-  }
-  .container {
-    width: 400px;
-    height: 90px;
-    display: inline-grid;
-    align-items: center;
+    color: grey;
+    text-transform: uppercase;
+
+    .percentage {
+      font-weight: bolder;
+    }
   }
 
-  .active {
-    label {
-      color: $pink !important;
-    }
-    .tracker-bar {
-      background: $pink !important;
-    }
-  }
-  .progress-bar {
+  .background-bar {
+    background: #ccc;
     width: 100%;
-    label {
-      color: grey;
-    }
-
-    .info {
-      font-size: 17px;
-      justify-content: space-between;
-      display: flex;
-      color: grey;
-      text-transform: uppercase;
-
-      .percentage {
-        font-weight: bolder;
-      }
-    }
-
-    .background-bar {
-      background: #ccc;
-      width: 100%;
-      height: 5px;
-    }
-
-    .tracker-bar {
-      background: grey;
-      height: 5px;
-      width: 0;
-      transition: width 0.5s linear;
-      margin-top: -5px;
-    }
+    height: 5px;
   }
+
+  .tracker-bar {
+    background: grey;
+    height: 5px;
+    width: 0;
+    transition: width 0.5s linear;
+    margin-top: -5px;
+  }
+}
 </style>

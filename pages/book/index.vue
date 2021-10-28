@@ -12,23 +12,13 @@
           ></i
           >新着イベント
         </h2>
-        <VueSlickCarousel
-          ref="slick1"
-          :arrows="true"
-          :infinite="true"
-          :slides-to-show="3"
-          :slides-to-scroll="1"
-          :center-mode="true"
-          :responsive="responsive"
-          class="p-event__list"
-          data-js="event-page-slider"
-        >
+        <div class="p-event__list" data-js="event-page-slider">
           <article
             v-for="(event, index) in getBooks"
             :key="index"
             class="p-event__item"
           >
-            <a class="p-event__link" @click="showBookDetail">
+            <a class="p-event__link">
               <time class="p-event__postdate" datetime="2021-05-08">
                 {{ event.postDate | simpleDateFormat }}
               </time>
@@ -42,7 +32,7 @@
               </div>
             </a>
           </article>
-        </VueSlickCarousel>
+        </div>
       </section>
       <section v-if="getBooks.length > 0" class="p-event__section">
         <h2 class="p-event__section__heading">
@@ -52,23 +42,13 @@
           ></i
           >締め切りが近いイベント
         </h2>
-        <VueSlickCarousel
-          ref="slick2"
-          :arrows="true"
-          :infinite="true"
-          :slides-to-show="3"
-          :slides-to-scroll="1"
-          :center-mode="true"
-          :responsive="responsive"
-          class="p-event__list"
-          data-js="event-page-slider"
-        >
+        <div class="p-event__list" data-js="event-page-slider">
           <article
             v-for="(event, index) in getBooks"
             :key="index"
             class="p-event__item"
           >
-            <a class="p-event__link" @click="showBookDetail">
+            <a class="p-event__link">
               <time class="p-event__postdate" datetime="2021-05-08">
                 {{ event.postDate | simpleDateFormat }}
               </time>
@@ -82,7 +62,7 @@
               </div>
             </a>
           </article>
-        </VueSlickCarousel>
+        </div>
       </section>
       <section v-if="getBooks.length > 0" class="p-event__section">
         <h2 class="p-event__section__heading">
@@ -92,23 +72,13 @@
           ></i
           >ベット数の多いイベント
         </h2>
-        <VueSlickCarousel
-          ref="slick3"
-          :arrows="true"
-          :infinite="true"
-          :slides-to-show="3"
-          :slides-to-scroll="1"
-          :center-mode="true"
-          :responsive="responsive"
-          class="p-event__list"
-          data-js="event-page-slider"
-        >
+        <div class="p-event__list" data-js="event-page-slider">
           <article
             v-for="(event, index) in getBooks"
             :key="index"
             class="p-event__item"
           >
-            <a class="p-event__link" @click="showBookDetail">
+            <a class="p-event__link">
               <time class="p-event__postdate" datetime="2021-05-08">
                 {{ event.postDate | simpleDateFormat }}
               </time>
@@ -122,19 +92,16 @@
               </div>
             </a>
           </article>
-        </VueSlickCarousel>
+        </div>
       </section>
     </div>
   </section>
 </template>
 
 <script>
-import VueSlickCarousel from 'vue-slick-carousel'
-import 'vue-slick-carousel/dist/vue-slick-carousel.css'
+import * as $ from '@/assets/js/libraries'
 export default {
   name: 'Event',
-  // doc prop | https://github.com/gs-shop/vue-slick-carousel/blob/master/src/defaultProps.js
-  components: { VueSlickCarousel },
   data() {
     return {
       responsive: [
@@ -159,6 +126,21 @@ export default {
     pagination() {
       return this.$store.getters['book/pagination']
     },
+  },
+  mounted() {
+    $('[data-js="event-page-slider"]').not('.slick-initialized').slick({
+      autoplay: false,
+      infinite: true,
+      arrows: true,
+      dots: false,
+      slidesToShow: 3,
+      slidesToScroll: 1,
+      variableWidth: true,
+      responsive: [{
+        breakpoint: 768,
+        settings: "unslick"
+      }]
+    });
   },
   methods: {
     showBookDetail() {

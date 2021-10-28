@@ -3,12 +3,18 @@
     <div class="c-mypage__inner">
       <h1 class="c-mypage__heading">ポイント履歴</h1>
       <ul class="p-pointHistory__list">
-        <li  v-for="(p, index) in pointHistories" :key="index" class="p-pointHistory__item">
+        <li
+          v-for="(p, index) in pointHistories"
+          :key="index"
+          class="p-pointHistory__item"
+        >
           <div class="p-pointHistory__label__outer">
-            <div class="p-pointHistory__label -purchase"> {{ p.status }} </div>
-            <div class="p-pointHistory__label -success"> {{ p.state }} </div>
+            <div class="p-pointHistory__label -purchase">{{ p.status }}</div>
+            <div class="p-pointHistory__label -success">{{ p.state }}</div>
           </div>
-          <time class="p-pointHistory__date" datetime="2021-05-05"> {{ p.createdAt | simpleDateFormat }} </time>
+          <time class="p-pointHistory__date" datetime="2021-05-05">
+            {{ p.createdAt | simpleDateFormat }}
+          </time>
           <div class="p-pointHistory__point">{{ p.targetPoint }} pt</div>
         </li>
       </ul>

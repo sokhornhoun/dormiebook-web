@@ -17,15 +17,18 @@
         :error-messages="$errors.first('passwordConfirm')"
       />
       <div class="c-form__submit__outer">
-        <button class="c-form__submit c-button" type="submit"> {{ $t('common.reset') }} </button>
+        <button class="c-form__submit c-button" type="submit">
+          {{ $t('common.reset') }}
+        </button>
       </div>
     </form>
     <div class="c-form__return">
       <nuxt-link
         :to="localePath({ name: 'index' })"
         class="c-form__return__link"
-      > {{ $t('common.backTop') }} </nuxt-link
       >
+        {{ $t('common.backTop') }}
+      </nuxt-link>
     </div>
   </section>
 </template>
@@ -50,11 +53,13 @@ export default Vue.extend({
     async actionSave() {
       const query: any = this.$route.query
       this.form.token = query.token
-      const response = await this.$store.dispatch('user/passwordNew', { data: this.form })
+      const response = await this.$store.dispatch('user/passwordNew', {
+        data: this.form,
+      })
       if (response) {
         await this.$router.push(this.localePath({ name: 'login' }))
       }
-    }
+    },
   },
 })
 </script>
