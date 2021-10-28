@@ -3,13 +3,13 @@
     <section class="p-top__hero">
       <div class="p-top__hero__text">
         <div
-          class="p-top__hero__text__highlight is-highlight"
+          class="p-top__hero__text__highlight"
           data-js="hero-highlight"
         >
           見出しのテキストにハイライトされている
         </div>
         <div
-          class="p-top__hero__text__highlight is-highlight"
+          class="p-top__hero__text__highlight"
           data-js="hero-highlight"
         >
           オンラインカジノ
@@ -116,6 +116,7 @@
 <script>
 import VueSlickCarousel from 'vue-slick-carousel'
 import 'vue-slick-carousel/dist/vue-slick-carousel.css'
+import * as $ from '@/assets/js/libraries'
 export default {
   name: 'Index',
   components: { VueSlickCarousel },
@@ -154,6 +155,11 @@ export default {
     getBooks() {
       return this.$store.getters['book/all']
     },
+  },
+  mounted() {
+    $('[data-js="hero-highlight"]').addClass('is-highlight');
+    $('.p-top__hero').addClass('is-active');
+    $('.p-top__hero__slider__picture').addClass('is-active');
   },
   methods: {
     showItem(id) {
