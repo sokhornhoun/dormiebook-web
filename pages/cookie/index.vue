@@ -4,8 +4,7 @@
       <div class="c-pageTitle">
         <h1 class="c-pageTitle__heading">クッキーポリシー</h1>
       </div>
-      <div class="c-pageContents l-container--middle">
-      </div>
+      <div class="c-pageContents l-container--middle"></div>
     </section>
   </main>
 </template>

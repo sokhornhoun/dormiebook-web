@@ -178,7 +178,9 @@ export default {
       this.$router.push(this.localePath({ name: 'news-id', params: { id } }))
     },
     showBookDetail() {
-      this.$router.push(this.localePath({ name: 'book-id', params: { id: 'simple' } }))
+      this.$router.push(
+        this.localePath({ name: 'book-id', params: { id: 'simple' } })
+      )
     },
   },
 }

@@ -36,8 +36,9 @@
         <nuxt-link
           :to="localePath({ name: 'index' })"
           class="c-form__return__link"
-        > {{ $t('common.backTop') }} </nuxt-link
         >
+          {{ $t('common.backTop') }}
+        </nuxt-link>
       </div>
     </section>
   </main>

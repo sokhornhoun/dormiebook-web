@@ -26,7 +26,8 @@ export default {
   props: {
     currentPage: {
       type: Number,
-      required: true,
+      required: false,
+      default: 1,
     },
     perPage: {
       type: Number,

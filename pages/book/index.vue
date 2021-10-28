@@ -43,7 +43,8 @@
               <div :class="getState(event.status)">
                 <div class="p-event__status">{{ getStatus(event.status) }}</div>
                 <time class="p-event__deadline" datetime="2021-05-31">
-                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }} まで
+                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }}
+                  まで
                 </time>
               </div>
             </a>
@@ -82,7 +83,8 @@
               <div :class="getState(event.status)">
                 <div class="p-event__status">{{ getStatus(event.status) }}</div>
                 <time class="p-event__deadline" datetime="2021-05-31">
-                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }} まで
+                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }}
+                  まで
                 </time>
               </div>
             </a>
@@ -97,17 +99,7 @@
           ></i
           >ベット数の多いイベント
         </h2>
-        <VueSlickCarousel
-          ref="slick3"
-          :arrows="true"
-          :infinite="true"
-          :slides-to-show="3"
-          :slides-to-scroll="1"
-          :center-mode="true"
-          :responsive="responsive"
-          class="p-event__list"
-          data-js="event-page-slider"
-        >
+        <common-SimpleSlick>
           <article
             v-for="(event, index) in getBooks"
             :key="index"
@@ -121,12 +113,13 @@
               <div :class="getState(event.status)">
                 <div class="p-event__status">{{ getStatus(event.status) }}</div>
                 <time class="p-event__deadline" datetime="2021-05-31">
-                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }} まで
+                  {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }}
+                  まで
                 </time>
               </div>
             </a>
           </article>
-        </VueSlickCarousel>
+        </common-SimpleSlick>
       </section>
     </div>
   </section>
@@ -166,12 +159,14 @@ export default {
   },
   methods: {
     showBookDetail() {
-      this.$router.push(this.localePath({ name: 'book-id', params: { id: 'simple' } }))
+      this.$router.push(
+        this.localePath({ name: 'book-id', params: { id: 'simple' } })
+      )
     },
     getState(status) {
       let stateClass = ''
       switch (status) {
-        case 'Open' :
+        case 'Open':
           stateClass = 'p-event__status__outer -voting'
           break
         case 'Closed':
@@ -191,7 +186,7 @@ export default {
     getStatus(status) {
       let statusJapan = ''
       switch (status) {
-        case 'Open' :
+        case 'Open':
           statusJapan = '投票受付中'
           break
         case 'Closed':
@@ -207,7 +202,7 @@ export default {
           statusJapan = '投票受付中'
       }
       return statusJapan
-    }
-  }
+    },
+  },
 }
 </script>
