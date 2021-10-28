@@ -1,5 +1,5 @@
 <template>
-  <main class="l-main">
+  <main class="l-main main-mobile">
     <section class="p-page">
       <div class="c-pageTitle">
         <h1 class="c-pageTitle__heading">プライバシーポリシー</h1>
