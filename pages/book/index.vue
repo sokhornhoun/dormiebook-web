@@ -12,7 +12,7 @@
           ></i
           >新着イベント
         </h2>
-        <div class="p-event__list" data-js="event-page-slider">
+        <common-simple-slick-open class="p-event__list">
           <article
             v-for="(event, index) in getBooks"
             :key="index"
@@ -32,7 +32,7 @@
               </div>
             </a>
           </article>
-        </div>
+        </common-simple-slick-open>
       </section>
       <section v-if="getBooks.length > 0" class="p-event__section">
         <h2 class="p-event__section__heading">
@@ -42,7 +42,7 @@
           ></i
           >締め切りが近いイベント
         </h2>
-        <div class="p-event__list" data-js="event-page-slider">
+        <common-simple-slick-result class="p-event__list">
           <article
             v-for="(event, index) in getBooks"
             :key="index"
@@ -62,7 +62,7 @@
               </div>
             </a>
           </article>
-        </div>
+        </common-simple-slick-result>
       </section>
       <section v-if="getBooks.length > 0" class="p-event__section">
         <h2 class="p-event__section__heading">
@@ -72,7 +72,7 @@
           ></i
           >ベット数の多いイベント
         </h2>
-        <div class="p-event__list" data-js="event-page-slider">
+        <common-simple-slick class="p-event__list">
           <article
             v-for="(event, index) in getBooks"
             :key="index"
@@ -92,26 +92,15 @@
               </div>
             </a>
           </article>
-        </div>
+        </common-simple-slick>
       </section>
     </div>
   </section>
 </template>
 
 <script>
-import * as $ from '@/assets/js/libraries'
 export default {
   name: 'Event',
-  data() {
-    return {
-      responsive: [
-        {
-          breakpoint: 768,
-          settings: 'unslick',
-        },
-      ],
-    }
-  },
   fetch(ctx) {
     ctx.store.dispatch('book/all', {
       fn: (proxy) => {
@@ -126,21 +115,6 @@ export default {
     pagination() {
       return this.$store.getters['book/pagination']
     },
-  },
-  created() {
-    $('[data-js="event-page-slider"]').not('.slick-initialized').slick({
-      autoplay: false,
-      infinite: true,
-      arrows: true,
-      dots: false,
-      slidesToShow: 3,
-      slidesToScroll: 1,
-      variableWidth: true,
-      responsive: [{
-        breakpoint: 768,
-        settings: "unslick"
-      }]
-    });
   },
   methods: {
     showBookDetail() {
