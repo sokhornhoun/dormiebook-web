@@ -57,7 +57,7 @@
                     class="c-form-input"
                     type="password"
                     name="password"
-                    placeholder="Password"
+                    :placeholder="$t('label.profile.password')"
                   />
                 </dd>
               </dl>
@@ -73,7 +73,8 @@
               >
             </dt>
             <dd class="p-memberEdit__form__body p-memberEdit__point">
-              {{ detail.points + detail.freePoints }} pt
+              {{ detail.points + detail.freePoints }}
+              {{ $t('label.profile.pt') }}
             </dd>
           </dl>
           <dl class="p-memberEdit__form__item">
@@ -103,7 +104,7 @@
                     class="c-form-input"
                     type="text"
                     name="walletaddress"
-                    placeholder="Wallet Address"
+                    :placeholder="$t('label.profile.address')"
                   />
                   <button class="p-memberEdit__form__button" type="button">
                     {{ $t('label.profile.add_wallet') }}
