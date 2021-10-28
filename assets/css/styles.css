@@ -2287,7 +2287,7 @@ iframe {
 .p-top__event__list1 .slick-list {
   padding: 20px 50px !important;
 }
-.p-event__item {
+.p-top__event__list1 .p-event__item {
   margin-left: -145px;
 }
 .p-top__event__list1 .slick-slide {

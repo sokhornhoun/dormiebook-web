@@ -166,12 +166,14 @@ export default {
   },
   methods: {
     showBookDetail() {
-      this.$router.push(this.localePath({ name: 'book-id', params: { id: 'simple' } }))
+      this.$router.push(
+        this.localePath({ name: 'book-id', params: { id: 'simple' } })
+      )
     },
     getState(status) {
       let stateClass = ''
       switch (status) {
-        case 'Open' :
+        case 'Open':
           stateClass = 'p-event__status__outer -voting'
           break
         case 'Closed':
@@ -187,7 +189,7 @@ export default {
           stateClass = 'p-event__status__outer -voting'
       }
       return stateClass
-    }
-  }
+    },
+  },
 }
 </script>
