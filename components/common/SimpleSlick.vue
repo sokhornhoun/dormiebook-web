@@ -5,13 +5,10 @@
 </template>
 
 <script>
-// import * as $ from 'jquery'
-// import * as $ from 'slick-carousel'
 import * as $ from '@/assets/js/libraries'
 export default {
   name: 'SimpleSlick',
   mounted() {
-    console.log($('#simple-slick'))
     $('#simple-slick').not('.slick-initialized').slick({
       autoplay: false,
       infinite: true,
