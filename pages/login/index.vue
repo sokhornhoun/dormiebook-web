@@ -45,7 +45,7 @@
           アカウントをお持ちでない方は
           <nuxt-link
             :to="localePath({ name: 'signup' })"
-            class="c-form__suggest__link"
+            class="c-form__signup__link"
           >
             サインアップ
           </nuxt-link>
