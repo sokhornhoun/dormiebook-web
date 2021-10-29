@@ -37,24 +37,16 @@
         </div>
         <div class="p-top__event__list1 p-top__event__list">
           <section v-if="getBooks.length > 0" class="p-event__section">
-            <VueSlickCarousel
-              ref="slick2"
-              :arrows="true"
-              :infinite="true"
-              :slides-to-show="3"
-              :slides-to-scroll="1"
-              :center-mode="true"
-              :responsive="responsive"
-              class="p-event__list"
-              data-js="event-page-slider"
-              :autoplay="true"
-            >
+            <common-slick-carousel>
               <article
                 v-for="(event, index) in getBooks"
                 :key="index"
                 class="p-event__item"
               >
-                <a class="p-event__link" @click="showBookDetail">
+                <nuxt-link
+                  :to="localePath({ name: 'book-id', params: { id: 'simple' } })"
+                  class="p-event__link"
+                >
                   <time class="p-event__postdate" datetime="2021-05-08">
                     {{ event.postDate | simpleDateFormat }}
                   </time>
@@ -63,13 +55,13 @@
                     <div class="p-event__status">{{ event.status }}</div>
                     <time class="p-event__deadline" datetime="2021-05-31">
                       {{
-                        event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm')
+                      event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm')
                       }}まで
                     </time>
                   </div>
-                </a>
+                </nuxt-link>
               </article>
-            </VueSlickCarousel>
+            </common-slick-carousel>
           </section>
         </div>
       </section>
@@ -114,22 +106,9 @@
   </div>
 </template>
 <script>
-import VueSlickCarousel from 'vue-slick-carousel'
-import 'vue-slick-carousel/dist/vue-slick-carousel.css'
 import * as $ from '@/assets/js/libraries'
 export default {
   name: 'Index',
-  components: { VueSlickCarousel },
-  data() {
-    return {
-      responsive: [
-        {
-          breakpoint: 768,
-          settings: 'unslick',
-        },
-      ],
-    }
-  },
   async fetch({ store }) {
     await store.dispatch('news/all', {
       fn: (proxy) => {
@@ -164,11 +143,6 @@ export default {
   methods: {
     showItem(id) {
       this.$router.push(this.localePath({ name: 'news-id', params: { id } }))
-    },
-    showBookDetail() {
-      this.$router.push(
-        this.localePath({ name: 'book-id', params: { id: 'simple' } })
-      )
     },
     getState(status) {
       let stateClass = ''
