@@ -3645,10 +3645,11 @@ iframe {
   }
   .c-pager {
     margin-top: 16px;
-    justify-content: flex-start;
+    justify-content: center;
+    margin-right: 75px;
   }
   .c-pager .mobile-prev {
-    margin-right: 8px;
+    margin-right: 0px;
   }
   .c-pager .pagination .page-link {
     margin-left: 4px !important;
