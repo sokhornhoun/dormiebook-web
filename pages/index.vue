@@ -2,16 +2,10 @@
   <div>
     <section class="p-top__hero">
       <div class="p-top__hero__text">
-        <div
-          class="p-top__hero__text__highlight"
-          data-js="hero-highlight"
-        >
+        <div class="p-top__hero__text__highlight" data-js="hero-highlight">
           見出しのテキストにハイライトされている
         </div>
-        <div
-          class="p-top__hero__text__highlight"
-          data-js="hero-highlight"
-        >
+        <div class="p-top__hero__text__highlight" data-js="hero-highlight">
           オンラインカジノ
         </div>
       </div>
@@ -37,14 +31,19 @@
         </div>
         <div class="p-top__event__list1 p-top__event__list">
           <section v-if="getBooks.length > 0" class="p-event__section">
-            <common-slick-carousel>
+            <common-simple-slick-open
+              :key="'slickKey' + slickKey"
+              :slick-setting="slickSetting"
+            >
               <article
                 v-for="(event, index) in getBooks"
                 :key="index"
                 class="p-event__item"
               >
                 <nuxt-link
-                  :to="localePath({ name: 'book-id', params: { id: 'simple' } })"
+                  :to="
+                    localePath({ name: 'book-id', params: { id: 'simple' } })
+                  "
                   class="p-event__link"
                 >
                   <time class="p-event__postdate" datetime="2021-05-08">
@@ -55,13 +54,13 @@
                     <div class="p-event__status">{{ event.status }}</div>
                     <time class="p-event__deadline" datetime="2021-05-31">
                       {{
-                      event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm')
+                        event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm')
                       }}まで
                     </time>
                   </div>
                 </nuxt-link>
               </article>
-            </common-slick-carousel>
+            </common-simple-slick-open>
           </section>
         </div>
       </section>
@@ -109,6 +108,12 @@
 import * as $ from '@/assets/js/libraries'
 export default {
   name: 'Index',
+  data() {
+    return {
+      slickKey: 0,
+      slickSetting: 'unslick',
+    }
+  },
   async fetch({ store }) {
     await store.dispatch('news/all', {
       fn: (proxy) => {
@@ -136,9 +141,10 @@ export default {
     },
   },
   mounted() {
-    $('[data-js="hero-highlight"]').addClass('is-highlight');
-    $('.p-top__hero').addClass('is-active');
-    $('.p-top__hero__slider__picture').addClass('is-active');
+    $('[data-js="hero-highlight"]').addClass('is-highlight')
+    $('.p-top__hero').addClass('is-active')
+    $('.p-top__hero__slider__picture').addClass('is-active')
+    window.addEventListener('orientationchange', this.handleOrientationChange)
   },
   methods: {
     showItem(id) {
@@ -163,6 +169,16 @@ export default {
           stateClass = 'p-event__status__outer -voting'
       }
       return stateClass
+    },
+    handleOrientationChange() {
+      const orientation = window.screen.orientation.type
+      if (orientation === 'portrait-primary') {
+        this.slickKey += 1
+        this.slickSetting = 'unslick'
+      } else if (orientation === 'landscape-primary') {
+        this.slickKey -= 1
+        this.slickSetting = 'slick'
+      }
     },
   },
 }
