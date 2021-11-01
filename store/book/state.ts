@@ -6,5 +6,26 @@ export default () => ({
     page: 1,
     pageCount: 0,
   },
+  newest: [],
+  newestPagination: {
+    count: 0,
+    total: 0,
+    page: 1,
+    pageCount: 0,
+  },
+  nearestDeadline: [],
+  nearestDeadlinePagination: {
+    count: 0,
+    total: 0,
+    page: 1,
+    pageCount: 0,
+  },
+  bets: [],
+  betsPagination: {
+    count: 0,
+    total: 0,
+    page: 1,
+    pageCount: 0,
+  },
   detail: {},
 })
