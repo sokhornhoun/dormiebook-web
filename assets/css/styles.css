@@ -3534,7 +3534,7 @@ iframe {
     display: none;
   }
   .c-button, .c-button--return {
-    width: 100%;
+    width: 100% !important;
     font-size: 18px;
     font-size: 1.8rem;
   }
