@@ -26,7 +26,7 @@
           アカウントをお持ちの方は
           <nuxt-link
             :to="localePath({ name: 'login' })"
-            class="c-form__suggest__link"
+            class="c-form__signup__link"
           >
             ログイン
           </nuxt-link>

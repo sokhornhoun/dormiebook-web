@@ -16,7 +16,6 @@
                   class="c-mypage__form__select__pulldown c-form-pulldown__outer"
                 >
                   <select class="c-form-pulldown" name="select_currency">
-                    <option></option>
                     <option value="1">BTC</option>
                     <option value="2">ETH</option>
                     <option value="3">USDT</option>
@@ -103,7 +102,6 @@
                   class="c-mypage__form__select__pulldown c-form-pulldown__outer"
                 >
                   <select class="c-form-pulldown" name="walletaddress">
-                    <option></option>
                     <option value="1">ウォレットアドレス1</option>
                     <option value="2">ウォレットアドレス2</option>
                   </select>
