@@ -24,30 +24,22 @@
               </label>
             </div>
             <div class="p-memberEdit__basic__list">
-              <dl class="c-form__item">
-                <dt class="c-form__title">
-                  {{ $t('label.profile.username') }}
-                </dt>
-                <dd class="c-form__body">
-                  <input
-                    class="c-form-input"
-                    type="text"
-                    name="username"
-                    :placeholder="detail.username"
-                  />
-                </dd>
-              </dl>
-              <dl class="c-form__item">
-                <dt class="c-form__title">{{ $t('label.profile.email') }}</dt>
-                <dd class="c-form__body">
-                  <input
-                    class="c-form-input"
-                    type="text"
-                    name="mailaddress"
-                    :placeholder="detail.email"
-                  />
-                </dd>
-              </dl>
+              <MBTextField
+                v-model="detail.username"
+                type="text"
+                name="username"
+                :label="$t('label.profile.username')"
+                placeholder="ユーザー名"
+                :error-messages="$errors.first('username')"
+              />
+              <MBTextField
+                v-model="detail.email"
+                type="text"
+                name="mailaddress"
+                :label="$t('label.profile.email')"
+                placeholder="メールアドレス"
+                :error-messages="$errors.first('email')"
+              />
               <dl class="c-form__item">
                 <dt class="c-form__title">
                   {{ $t('label.profile.password') }}
@@ -127,8 +119,10 @@
 <script lang="ts">
 import Vue from 'vue'
 import { Context } from '@nuxt/types'
+import MBTextField from '~/components/MBTextField.vue'
 export default Vue.extend({
   name: 'ProfileDetail',
+  components: { MBTextField },
   fetch(ctx: Context): Promise<void> | void {
     const { id } = ctx.params
     ctx.store.dispatch('user/detail', id)

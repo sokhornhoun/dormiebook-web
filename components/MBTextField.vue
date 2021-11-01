@@ -7,6 +7,7 @@
         class="c-form-input"
         :type="type"
         :name="name"
+        :placeholder="placeholder"
       />
       <div class="c-form__notes">{{ note }}</div>
     </dd>
@@ -27,6 +28,10 @@ export default {
       default: 'text',
     },
     label: {
+      type: String,
+      default: '',
+    },
+    placeholder: {
       type: String,
       default: '',
     },

@@ -3,30 +3,20 @@
     <section class="l-container--single">
       <form class="c-form" @submit.prevent="authenticate">
         <h1 class="c-heading--lv1">{{ $t('label.login.login') }}</h1>
-        <div class="c-form__item">
-          <div class="c-form__title">{{ $t('label.login.identifier') }}</div>
-          <div class="c-form__body">
-            <input
-              v-model="form.identifier"
-              :invalid-feedback="$errors.first('identifier')"
-              :state="$errors.nullState('identifier')"
-              class="c-form-input"
-              type="text"
-            />
-          </div>
-        </div>
-        <div class="c-form__item">
-          <dt class="c-form__title">{{ $t('label.login.password') }}</dt>
-          <dd class="c-form__body">
-            <input
-              v-model="form.password"
-              :invalid-feedback="$errors.first('password')"
-              :state="$errors.nullState('password')"
-              class="c-form-input"
-              type="password"
-            />
-          </dd>
-        </div>
+        <MBTextField
+          v-model="form.identifier"
+          name="identifier"
+          type="text"
+          :label="$t('label.login.identifier')"
+          :error-messages="$errors.first('identifier')"
+        />
+        <MBTextField
+          v-model="form.password"
+          name="password"
+          type="password"
+          :label="$t('label.login.password')"
+          :error-messages="$errors.first('password')"
+        />
         <div class="c-form-forget">
           <nuxt-link
             class="c-form__suggest__link"
@@ -66,10 +56,12 @@
 <script lang="ts">
 import Vue from 'vue'
 import { mapWaitingGetters } from 'vue-waiting'
+import MBTextField from '~/components/MBTextField.vue'
 import { notifyError } from '~/util'
 export default Vue.extend({
   name: 'Login',
   layout: 'empty',
+  components: { MBTextField },
   data() {
     return {
       form: {
