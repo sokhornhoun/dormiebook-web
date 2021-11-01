@@ -1,6 +1,7 @@
 import { BookService } from '~/services'
 import { ALL, DETAIL } from '~/util/vuex/mutation-types'
 import { notifyException } from '~/util'
+import { NEWEST, NEAREST_DEADLINE, BETS } from './mutation-types'
 
 const bookService = new BookService()
 
@@ -14,6 +15,37 @@ const all = async ({ commit }: any, param: any) => {
     commit(ALL, data)
   } catch (e) {}
 }
+const newest = async ({ commit }: any, param: any) => {
+  const { fn } = param
+  if (typeof fn === 'function') {
+    fn(bookService)
+  }
+  try {
+    const { data } = await bookService.getBooksPageByNewest()
+    commit(NEWEST, data)
+  } catch (e) {}
+}
+const nearestDeadline = async ({ commit }: any, param: any) => {
+  const { fn } = param
+  if (typeof fn === 'function') {
+    fn(bookService)
+  }
+  try {
+    const { data } = await bookService.getAllByNearestDeadline()
+    commit(NEAREST_DEADLINE, data)
+  } catch (e) {}
+}
+const bets = async ({ commit }: any, param: any) => {
+  const { fn } = param
+  if (typeof fn === 'function') {
+    fn(bookService)
+  }
+  try {
+    const { data } = await bookService.getBooksPageByBets()
+    commit(BETS, data)
+  } catch (e) {}
+}
+
 const detail = async ({ commit }: any, id: string) => {
   try {
     const { data } = await bookService.find(id)
@@ -26,4 +58,7 @@ const detail = async ({ commit }: any, id: string) => {
 export default {
   all,
   detail,
+  newest,
+  nearestDeadline,
+  bets,
 }

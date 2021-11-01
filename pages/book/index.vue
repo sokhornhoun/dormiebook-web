@@ -4,7 +4,7 @@
       <h1 class="c-pageTitle__heading">イベント</h1>
     </div>
     <div class="c-pageContents l-container--middle">
-      <section v-if="getBooks.length > 0" class="p-event__section">
+      <section v-if="newest.length > 0" class="p-event__section">
         <h2 class="p-event__section__heading">
           <i
             class="p-event__section__heading__symbol -bet"
@@ -14,7 +14,7 @@
         </h2>
         <common-simple-slick-open class="p-event__list">
           <article
-            v-for="(event, index) in getBooks"
+            v-for="(event, index) in newest"
             :key="index"
             class="p-event__item"
           >
@@ -34,7 +34,7 @@
           </article>
         </common-simple-slick-open>
       </section>
-      <section v-if="getBooks.length > 0" class="p-event__section">
+      <section v-if="nearestDeadline.length > 0" class="p-event__section">
         <h2 class="p-event__section__heading">
           <i
             class="p-event__section__heading__symbol -bet"
@@ -44,7 +44,7 @@
         </h2>
         <common-simple-slick-result class="p-event__list">
           <article
-            v-for="(event, index) in getBooks"
+            v-for="(event, index) in nearestDeadline"
             :key="index"
             class="p-event__item"
           >
@@ -64,7 +64,7 @@
           </article>
         </common-simple-slick-result>
       </section>
-      <section v-if="getBooks.length > 0" class="p-event__section">
+      <section v-if="bets.length > 0" class="p-event__section">
         <h2 class="p-event__section__heading">
           <i
             class="p-event__section__heading__symbol -bet"
@@ -74,7 +74,7 @@
         </h2>
         <common-simple-slick class="p-event__list">
           <article
-            v-for="(event, index) in getBooks"
+            v-for="(event, index) in bets"
             :key="index"
             class="p-event__item"
           >
@@ -102,18 +102,40 @@
 export default {
   name: 'Event',
   fetch(ctx) {
-    ctx.store.dispatch('book/all', {
+    ctx.store.dispatch('book/newest', {
+      fn: (proxy) => {
+        proxy.setParameters({ page: 1, limit: 30 })
+      },
+    })
+    ctx.store.dispatch('book/nearestDeadline', {
+      fn: (proxy) => {
+        proxy.setParameters({ page: 1, limit: 30 })
+      },
+    })
+    ctx.store.dispatch('book/bets', {
       fn: (proxy) => {
         proxy.setParameters({ page: 1, limit: 30 })
       },
     })
   },
   computed: {
-    getBooks() {
-      return this.$store.getters['book/all']
+    newest() {
+      return this.$store.getters['book/newest']
     },
-    pagination() {
-      return this.$store.getters['book/pagination']
+    newestPagination() {
+      return this.$store.getters['book/newestPagination']
+    },
+    nearestDeadline() {
+      return this.$store.getters['book/nearestDeadline']
+    },
+    nearestDeadlinePagination() {
+      return this.$store.getters['book/nearestDeadlinePagination']
+    },
+    bets() {
+      return this.$store.getters['book/bets']
+    },
+    betsPagination() {
+      return this.$store.getters['book/betsPagination']
     },
   },
   methods: {
