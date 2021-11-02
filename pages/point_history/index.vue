@@ -9,13 +9,19 @@
           class="p-pointHistory__item"
         >
           <div class="p-pointHistory__label__outer">
-            <div class="p-pointHistory__label -purchase">{{ p.status }}</div>
-            <div class="p-pointHistory__label -success">{{ p.state }}</div>
+            <div class="p-pointHistory__label -purchase">
+              {{ getStatus(p.status) }}
+            </div>
+            <div class="p-pointHistory__label -success">
+              {{ getState(p.state) }}
+            </div>
           </div>
           <time class="p-pointHistory__date" datetime="2021-05-05">
             {{ p.createdAt | simpleDateFormat }}
           </time>
-          <div class="p-pointHistory__point">{{ p.targetPoint }} pt</div>
+          <div class="p-pointHistory__point">
+            {{ p.targetPoint }} {{ $t('label.profile.pt') }}
+          </div>
         </li>
       </ul>
       <div class="c-pager">
@@ -39,14 +45,14 @@ export default Vue.extend({
   data() {
     return {
       page: 1,
-      limit: 30,
+      limit: 6,
     }
   },
   fetch(ctx: Context): Promise<void> | void {
     const user: any = ctx.$auth.user
     ctx.store.dispatch('point_history/all', {
       fn: (proxy: any) => {
-        proxy.setParameters({ page: 1, limit: 10, userId: user.id })
+        proxy.setParameters({ page: 1, limit: 6, userId: user.id })
       },
     })
   },
@@ -63,9 +69,48 @@ export default Vue.extend({
       const user: any = this.$auth.user
       await this.$store.dispatch('point_history/all', {
         fn: (proxy: any) => {
-          proxy.setParameters({ page, limit: 10, userId: user.id })
+          proxy.setParameters({ page, limit: 6, userId: user.id })
         },
       })
+    },
+    getStatus(status: any) {
+      let statusJapan = ''
+      switch (status) {
+        case 'Deposit':
+          statusJapan = '購入'
+          break
+        case 'Withdrawal':
+          statusJapan = '出金'
+          break
+        case 'Bet':
+          statusJapan = 'ベット'
+          break
+        case 'Win Reward':
+          statusJapan = '勝利報酬'
+          break
+        case 'Bonus':
+          statusJapan = 'ボーナス'
+          break
+        case 'Refund':
+          statusJapan = '返金'
+          break
+      }
+      return statusJapan
+    },
+    getState(state: any) {
+      let stateJapan = ''
+      switch (state) {
+        case 'Successfully':
+          stateJapan = '成功'
+          break
+        case 'Failure':
+          stateJapan = '失敗'
+          break
+        case 'Processing':
+          stateJapan = '処理中'
+          break
+      }
+      return stateJapan
     },
   },
 })
