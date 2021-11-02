@@ -17,10 +17,16 @@
             </div>
           </div>
           <time class="p-pointHistory__date" datetime="2021-05-05">
-            {{ p.createdAt | simpleDateFormat }}
+            {{ p.createdAt | simpleDateFormat('YYYY/MM/DD HH:mm') }}
           </time>
-          <div class="p-pointHistory__point">
-            {{ p.targetPoint }} {{ $t('label.profile.pt') }}
+          <div
+            v-if="p.status === 'Bet' || p.status === 'Withdrawal'"
+            class="p-pointHistory__point"
+          >
+            - {{ p.targetPoint }} {{ $t('label.profile.pt') }}
+          </div>
+          <div v-else class="p-pointHistory__point">
+            + {{ p.targetPoint }} {{ $t('label.profile.pt') }}
           </div>
         </li>
       </ul>
