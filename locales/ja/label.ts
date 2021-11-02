@@ -18,6 +18,8 @@ export default {
     title: 'サインアップ',
     username: 'ユーザー名',
     email: 'メールアドレス',
+    password: 'パスワード',
+    confirmPassword: 'パスワード(確認)',
   },
   profile: {
     title: 'メンバー情報編集',
