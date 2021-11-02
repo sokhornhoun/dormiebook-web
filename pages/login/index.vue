@@ -59,8 +59,8 @@ import MBTextField from '~/components/MBTextField.vue'
 import { notifyError } from '~/util'
 export default Vue.extend({
   name: 'Login',
-  layout: 'empty',
   components: { MBTextField },
+  layout: 'empty',
   data() {
     return {
       form: {
@@ -93,3 +93,8 @@ export default Vue.extend({
   },
 })
 </script>
+<style lang="scss">
+.c-form__submit {
+  margin-top: 15px;
+}
+</style>
