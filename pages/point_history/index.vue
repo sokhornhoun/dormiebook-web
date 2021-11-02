@@ -79,7 +79,7 @@ export default Vue.extend({
         case 'Deposit':
           statusJapan = '購入'
           break
-        case 'Withdrawal ':
+        case 'Withdrawal':
           statusJapan = '出金'
           break
         case 'Bet':
@@ -88,7 +88,7 @@ export default Vue.extend({
         case 'Win Reward':
           statusJapan = '勝利報酬'
           break
-        case 'Bonus ':
+        case 'Bonus':
           statusJapan = 'ボーナス'
           break
         case 'Refund':
@@ -103,7 +103,7 @@ export default Vue.extend({
         case 'Successfully':
           stateJapan = '成功'
           break
-        case 'Failure ':
+        case 'Failure':
           stateJapan = '失敗'
           break
         case 'Processing':
