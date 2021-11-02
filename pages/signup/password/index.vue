@@ -5,14 +5,14 @@
         <h1 class="c-heading--lv1">パスワード設定</h1>
         <MBTextField
           v-model="form.password"
-          label="パスワード"
+          :label="$t('label.signup.password')"
           name="password"
           type="password"
           :error-messages="$errors.first('password')"
         />
         <MBTextField
           v-model="form.passwordConfirm"
-          label="パスワード"
+          :label="$t('label.signup.confirmPassword')"
           name="passwordConfirm"
           type="password"
           :error-messages="$errors.first('passwordConfirm')"

@@ -18,6 +18,8 @@ export default {
     title: 'Signup',
     username: 'Username',
     email: 'Email address',
+    password: 'Password',
+    confirmPassword: 'Password (confirmation)',
   },
   profile: {
     title: 'User Profile',
