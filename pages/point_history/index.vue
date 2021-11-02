@@ -9,8 +9,12 @@
           class="p-pointHistory__item"
         >
           <div class="p-pointHistory__label__outer">
-            <div class="p-pointHistory__label -purchase">{{ p.status }}</div>
-            <div class="p-pointHistory__label -success">{{ p.state }}</div>
+            <div class="p-pointHistory__label -purchase">
+              {{ getStatus(p.status) }}
+            </div>
+            <div class="p-pointHistory__label -success">
+              {{ getState(p.state) }}
+            </div>
           </div>
           <time class="p-pointHistory__date" datetime="2021-05-05">
             {{ p.createdAt | simpleDateFormat }}
@@ -68,6 +72,45 @@ export default Vue.extend({
           proxy.setParameters({ page, limit: 6, userId: user.id })
         },
       })
+    },
+    getStatus(status: any) {
+      let statusJapan = ''
+      switch (status) {
+        case 'Deposit':
+          statusJapan = '購入'
+          break
+        case 'Withdrawal ':
+          statusJapan = '出金'
+          break
+        case 'Bet':
+          statusJapan = 'ベット'
+          break
+        case 'Win Reward':
+          statusJapan = '勝利報酬'
+          break
+        case 'Bonus ':
+          statusJapan = 'ボーナス'
+          break
+        case 'Refund':
+          statusJapan = '返金'
+          break
+      }
+      return statusJapan
+    },
+    getState(state: any) {
+      let stateJapan = ''
+      switch (state) {
+        case 'Successfully':
+          stateJapan = '成功'
+          break
+        case 'Failure ':
+          stateJapan = '失敗'
+          break
+        case 'Processing':
+          stateJapan = '処理中'
+          break
+      }
+      return stateJapan
     },
   },
 })
