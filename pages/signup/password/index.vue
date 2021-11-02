@@ -3,33 +3,31 @@
     <section class="l-container--single">
       <form class="c-form" @submit.prevent="onSetPassword">
         <h1 class="c-heading--lv1">パスワード設定</h1>
-        <dl class="c-form__item">
-          <dt class="c-form__title">パスワード</dt>
-          <dd class="c-form__body">
-            <input
-              v-model="form.password"
-              class="c-form-input"
-              type="password"
-            />
-          </dd>
-        </dl>
-        <dl class="c-form__item">
-          <dt class="c-form__title">パスワード(確認)</dt>
-          <dd class="c-form__body">
-            <input
-              v-model="form.passwordConfirm"
-              class="c-form-input"
-              type="password"
-            />
-          </dd>
-        </dl>
+        <MBTextField
+          v-model="form.password"
+          label="パスワード"
+          name="password"
+          type="password"
+          :error-messages="$errors.first('password')"
+        />
+        <MBTextField
+          v-model="form.passwordConfirm"
+          label="パスワード"
+          name="passwordConfirm"
+          type="password"
+          :error-messages="$errors.first('passwordConfirm')"
+        />
         <div class="c-form__submit__outer">
           <button class="c-form__submit c-button" type="submit">登録</button>
         </div>
         <div class="c-form__suggest">
-          アカウントをお持ちの方は<a class="c-form__suggest__link" href="/login"
-            >ログイン</a
+          アカウントをお持ちの方は
+          <nuxt-link
+            :to="localePath({ name: 'login' })"
+            class="c-form__signup__link"
           >
+            ログイン
+          </nuxt-link>
         </div>
       </form>
       <div class="c-form__return">

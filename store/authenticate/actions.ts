@@ -1,4 +1,4 @@
-import { notifyException } from '~/util'
+import { notifyException,  isValidJson, parseLodash } from '~/util'
 
 const auth = async ({ dispatch }: any, payload: any) => {
   const { waitType = 'loading', data } = payload
@@ -9,10 +9,15 @@ const auth = async ({ dispatch }: any, payload: any) => {
     await window.$nuxt.$auth.loginWith('local', { data })
     return true
   } catch (e) {
+    window.$nuxt.$errors.flush()
+    const response: any = {}
+    if (isValidJson(e.request.response)) {
+      Object.assign(response, parseLodash(e.request.response))
+      if (response && response.errors) {
+        window.$nuxt.$errors.fill(response.errors)
+      }
+    }
     notifyException(e)
-    // if (e.request.status !== 422) {
-    //
-    // }
   } finally {
     await dispatch('waiting/end', `authentication.${waitType}`, {
       root: true,
