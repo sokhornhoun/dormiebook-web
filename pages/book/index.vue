@@ -12,7 +12,11 @@
           ></i
           >新着イベント
         </h2>
-        <common-simple-slick-open class="p-event__list">
+        <common-simple-slick-open
+          :key="'slickKey' + slickKey"
+          class="p-event__list"
+          :slick-setting="slickSetting"
+        >
           <article
             v-for="(event, index) in newest"
             :key="index"
@@ -42,7 +46,11 @@
           ></i
           >締め切りが近いイベント
         </h2>
-        <common-simple-slick-result class="p-event__list">
+        <common-simple-slick-result
+          :key="'slickKey' + slickKey"
+          :slick-setting="slickSetting"
+          class="p-event__list"
+        >
           <article
             v-for="(event, index) in nearestDeadline"
             :key="index"
@@ -72,7 +80,11 @@
           ></i
           >ベット数の多いイベント
         </h2>
-        <common-simple-slick class="p-event__list">
+        <common-simple-slick
+          :key="'slickKey' + slickKey"
+          :slick-setting="slickSetting"
+          class="p-event__list"
+        >
           <article
             v-for="(event, index) in bets"
             :key="index"
@@ -101,6 +113,12 @@
 <script>
 export default {
   name: 'Event',
+  data() {
+    return {
+      slickKey: 0,
+      slickSetting: 'unslick',
+    }
+  },
   fetch(ctx) {
     ctx.store.dispatch('book/newest', {
       fn: (proxy) => {
@@ -137,6 +155,9 @@ export default {
     betsPagination() {
       return this.$store.getters['book/betsPagination']
     },
+  },
+  mounted() {
+    window.addEventListener('orientationchange', this.handleOrientationChange)
   },
   methods: {
     showBookDetail() {
@@ -183,6 +204,16 @@ export default {
           statusJapan = '投票受付中'
       }
       return statusJapan
+    },
+    handleOrientationChange() {
+      const orientation = window.screen.orientation.type
+      if (orientation === 'portrait-primary') {
+        this.slickKey += 1
+        this.slickSetting = 'unslick'
+      } else if (orientation === 'landscape-primary') {
+        this.slickKey -= 1
+        this.slickSetting = 'slick'
+      }
     },
   },
 }

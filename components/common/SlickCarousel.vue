@@ -1,5 +1,5 @@
 <template>
-  <div :class="classList" id="slick-carousel">
+  <div id="slick-carousel" :class="classList">
     <slot></slot>
   </div>
 </template>
@@ -19,16 +19,18 @@ export default {
         slidesToShow: 3,
         slidesToScroll: 1,
         variableWidth: true,
-        responsive: [{
-          breakpoint: 768,
-          settings: "unslick"
-        }]
-      })
+        responsive: [
+          {
+            breakpoint: 768,
+            settings: 'slick',
+          },
+        ],
+      }),
     },
     classList: {
       type: String,
-      default: 'p-event__list'
-    }
+      default: 'p-event__list',
+    },
   },
   computed: {
     setting: {
@@ -41,7 +43,7 @@ export default {
     },
   },
   mounted() {
-    $('#slick-carousel').not('.slick-initialized').slick(this.setting);
-  }
+    $('#slick-carousel').not('.slick-initialized').slick(this.setting)
+  },
 }
 </script>
