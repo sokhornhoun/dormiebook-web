@@ -50,6 +50,7 @@ export default {
 <style>
 .pagination {
   display: flex;
+  justify-content: center;
 }
 .page-item.disabled .page-link {
   background-color: transparent;
