@@ -7,6 +7,7 @@
           v-model="form.identifier"
           name="identifier"
           type="text"
+          :disabled="authLoading"
           :label="$t('label.login.identifier')"
           :error-messages="$errors.first('identifier')"
         />
@@ -14,6 +15,7 @@
           v-model="form.password"
           name="password"
           type="password"
+          :disabled="authLoading"
           :label="$t('label.login.password')"
           :error-messages="$errors.first('password')"
         />
@@ -26,8 +28,8 @@
         </div>
         <div class="c-form__item"><recaptcha /></div>
         <div class="c-form__submit__outer">
-          <b-button class="c-form__submit c-button" type="submit">
-            <template v-if="authLoading"> <b-spinner small></b-spinner> </template>
+          <b-button :disabled="authLoading" class="c-form__submit c-button" type="submit">
+            <template> <pulse-loader :loading="authLoading" size="16px"></pulse-loader> </template>
             {{ $t('label.login.login') }}
           </b-button>
         </div>

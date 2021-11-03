@@ -50,7 +50,7 @@ const setPassword = async ({ dispatch }: any, payload: any) => {
   const { waitType = 'loading', data } = payload
   userService.removeParameters(['page', 'limit'])
   try {
-    await dispatch('waiting/start', `create.${waitType}`, {
+    await dispatch('waiting/start', `setPassword.${waitType}`, {
       root: true,
     })
     const resp = await userService.submit(
@@ -66,7 +66,7 @@ const setPassword = async ({ dispatch }: any, payload: any) => {
   } catch (e) {
     notifyException(e)
   } finally {
-    await dispatch('waiting/end', `create.${waitType}`, {
+    await dispatch('waiting/end', `setPassword.${waitType}`, {
       root: true,
     })
   }

@@ -8,6 +8,7 @@
           :label="$t('label.signup.password')"
           name="password"
           type="password"
+          :disabled="loading"
           :error-messages="$errors.first('password')"
         />
         <MBTextField
@@ -15,10 +16,14 @@
           :label="$t('label.signup.confirmPassword')"
           name="passwordConfirm"
           type="password"
+          :disabled="loading"
           :error-messages="$errors.first('passwordConfirm')"
         />
         <div class="c-form__submit__outer">
-          <button class="c-form__submit c-button" type="submit">登録</button>
+          <b-button :disabled="loading" class="c-form__submit c-button" type="submit">
+            <template> <pulse-loader :loading="loading" size="16px"></pulse-loader> </template>
+            登録
+          </b-button>
         </div>
         <div class="c-form__suggest">
           アカウントをお持ちの方は
@@ -60,7 +65,7 @@ export default Vue.extend({
   },
   computed: {
     ...mapWaitingGetters({
-      authLoading: ['authentication.loading'],
+      loading: ['setPassword.loading'],
     }),
   },
   methods: {

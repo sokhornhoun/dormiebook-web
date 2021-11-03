@@ -7,6 +7,7 @@
         class="c-form-input"
         :type="type"
         :name="name"
+        :disabled="disabled"
         :placeholder="placeholder"
       />
       <div class="c-form__notes">{{ note }}</div>
@@ -26,6 +27,10 @@ export default {
     type: {
       type: String,
       default: 'text',
+    },
+    disabled: {
+      type: Boolean,
+      default: false,
     },
     label: {
       type: String,

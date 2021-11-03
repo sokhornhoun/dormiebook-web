@@ -7,12 +7,14 @@
         :label="$t('label.reminder.email')"
         :error-messages="$errors.first('email')"
         name="email"
+        :disabled="loading"
       />
       <div class="c-form__item"><recaptcha /></div>
       <div class="c-form__submit__outer">
-        <button class="c-form__submit c-button" type="submit">
+        <b-button :disabled="loading" class="c-form__submit c-button" type="submit">
+          <template> <pulse-loader :loading="loading" size="16px"></pulse-loader> </template>
           {{ $t('common.send') }}
-        </button>
+        </b-button>
       </div>
     </form>
     <div class="c-form__return">
@@ -23,6 +25,7 @@
 
 <script lang="ts">
 import Vue from 'vue'
+import { mapWaitingGetters } from 'vue-waiting'
 import MBTextField from '~/components/MBTextField.vue'
 import { notifyError } from '~/util'
 export default Vue.extend({
@@ -36,6 +39,11 @@ export default Vue.extend({
         token: '',
       },
     }
+  },
+  computed: {
+    ...mapWaitingGetters({
+      loading: ['reminder.loading'],
+    }),
   },
   methods: {
     async actionSave() {

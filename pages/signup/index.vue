@@ -7,6 +7,7 @@
           v-model="form.username"
           :label="$t('label.signup.username')"
           name="username"
+          :disabled="loading"
           :error-messages="$errors.first('username')"
         />
         <MBTextField
@@ -14,13 +15,15 @@
           :label="$t('label.signup.email')"
           type="email"
           name="email"
+          :disabled="loading"
           :error-messages="$errors.first('email')"
         />
         <div class="c-form__item"><recaptcha /></div>
         <div class="c-form__submit__outer">
-          <button class="c-form__submit c-button" type="submit">
+          <b-button :disabled="loading" class="c-form__submit c-button" type="submit">
+            <template> <pulse-loader :loading="loading" size="16px"></pulse-loader> </template>
             サインアップ
-          </button>
+          </b-button>
         </div>
         <div class="c-form__suggest">
           アカウントをお持ちの方は
@@ -64,7 +67,7 @@ export default Vue.extend({
   },
   computed: {
     ...mapWaitingGetters({
-      authLoading: ['authentication.loading'],
+      loading: ['create.loading'],
     }),
   },
   methods: {
