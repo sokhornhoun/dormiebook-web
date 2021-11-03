@@ -81,7 +81,6 @@
                 <dd class="c-form__body">
                   <div class="c-form-pulldown__outer">
                     <select class="c-form-pulldown" name="currency">
-                      <option></option>
                       <option value="1">ETH</option>
                       <option value="2">BTC</option>
                       <option value="3">USDT</option>
