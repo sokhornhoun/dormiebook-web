@@ -26,7 +26,16 @@
               <time class="p-event__postdate" datetime="2021-05-08">
                 {{ event.postDate | simpleDateFormat }}
               </time>
-              <img src="@/assets/images/common/banner-event.png" />
+              <div class="book-itemA">
+                <div class="book-imageA">
+                  <img src="@/assets/images/common/banner-event.png" />
+                </div>
+              </div>
+              <div class="book-itemB">
+                <div class="book-imageB">
+                  <!--                <img src="@/assets/images/common/banner-event.png" />-->
+                </div>
+              </div>
               <div :class="getState(event.status)">
                 <div class="p-event__status">{{ getStatus(event.status) }}</div>
                 <time class="p-event__deadline" datetime="2021-05-31">
@@ -218,3 +227,33 @@ export default {
   },
 }
 </script>
+<style>
+.book-itemA {
+  width: 212px;
+}
+.book-itemB {
+  width: 205px;
+  float: right;
+}
+.book-imageA {
+  width: -webkit-fill-available;
+  border-left: 1px solid transparent;
+  border-right: 130px solid transparent;
+  border-top: 164px solid #555;
+}
+.book-imageA img {
+  width: 100%;
+  height: 154px;
+}
+.book-imageB {
+  width: -webkit-fill-available;
+  border-left: 130px solid transparent;
+  border-right: 0 solid transparent;
+  border-bottom: 165px solid #d82121;
+  margin-top: -165px;
+}
+.book-imageB img {
+  width: 100%;
+  height: 154px;
+}
+</style>
