@@ -27,14 +27,16 @@
                 {{ event.postDate | simpleDateFormat }}
               </time>
               <div class="book-itemA">
-                <div class="book-imageA">
-                  <img src="@/assets/images/common/banner-event.png" />
-                </div>
+                <div class="img-itemA"></div>
+                <!--                              <div class="book-imageA">-->
+                <!--                                <div class="img-itemA"></div>-->
+                <!--                              </div>-->
               </div>
               <div class="book-itemB">
-                <div class="book-imageB">
-                  <!--                <img src="@/assets/images/common/banner-event.png" />-->
-                </div>
+                <div class="img-itemB"></div>
+                <!--                <div class="book-imageB">-->
+                <!--                  &lt;!&ndash;                <img src="@/assets/images/common/banner-event.png" />&ndash;&gt;-->
+                <!--                </div>-->
               </div>
               <div :class="getState(event.status)">
                 <div class="p-event__status">{{ getStatus(event.status) }}</div>
@@ -235,25 +237,26 @@ export default {
   width: 205px;
   float: right;
 }
-.book-imageA {
-  width: -webkit-fill-available;
-  border-left: 1px solid transparent;
-  border-right: 130px solid transparent;
-  border-top: 164px solid #555;
+.img-itemA {
+  position: relative;
+  width: 303px;
+  height: 163px;
+  background-image: url('https://images.unsplash.com/photo-1557844352-761f2565b576?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80');
+  background-repeat: no-repeat;
+  background-size: cover;
+  clip-path: polygon(0 0, 70% 0, 0% 157%, 0 109%);
+  z-index: -1;
 }
-.book-imageA img {
-  width: 100%;
-  height: 154px;
-}
-.book-imageB {
-  width: -webkit-fill-available;
-  border-left: 130px solid transparent;
-  border-right: 0 solid transparent;
-  border-bottom: 165px solid #d82121;
-  margin-top: -165px;
-}
-.book-imageB img {
-  width: 100%;
-  height: 154px;
+.img-itemB {
+  position: relative;
+  width: 304px;
+  height: 163px;
+  background-image: url('https://images.unsplash.com/photo-1557878499-95663e82c9d1?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1052&q=80');
+  background-repeat: no-repeat;
+  background-size: cover;
+  clip-path: polygon(69% 100%, 69% 0, 0% 0%, 0 100%);
+  margin-top: -163px;
+  margin-left: -4px;
+  z-index: -3;
 }
 </style>
