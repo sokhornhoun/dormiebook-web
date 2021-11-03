@@ -83,7 +83,7 @@ export default Vue.extend({
         }
         await this.$recaptcha.reset()
       } catch (e) {
-        notifyError({ text: 'Please confirm you are not a robot.' })
+        notifyError({ text: 'あなたはロボットではないことを確認してください' })
       }
     },
   },
