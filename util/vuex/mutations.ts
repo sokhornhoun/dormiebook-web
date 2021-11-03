@@ -10,8 +10,7 @@ import {
   cloneDeep,
   isUndefined,
 } from 'lodash'
-import { BaseTransformer } from 'vue-api-queries'
-import type { BaseProxy } from 'vue-api-queries'
+import { BaseProxy as HttpProxy } from 'laravel-vue-form-validator'
 
 export interface UpdatedPayload {
   id: string | number
@@ -96,7 +95,7 @@ export const UPDATED = (state: StateOption, payload: UpdatedPayload): void => {
   })
 }
 export const DETAIL = (state: StateOption, payload = {}) => {
-  state.detail = BaseTransformer.fetch(payload)
+  state.detail = payload
 }
 export const LOAD_MORE = (state: StateOption, payload: AllPayload) => {
   const { items, pagination } = payload
@@ -121,7 +120,7 @@ export const DESTROYED = async (state: any, payload: DestroyedPayload) => {
   const type: string = action ? `${action}/all` : 'all'
   await window.$nuxt.$store.dispatch(type, {
     ...payload,
-    fn: (proxy: BaseProxy) => {
+    fn: (proxy: HttpProxy) => {
       proxy.setParameter('page', page)
     },
   })
