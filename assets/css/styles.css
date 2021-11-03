@@ -269,6 +269,33 @@
   display: none;
 }
 
+.book-itemA {
+  width: 212px;
+}
+.book-itemB {
+  width: 205px;
+  float: right;
+}
+.img-itemA {
+  position: relative;
+  width: 303px;
+  height: 163px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  clip-path: polygon(0 0, 70% 0, 0% 157%, 0 109%);
+  z-index: -1;
+}
+.img-itemB {
+  position: relative;
+  width: 304px;
+  height: 163px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  clip-path: polygon(69% 100%, 69% 0, 0% 0%, 0 100%);
+  margin-top: -163px;
+  margin-left: -4px;
+  z-index: -3;
+}
 /*
  * mixin用SCSS
  *
@@ -4078,6 +4105,33 @@ iframe {
   }
   .p-top__event__list1 .slick-list {
     padding: 0 50px !important;
+  }
+  .book-itemA {
+    width: 212px;
+  }
+  .book-itemB {
+    width: 205px;
+    float: right;
+  }
+  .img-itemA {
+    position: relative;
+    width: 303px;
+    height: 163px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    clip-path: polygon(0 0, 70% 0, 0% 157%, 0 109%);
+    z-index: -1;
+  }
+  .img-itemB {
+    position: relative;
+    width: 304px;
+    height: 163px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    clip-path: polygon(69% 100%, 69% 0, 0% 0%, 0 100%);
+    margin-top: -163px;
+    margin-left: -4px;
+    z-index: -3;
   }
 }
 
