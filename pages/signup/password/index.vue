@@ -18,7 +18,7 @@
           :error-messages="$errors.first('passwordConfirm')"
         />
         <div class="c-form__submit__outer">
-          <b-button class="c-form__submit c-button" type="submit">
+          <b-button :disabled="loading" class="c-form__submit c-button" type="submit">
             <template> <pulse-loader :loading="loading" size="16px"></pulse-loader> </template>
             登録
           </b-button>
