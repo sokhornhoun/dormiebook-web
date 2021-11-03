@@ -27,7 +27,7 @@
         <div class="c-form__item"><recaptcha /></div>
         <div class="c-form__submit__outer">
           <b-button class="c-form__submit c-button" type="submit">
-            <template v-if="authLoading"> <b-spinner small></b-spinner> </template>
+            <template> <pulse-loader :loading="authLoading" size="16px"></pulse-loader> </template>
             {{ $t('label.login.login') }}
           </b-button>
         </div>

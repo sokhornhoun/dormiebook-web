@@ -17,9 +17,10 @@
         :error-messages="$errors.first('passwordConfirm')"
       />
       <div class="c-form__submit__outer">
-        <button class="c-form__submit c-button" type="submit">
+        <b-button class="c-form__submit c-button" type="submit">
+          <template> <pulse-loader :loading="loading" size="16px"></pulse-loader> </template>
           {{ $t('common.reset') }}
-        </button>
+        </b-button>
       </div>
     </form>
     <div class="c-form__return">
@@ -35,6 +36,7 @@
 
 <script lang="ts">
 import Vue from 'vue'
+import { mapWaitingGetters } from 'vue-waiting'
 import MBTextField from '~/components/MBTextField.vue'
 export default Vue.extend({
   name: 'PasswordReset',
@@ -48,6 +50,11 @@ export default Vue.extend({
         passwordConfirm: '',
       },
     }
+  },
+  computed: {
+    ...mapWaitingGetters({
+      loading: ['passwordNew.loading'],
+    }),
   },
   methods: {
     async actionSave() {
