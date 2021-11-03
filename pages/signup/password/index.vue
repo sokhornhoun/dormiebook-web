@@ -8,6 +8,7 @@
           :label="$t('label.signup.password')"
           name="password"
           type="password"
+          :disabled="loading"
           :error-messages="$errors.first('password')"
         />
         <MBTextField
@@ -15,6 +16,7 @@
           :label="$t('label.signup.confirmPassword')"
           name="passwordConfirm"
           type="password"
+          :disabled="loading"
           :error-messages="$errors.first('passwordConfirm')"
         />
         <div class="c-form__submit__outer">

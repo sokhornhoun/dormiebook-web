@@ -7,6 +7,7 @@
         :label="$t('label.password_reset.password')"
         type="password"
         name="password"
+        :disabled="loading"
         :error-messages="$errors.first('password')"
       />
       <MBTextField
@@ -14,10 +15,11 @@
         :label="$t('label.password_reset.confirmPassword')"
         type="password"
         name="passwordConfirm"
+        :disabled="loading"
         :error-messages="$errors.first('passwordConfirm')"
       />
       <div class="c-form__submit__outer">
-        <b-button class="c-form__submit c-button" type="submit">
+        <b-button :disabled="loading" class="c-form__submit c-button" type="submit">
           <template> <pulse-loader :loading="loading" size="16px"></pulse-loader> </template>
           {{ $t('common.reset') }}
         </b-button>

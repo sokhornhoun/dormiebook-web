@@ -7,10 +7,11 @@
         :label="$t('label.reminder.email')"
         :error-messages="$errors.first('email')"
         name="email"
+        :disabled="loading"
       />
       <div class="c-form__item"><recaptcha /></div>
       <div class="c-form__submit__outer">
-        <b-button class="c-form__submit c-button" type="submit">
+        <b-button :disabled="loading" class="c-form__submit c-button" type="submit">
           <template> <pulse-loader :loading="loading" size="16px"></pulse-loader> </template>
           {{ $t('common.send') }}
         </b-button>
