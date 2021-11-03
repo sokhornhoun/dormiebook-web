@@ -26,7 +26,12 @@
               <time class="p-event__postdate" datetime="2021-05-08">
                 {{ event.postDate | simpleDateFormat }}
               </time>
-              <img src="@/assets/images/common/banner-event.png" />
+              <div class="book-itemA">
+                <div class="img-itemA"><img :src="event.itemA" /></div>
+              </div>
+              <div class="book-itemB">
+                <div class="img-itemB"><img :src="event.itemB" /></div>
+              </div>
               <div :class="getState(event.status)">
                 <div class="p-event__status">{{ getStatus(event.status) }}</div>
                 <time class="p-event__deadline" datetime="2021-05-31">
@@ -60,7 +65,12 @@
               <time class="p-event__postdate" datetime="2021-05-08">
                 {{ event.postDate | simpleDateFormat }}
               </time>
-              <img src="@/assets/images/common/banner-event.png" />
+              <div class="book-itemA">
+                <div class="img-itemA"><img :src="event.itemA" /></div>
+              </div>
+              <div class="book-itemB">
+                <div class="img-itemB"><img :src="event.itemB" /></div>
+              </div>
               <div :class="getState(event.status)">
                 <div class="p-event__status">{{ getStatus(event.status) }}</div>
                 <time class="p-event__deadline" datetime="2021-05-31">
@@ -94,7 +104,12 @@
               <time class="p-event__postdate" datetime="2021-05-08">
                 {{ event.postDate | simpleDateFormat }}
               </time>
-              <img src="@/assets/images/common/banner-event.png" />
+              <div class="book-itemA">
+                <div class="img-itemA"><img :src="event.itemA" alt="" /></div>
+              </div>
+              <div class="book-itemB">
+                <div class="img-itemB"><img :src="event.itemB" alt="" /></div>
+              </div>
               <div :class="getState(event.status)">
                 <div class="p-event__status">{{ getStatus(event.status) }}</div>
                 <time class="p-event__deadline" datetime="2021-05-31">
