@@ -1950,7 +1950,8 @@ iframe {
   padding: 0 10px;
 }
 .p-news-img {
-  max-width: 500px;
+  max-width: 100%;
+  width: 100%;
 }
 
 .p-news__article__info {
