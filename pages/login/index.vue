@@ -26,9 +26,10 @@
         </div>
         <div class="c-form__item"><recaptcha /></div>
         <div class="c-form__submit__outer">
-          <button class="c-form__submit c-button" type="submit">
+          <b-button class="c-form__submit c-button" type="submit">
+            <template v-if="authLoading"> <b-spinner small></b-spinner> </template>
             {{ $t('label.login.login') }}
-          </button>
+          </b-button>
         </div>
         <div class="c-form__suggest">
           アカウントをお持ちでない方は
