@@ -22,7 +22,12 @@
             :key="index"
             class="p-event__item"
           >
-            <a class="p-event__link">
+              <nuxt-link
+                :to="
+                    localePath({ name: 'book-id', params: { id: event.id } })
+                  "
+                class="p-event__link"
+              >
               <time class="p-event__postdate" datetime="2021-05-08">
                 {{ event.postDate | simpleDateFormat }}
               </time>
@@ -39,7 +44,7 @@
                   まで
                 </time>
               </div>
-            </a>
+              </nuxt-link>
           </article>
         </common-simple-slick-open>
       </section>
@@ -61,7 +66,12 @@
             :key="index"
             class="p-event__item"
           >
-            <a class="p-event__link">
+              <nuxt-link
+                :to="
+                    localePath({ name: 'book-id', params: { id: event.id } })
+                  "
+                class="p-event__link"
+              >
               <time class="p-event__postdate" datetime="2021-05-08">
                 {{ event.postDate | simpleDateFormat }}
               </time>
@@ -78,7 +88,7 @@
                   まで
                 </time>
               </div>
-            </a>
+              </nuxt-link>
           </article>
         </common-simple-slick-result>
       </section>
@@ -100,7 +110,12 @@
             :key="index"
             class="p-event__item"
           >
-            <a class="p-event__link">
+            <nuxt-link
+              :to="
+                    localePath({ name: 'book-id', params: { id: event.id } })
+                  "
+              class="p-event__link"
+            >
               <time class="p-event__postdate" datetime="2021-05-08">
                 {{ event.postDate | simpleDateFormat }}
               </time>
@@ -117,7 +132,7 @@
                   まで
                 </time>
               </div>
-            </a>
+            </nuxt-link>
           </article>
         </common-simple-slick>
       </section>

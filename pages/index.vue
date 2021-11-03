@@ -42,7 +42,7 @@
               >
                 <nuxt-link
                   :to="
-                    localePath({ name: 'book-id', params: { id: 'simple' } })
+                    localePath({ name: 'book-id', params: { id: event.id } })
                   "
                   class="p-event__link"
                 >
