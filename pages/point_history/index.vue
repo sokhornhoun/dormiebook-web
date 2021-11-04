@@ -34,7 +34,7 @@
         <common-pagination
           :current-page="pagination.page"
           :per-page="pagination.limit"
-          :records="pagination.totalRecords"
+          :records="pagination.total"
           @page-click="fetchPointHistories"
         />
       </div>

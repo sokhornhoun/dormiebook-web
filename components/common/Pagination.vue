@@ -1,7 +1,7 @@
 <template>
   <div>
     <b-pagination
-      v-model="currentPage"
+      v-model="page"
       size="lg"
       :total-rows="records"
       hide-goto-end-buttons
@@ -38,6 +38,16 @@ export default {
       type: Number,
       required: true,
     },
+  },
+  computed: {
+    page: {
+      get() {
+        return this.currentPage
+      },
+      set(value) {
+        this.$emit('input', value)
+      },
+    }
   },
   methods: {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars

@@ -43,9 +43,6 @@ export default {
       {
         src: '/js/libraries.js',
       },
-      {
-        src: '/js/scripts.js',
-      },
     ],
   },
 

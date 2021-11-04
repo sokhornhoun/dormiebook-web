@@ -1,6 +1,6 @@
 import Vue from 'vue'
-import { PaginationPlugin, ButtonPlugin, SpinnerPlugin } from 'bootstrap-vue'
+import { PaginationPlugin, ButtonPlugin, LinkPlugin } from 'bootstrap-vue'
 
 Vue.use(PaginationPlugin)
-Vue.use(SpinnerPlugin)
+Vue.use(LinkPlugin)
 Vue.use(ButtonPlugin)
