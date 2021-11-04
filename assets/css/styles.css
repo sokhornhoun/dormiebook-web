@@ -1954,7 +1954,13 @@ iframe {
   max-width: 100%;
   width: 100%;
 }
-
+.p-news-content {
+  max-width: 100%;
+}
+.p-news-content img {
+  width: 100%;
+  max-width: 100%;
+}
 .p-news__article__info {
   display: -webkit-box;
   display: -ms-flexbox;
