@@ -78,6 +78,7 @@ export default Vue.extend({
           proxy.setParameters({ page, limit: 6, userId: user.id })
         },
       })
+      window.scrollTo(0, 0)
     },
     getStatus(status: any) {
       let statusJapan = ''
