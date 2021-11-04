@@ -1,5 +1,5 @@
 import config from './config'
-const { i18n, axios, auth, storage, waiting, recaptcha, googleFonts } = config
+const { i18n, axios, auth, storage, waiting, recaptcha, googleFonts, moment } = config
 export default {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
   ssr: false,
@@ -75,6 +75,7 @@ export default {
     '@nuxtjs/date-fns',
     '@nuxtjs/google-fonts',
     '@aceforth/nuxt-optimized-images',
+    '@nuxtjs/moment',
   ],
 
   // Modules: https://go.nuxtjs.dev/config-modules
@@ -96,6 +97,7 @@ export default {
   waiting,
   recaptcha,
   googleFonts,
+  moment,
   // bootstrapVue,
   optimizedImages: {
     optimizeImages: true

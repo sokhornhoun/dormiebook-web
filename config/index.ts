@@ -15,6 +15,7 @@ import auth from './auth'
 import recaptcha from './recaptcha'
 import googleFonts from './googleFonts'
 import bootstrapVue from './bootstrapVue'
+import moment from './moment'
 export default {
   // product display information
   product: {
@@ -54,4 +55,5 @@ export default {
   recaptcha,
   googleFonts,
   bootstrapVue,
+  moment,
 }
