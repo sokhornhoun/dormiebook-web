@@ -66,6 +66,7 @@ export default Vue.extend({
           proxy.setParameters({ page, limit: 10 })
         },
       })
+      window.scrollTo(0, 0)
     },
     showItem(id: string) {
       this.$router.push(this.localePath({ name: 'news-id', params: { id } }))
