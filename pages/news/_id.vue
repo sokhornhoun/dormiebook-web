@@ -25,7 +25,7 @@
           </div>
           <div class="p-news__article__body">
             <img :src="detail.icon" class="p-news-img" />
-            <div v-html="detail.content"></div>
+            <div class="p-news-content" v-html="detail.content"></div>
             <div class="p-news__article__picture">
               <b-img :src="detail.icon" alt="" />
             </div>
