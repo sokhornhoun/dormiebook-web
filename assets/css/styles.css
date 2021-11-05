@@ -3868,6 +3868,12 @@ iframe {
     font-size: 18px;
     font-size: 1.8rem;
   }
+  .p-event__link {
+    z-index: 1;
+  }
+  .p-event__link img {
+    max-height: 170px;
+  }
   .p-memberEdit__basic {
     padding-bottom: 30px;
   }
