@@ -1,37 +1,37 @@
 <template>
   <section class="p-event">
     <div class="c-pageTitle">
-      <h1 class="c-pageTitle__heading">イベント</h1>
+      <h1 class="c-pageTitle__heading">ブック詳細</h1>
     </div>
     <div class="c-pageContents l-container--middle">
       <article class="p-event__article">
         <h2 class="p-event__article__title">
-          イベント名が入ります。イベント名が入ります。
+          {{ detail.title }}
         </h2>
         <div class="p-event__article__info">
           <time class="p-event__article__date" datetime="2021-01-01"
-            >2021/01/01</time
+            >{{ detail.deadline | simpleDateFormat('YYYY-MM-DD') }}</time
           >
         </div>
         <div class="p-event__article__body">
           <p>
-            テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。
+            {{ detail.description }}
           </p>
         </div>
         <div class="p-event__article__bet">
           <div class="p-event__article__bet__item">
             <div class="p-event__article__bet__item__picture">
-              <img src="http://placehold.jp/ccc/1050x590.png" />
+              <img :src="detail.itemA" width="532px" height="299px"/>
             </div>
             <div class="p-event__article__bet__item__picture">
-              <img src="http://placehold.jp/eee/eee/1050x590.png" />
+              <img :src="detail.itemB" width="532px" height="299px" />
             </div>
           </div>
           <div class="p-event__article__bet__guage__outer">
             <div
               class="p-event__article__bet__guage -betA"
               data-js="betA-counter"
-              data-cnt="40"
+              :data-cnt="detail.numberOfBetsA"
             >
               <div class="p-event__article__bet__guage__label">
                 <span
@@ -43,7 +43,7 @@
             <div
               class="p-event__article__bet__guage -betB"
               data-js="betB-counter"
-              data-cnt="60"
+              :data-cnt="detail.numberOfBetsB"
             >
               <div class="p-event__article__bet__guage__label">
                 <span
@@ -55,14 +55,15 @@
           </div>
           <dl class="p-event__article__bet__total">
             <dt class="p-event__article__bet__total__title">TOTAL BET</dt>
-            <dd class="p-event__article__bet__total__display">$000,000,000</dd>
+            <dd class="p-event__article__bet__total__display">{{ detail.totalBetAmount }}</dd>
           </dl>
-          <div class="p-event__article__bet__period">2021/05/31 23:59</div>
+          <div class="p-event__article__bet__period">{{ detail.deadline | simpleDateFormat('YYYY-MM-DD HH:mm') }}</div>
           <form class="p-event__article__bet__form">
             <div class="p-event__article__bet__form__button__outer">
               <button
                 class="p-event__article__bet__form__button -betA"
                 type="button"
+                @click="actionBetA"
               >
                 BET<span class="p-event__article__bet__form__button__emphasis"
                   >A</span
@@ -73,6 +74,7 @@
               <button
                 class="p-event__article__bet__form__button -betB"
                 type="button"
+                @click="actionBetB"
               >
                 BET<span class="p-event__article__bet__form__button__emphasis"
                   >B</span
@@ -90,6 +92,25 @@
 import * as $ from '@/assets/js/libraries'
 export default {
   name: 'EventDetail',
+  data() {
+    return {
+      bet: {
+        bookId: '',
+        selection: '',
+        betPoint: 10
+      }
+    };
+  },
+   async asyncData(ctx) {
+    const { id } = ctx.params
+    const detail = await ctx.store.dispatch('book/detail', id)
+    return { detail }
+  },
+  computed: {
+    loggedIn() {
+      return this.$auth.loggedIn
+    },
+  },
   mounted() {
     var betAcnt = 0;
     var betAcnt_ubound = $('[data-js="betA-counter"]').attr('data-cnt');
@@ -120,6 +141,31 @@ export default {
     $('[data-js="betA-counter"]').css('width', betAcnt_ubound + '%');
     $('[data-js="betB-counter"]').css('width', betBcnt_ubound + '%');
     $('.p-event__article__bet__guage').addClass('is-start');
+  },
+  methods: {
+    actionBetA() {
+      if (!this.loggedIn) {
+        console.log('Required user login')
+        return
+      }
+      console.log('User Bet A')
+      this.bet.selection = 'A'
+      this.actionBet()
+    },
+    actionBetB() {
+      if (!this.loggedIn) {
+        console.log('Required user login')
+        return
+      }
+      this.bet.selection = 'B'
+      console.log('User Bet B')
+      this.actionBet()
+    },
+    actionBet() {
+      this.bet.bookId = this.detail.id
+      console.log('User Bet point')
+      console.log(this.bet)
+    }
   }
 }
 </script>

@@ -50,6 +50,7 @@ const detail = async ({ commit }: any, id: string) => {
   try {
     const { data } = await bookService.find(id)
     commit(DETAIL, data)
+    return data
   } catch (e) {
     notifyException(e)
   }
