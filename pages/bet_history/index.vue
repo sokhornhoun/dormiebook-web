@@ -1,0 +1,165 @@
+<template>
+  <section class="p-pointHistory c-mypage l-container--middle">
+    <div class="c-mypage__inner">
+      <h1 class="c-mypage__heading">ベット履歴</h1>
+      <div class="bet-history-search">
+        <div class="bet-search-form">
+          <common-date-time-picker
+            id="fromDate"
+            v-model="fromDate"
+            label="対象日時 (FROM)"
+          />
+        </div>
+        <div class="bet-search-to">
+          <common-date-time-picker
+            id="toDate"
+            v-model="toDate"
+            label="対象日時 (TO)"
+          />
+        </div>
+        <button type="submit" class="bet-btn-search" @click="betSearch">
+          検索
+        </button>
+      </div>
+      <ul class="p-pointHistory__list">
+        <li
+          v-for="(p, index) in betHistories"
+          :key="index"
+          class="p-pointHistory__item"
+        >
+          <div class="p-pointHistory__label__outer">
+            <time
+              class="p-pointHistory__date"
+              datetime="2021-05-05"
+              style="padding-right: 40px"
+            >
+              {{ p.createdAt | simpleDateFormat('YYYY/MM/DD') }}
+            </time>
+            <div class="p-pointHistory__label -success">
+              {{ getStatus(p.book.status) }}
+            </div>
+          </div>
+          <a
+            class="p-pointHistory__point title"
+            @click="onBookDetail(p.book.id)"
+          >
+            {{ p.book.title }}
+          </a>
+          <div class="p-pointHistory__point">+ {{ p.betAmount }} ポイント</div>
+          <div class="p-pointHistory__point">{{ p.book.answer }}</div>
+          <div class="p-pointHistory__point">報酬額</div>
+        </li>
+      </ul>
+      <div class="c-pager">
+        <common-pagination
+          :current-page="pagination.page"
+          :per-page="pagination.limit"
+          :records="pagination.total"
+          @page-click="fetchPointHistories"
+        />
+      </div>
+    </div>
+  </section>
+</template>
+
+<script lang="ts">
+import Vue from 'vue'
+import { Context } from '@nuxt/types'
+export default Vue.extend({
+  name: 'BetHistory',
+  middleware: ['auth'],
+  data() {
+    return {
+      page: 1,
+      limit: 6,
+      fromDate: '',
+      toDate: '',
+    }
+  },
+  fetch(ctx: Context): Promise<void> | void {
+    ctx.store.dispatch('bet/all', {
+      fn: (proxy: any) => {
+        proxy.setParameters({ page: 1, limit: 6 })
+      },
+    })
+  },
+  computed: {
+    betHistories() {
+      return this.$store.getters['bet/all']
+    },
+    pagination() {
+      return this.$store.getters['bet/pagination']
+    },
+  },
+  methods: {
+    async fetchPointHistories(page: number) {
+      const user: any = this.$auth.user
+      await this.$store.dispatch('bet/all', {
+        fn: (proxy: any) => {
+          proxy.setParameters({ page, limit: 6, userId: user.id })
+        },
+      })
+      window.scrollTo(0, 0)
+    },
+    async betSearch() {
+      await this.$store.dispatch('bet/all', {
+        fn: (proxy: any) => {
+          proxy.setParameters({
+            page: 1,
+            limit: 6,
+            from: this.fromDate,
+            to: this.toDate,
+          })
+        },
+      })
+    },
+    getStatus(status: any) {
+      let statusJapan = ''
+      switch (status) {
+        case 'Open':
+          statusJapan = '投票受付中'
+          break
+        case 'Closed':
+          statusJapan = '投票終了'
+          break
+        case 'Result':
+          statusJapan = 'イベント終了'
+          break
+        case 'Canceled':
+          statusJapan = 'イベントキャンセル'
+          break
+      }
+      return statusJapan
+    },
+    onBookDetail(id: any) {
+      this.$router.push(this.localePath({ name: 'book-id', params: { id } }))
+    },
+  },
+})
+</script>
+<style>
+.bet-history-search {
+  width: 100%;
+  display: flex;
+  margin-bottom: 3%;
+}
+.bet-btn-search {
+  width: 10%;
+  background-color: #ff8b7c;
+  cursor: pointer;
+  color: white;
+  margin-left: 20px;
+}
+.bet-history-search .bet-search-form {
+  width: 30%;
+  float: left;
+  margin-right: 20px;
+}
+.bet-history-search .bet-search-to {
+  width: 30%;
+  float: left;
+}
+.p-pointHistory__item .title {
+  cursor: pointer;
+}
+</style>
