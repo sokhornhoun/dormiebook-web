@@ -43,13 +43,16 @@ const bets = async ({ commit }: any, param: any) => {
   try {
     const { data } = await bookService.getBooksPageByBets()
     commit(BETS, data)
-  } catch (e) {}
+  } catch (e) {
+    notifyException(e)
+  }
 }
 
 const detail = async ({ commit }: any, id: string) => {
   try {
     const { data } = await bookService.find(id)
     commit(DETAIL, data)
+    return data
   } catch (e) {
     notifyException(e)
   }
