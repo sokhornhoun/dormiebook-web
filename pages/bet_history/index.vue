@@ -3,7 +3,6 @@
     <div class="c-mypage__inner">
       <h1 class="c-mypage__heading">ベット履歴</h1>
       <div class="bet-history-search">
-        <button type="submit" class="bet-btn-search">検索</button>
         <div class="bet-search-form">
           <common-date-time-picker
             id="fromDate"
@@ -18,6 +17,9 @@
             label="対象日時 (TO)"
           />
         </div>
+        <button type="submit" class="bet-btn-search" @click="betSearch">
+          検索
+        </button>
       </div>
       <ul class="p-pointHistory__list">
         <li
@@ -26,18 +28,21 @@
           class="p-pointHistory__item"
         >
           <div class="p-pointHistory__label__outer">
-            <time class="p-pointHistory__date" datetime="2021-05-05">
+            <time
+              class="p-pointHistory__date"
+              datetime="2021-05-05"
+              style="padding-right: 40px"
+            >
               {{ p.createdAt | simpleDateFormat('YYYY/MM/DD') }}
             </time>
-            <div class="p-pointHistory__label -purchase">Type</div>
-            <!--            <div class="p-pointHistory__label -success">-->
-            <!--              {{ getState(p.state) }}-->
-            <!--            </div>-->
+            <div class="p-pointHistory__label -success">
+              {{ getStatus(p.book.status) }}
+            </div>
           </div>
           <div class="p-pointHistory__point">{{ p.book.title }}</div>
-          <div class="p-pointHistory__point">wonPoint</div>
-          <div class="p-pointHistory__point">Result</div>
-          <div class="p-pointHistory__point">Reward amount</div>
+          <div class="p-pointHistory__point">{{ p.betAmount }}</div>
+          <div class="p-pointHistory__point">{{ p.book.answer }}</div>
+          <div class="p-pointHistory__point">報酬額</div>
         </li>
       </ul>
       <div class="c-pager">
@@ -91,44 +96,35 @@ export default Vue.extend({
       })
       window.scrollTo(0, 0)
     },
+    async betSearch() {
+      await this.$store.dispatch('bet/all', {
+        fn: (proxy: any) => {
+          proxy.setParameters({
+            page: 1,
+            limit: 6,
+            from: this.fromDate,
+            to: this.toDate,
+          })
+        },
+      })
+    },
     getStatus(status: any) {
       let statusJapan = ''
       switch (status) {
-        case 'Deposit':
-          statusJapan = '購入'
+        case 'Open':
+          statusJapan = '投票受付中'
           break
-        case 'Withdrawal':
-          statusJapan = '出金'
+        case 'Closed':
+          statusJapan = '投票終了'
           break
-        case 'Bet':
-          statusJapan = 'ベット'
+        case 'Result':
+          statusJapan = 'イベント終了'
           break
-        case 'Win Reward':
-          statusJapan = '勝利報酬'
-          break
-        case 'Bonus':
-          statusJapan = 'ボーナス'
-          break
-        case 'Refund':
-          statusJapan = '返金'
+        case 'Canceled':
+          statusJapan = 'イベントキャンセル'
           break
       }
       return statusJapan
-    },
-    getState(state: any) {
-      let stateJapan = ''
-      switch (state) {
-        case 'Successfully':
-          stateJapan = '成功'
-          break
-        case 'Failure':
-          stateJapan = '失敗'
-          break
-        case 'Processing':
-          stateJapan = '処理中'
-          break
-      }
-      return stateJapan
     },
   },
 })
@@ -144,7 +140,7 @@ export default Vue.extend({
   background-color: #ff8b7c;
   cursor: pointer;
   color: white;
-  margin-right: 20px;
+  margin-left: 20px;
 }
 .bet-history-search .bet-search-form {
   width: 30%;

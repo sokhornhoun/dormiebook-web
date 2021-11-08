@@ -10,7 +10,7 @@ const all = async ({ commit }: any, param: any) => {
     fn(betService)
   }
   try {
-    const resp = await betService.all()
+    const resp = await betService.getBetHistory()
     commit(ALL, { items: resp.data.items, pagination: resp.data.pagination })
   } catch (e) {
     notifyException(e)

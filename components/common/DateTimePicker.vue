@@ -5,13 +5,10 @@
       v-model="date"
       :label="label"
       type="text"
-      class="date-start"
-      format="YYYY/MM/DD HH:mm"
-      formatted="YYYY/MM/DD HH:mm"
+      only-date
+      :format="'YYYY/MM/DD'"
+      :formatted="'YYYY/MM/DD'"
     ></vue-ctk-date-time-picker>
-    <div v-if="errorMessages" style="color: red">
-      {{ errorMessages }}
-    </div>
   </div>
 </template>
 
@@ -24,10 +21,6 @@ export default {
       required: true,
     },
     label: {
-      type: String,
-      default: '',
-    },
-    errorMessages: {
       type: String,
       default: '',
     },
