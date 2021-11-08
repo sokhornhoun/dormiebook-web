@@ -1,9 +1,10 @@
-import { BookService } from '~/services'
+import { BetService, BookService } from '~/services'
 import { ALL, DETAIL } from '~/util/vuex/mutation-types'
-import { notifyException } from '~/util'
-import { NEWEST, NEAREST_DEADLINE, BETS } from './mutation-types'
+import { notifyException, notifySuccess } from '~/util'
+import { NEWEST, NEAREST_DEADLINE, BETS, BET_POINTS } from './mutation-types'
 
 const bookService = new BookService()
+const betService = new BetService()
 
 const all = async ({ commit }: any, param: any) => {
   const { fn } = param
@@ -48,6 +49,17 @@ const bets = async ({ commit }: any, param: any) => {
   }
 }
 
+const betPoint = async ({ commit }: any, payload: any) => {
+  const { json } = payload
+  try {
+    const { message, data } = await betService.post(json)
+    commit(BET_POINTS, data)
+    notifySuccess({ text: message })
+  } catch (e) {
+    notifyException(e)
+  }
+}
+
 const detail = async ({ commit }: any, id: string) => {
   try {
     const { data } = await bookService.find(id)
@@ -64,4 +76,5 @@ export default {
   newest,
   nearestDeadline,
   bets,
+  betPoint,
 }

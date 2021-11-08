@@ -172,8 +172,8 @@ export default {
     },
     async actionBet() {
       this.bet.bookId = this.detail.id
-      await this.$store.dispatch('bet/betPoint', {
-        data: this.bet
+      await this.$store.dispatch('book/betPoint', {
+        json: this.bet
       })
     }
   }

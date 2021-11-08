@@ -27,5 +27,7 @@ export default () => ({
     page: 1,
     pageCount: 0,
   },
-  detail: {},
+  detail: {
+    totalBetAmount: 0
+  },
 })
