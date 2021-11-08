@@ -70,6 +70,14 @@
                 >
               </button>
             </div>
+            <div>
+              <MBTextField
+                v-model="bet.betPoint"
+                name="point"
+                placeholder="Point"
+                :error-messages="$errors.first('betPoint')"
+              />
+            </div>
             <div class="p-event__article__bet__form__button__outer">
               <button
                 class="p-event__article__bet__form__button -betB"
@@ -91,14 +99,16 @@
 <script>
 import * as $ from '@/assets/js/libraries'
 import { notifyException } from '~/util'
+import MBTextField from '~/components/MBTextField.vue'
 export default {
   name: 'EventDetail',
+  components: { MBTextField },
   data() {
     return {
       bet: {
         bookId: '',
         selection: '',
-        betPoint: 10
+        betPoint: ''
       }
     };
   },
