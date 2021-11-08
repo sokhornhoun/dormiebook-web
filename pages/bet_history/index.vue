@@ -39,7 +39,12 @@
               {{ getStatus(p.book.status) }}
             </div>
           </div>
-          <div class="p-pointHistory__point">{{ p.book.title }}</div>
+          <a
+            class="p-pointHistory__point title"
+            @click="onBookDetail(p.book.id)"
+          >
+            {{ p.book.title }}
+          </a>
           <div class="p-pointHistory__point">{{ p.betAmount }}</div>
           <div class="p-pointHistory__point">{{ p.book.answer }}</div>
           <div class="p-pointHistory__point">報酬額</div>
@@ -126,6 +131,9 @@ export default Vue.extend({
       }
       return statusJapan
     },
+    onBookDetail(id: any) {
+      this.$router.push(this.localePath({ name: 'book-id', params: { id } }))
+    },
   },
 })
 </script>
@@ -150,5 +158,8 @@ export default Vue.extend({
 .bet-history-search .bet-search-to {
   width: 30%;
   float: left;
+}
+.p-pointHistory__item .title {
+  cursor: pointer;
 }
 </style>
