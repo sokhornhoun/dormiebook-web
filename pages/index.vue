@@ -6,7 +6,7 @@
           見出しのテキストにハイライトされている
         </div>
         <div class="p-top__hero__text__highlight" data-js="hero-highlight">
-          オンラインカジノ
+          オンライン予想
         </div>
       </div>
       <ul class="p-top__hero__slider" data-js="slick">
