@@ -45,7 +45,7 @@
           >
             {{ p.book.title }}
           </a>
-          <div class="p-pointHistory__point">{{ p.betAmount }}</div>
+          <div class="p-pointHistory__point">+ {{ p.betAmount }} ポイント</div>
           <div class="p-pointHistory__point">{{ p.book.answer }}</div>
           <div class="p-pointHistory__point">報酬額</div>
         </li>
