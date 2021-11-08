@@ -90,6 +90,7 @@
 
 <script>
 import * as $ from '@/assets/js/libraries'
+import { notifyException } from '~/util'
 export default {
   name: 'EventDetail',
   data() {
@@ -143,28 +144,27 @@ export default {
     $('.p-event__article__bet__guage').addClass('is-start');
   },
   methods: {
-    actionBetA() {
+    async actionBetA() {
       if (!this.loggedIn) {
-        console.log('Required user login')
+        notifyException('Login is required')
         return
       }
-      console.log('User Bet A')
       this.bet.selection = 'A'
-      this.actionBet()
+      await this.actionBet()
     },
-    actionBetB() {
+    async actionBetB() {
       if (!this.loggedIn) {
-        console.log('Required user login')
+        notifyException('Login is required')
         return
       }
       this.bet.selection = 'B'
-      console.log('User Bet B')
-      this.actionBet()
+      await this.actionBet()
     },
-    actionBet() {
+    async actionBet() {
       this.bet.bookId = this.detail.id
-      console.log('User Bet point')
-      console.log(this.bet)
+      await this.$store.dispatch('bet/betPoint', {
+        data: this.bet
+      })
     }
   }
 }
