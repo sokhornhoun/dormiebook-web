@@ -1,5 +1,5 @@
 import { ALL, DETAIL } from '~/util/vuex/mutations'
-import { NEWEST, NEAREST_DEADLINE, BETS } from './mutation-types'
+import { NEWEST, NEAREST_DEADLINE, BETS, BET_POINTS } from './mutation-types'
 
 export default {
   ALL,
@@ -19,4 +19,7 @@ export default {
     state.bets = items
     state.betsPagination = pagination
   },
+  [BET_POINTS](state: any, payload: any) {
+    state.detail.totalBetAmount += parseFloat(payload.betAmount)
+  }
 }
