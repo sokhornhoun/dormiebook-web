@@ -55,6 +55,7 @@
             <nuxt-link
               class="l-header__nav__link"
               :to="localePath({ name: 'book' })"
+              @click="$forceUpdate"
               >{{ $t('menu.navbar.book') }}</nuxt-link
             >
           </li>

@@ -9,9 +9,9 @@
           {{ detail.title }}
         </h2>
         <div class="p-event__article__info">
-          <time class="p-event__article__date" datetime="2021-01-01"
-            >{{ detail.deadline | simpleDateFormat('YYYY-MM-DD') }}</time
-          >
+          <time class="p-event__article__date" datetime="2021-01-01">{{
+            detail.deadline | simpleDateFormat('YYYY-MM-DD')
+          }}</time>
         </div>
         <div class="p-event__article__body">
           <p>
@@ -21,7 +21,7 @@
         <div class="p-event__article__bet">
           <div class="p-event__article__bet__item">
             <div class="p-event__article__bet__item__picture">
-              <img :src="detail.itemA" width="532px" height="299px"/>
+              <img :src="detail.itemA" width="532px" height="299px" />
             </div>
             <div class="p-event__article__bet__item__picture">
               <img :src="detail.itemB" width="532px" height="299px" />
@@ -55,9 +55,13 @@
           </div>
           <dl class="p-event__article__bet__total">
             <dt class="p-event__article__bet__total__title">TOTAL BET</dt>
-            <dd class="p-event__article__bet__total__display">{{ detail.totalBetAmount }}</dd>
+            <dd class="p-event__article__bet__total__display">
+              {{ detail.totalBetAmount }}
+            </dd>
           </dl>
-          <div class="p-event__article__bet__period">{{ detail.deadline | simpleDateFormat('YYYY-MM-DD HH:mm') }}</div>
+          <div class="p-event__article__bet__period">
+            {{ detail.deadline | simpleDateFormat('YYYY-MM-DD HH:mm') }}
+          </div>
           <form class="p-event__article__bet__form">
             <div class="p-event__article__bet__form__button__outer">
               <button
@@ -103,19 +107,19 @@ import MBTextField from '~/components/MBTextField.vue'
 export default {
   name: 'EventDetail',
   components: { MBTextField },
+  async asyncData(ctx) {
+    const { id } = ctx.params
+    const detail = await ctx.store.dispatch('book/detail', id)
+    return { detail }
+  },
   data() {
     return {
       bet: {
         bookId: '',
         selection: '',
-        betPoint: ''
-      }
-    };
-  },
-   async asyncData(ctx) {
-    const { id } = ctx.params
-    const detail = await ctx.store.dispatch('book/detail', id)
-    return { detail }
+        betPoint: '',
+      },
+    }
   },
   computed: {
     loggedIn() {
@@ -123,35 +127,45 @@ export default {
     },
   },
   mounted() {
-    var betAcnt = 0;
-    var betAcnt_ubound = $('[data-js="betA-counter"]').attr('data-cnt');
+    const betAcnt = 0
+    const betAcnt_ubound = $('[data-js="betA-counter"]').attr('data-cnt')
     $({
-      count: betAcnt
-    }).animate({
-      count: betAcnt + betAcnt_ubound
-    }, {
-      duration: 2600,
-      easing: 'swing',
-      progress: function progress() {
-        $('[data-js="betA-counter"]').find('.p-event__article__bet__guage__label__counter').text(Math.ceil(this.count));
+      count: betAcnt,
+    }).animate(
+      {
+        count: betAcnt + betAcnt_ubound,
+      },
+      {
+        duration: 2600,
+        easing: 'swing',
+        progress: function progress() {
+          $('[data-js="betA-counter"]')
+            .find('.p-event__article__bet__guage__label__counter')
+            .text(Math.ceil(this.count))
+        },
       }
-    });
-    var betBcnt = 0;
-    var betBcnt_ubound = $('[data-js="betB-counter"]').attr('data-cnt');
+    )
+    const betBcnt = 0
+    const betBcnt_ubound = $('[data-js="betB-counter"]').attr('data-cnt')
     $({
-      count: betBcnt
-    }).animate({
-      count: betBcnt + betBcnt_ubound
-    }, {
-      duration: 2600,
-      easing: 'swing',
-      progress: function progress() {
-        $('[data-js="betB-counter"]').find('.p-event__article__bet__guage__label__counter').text(Math.ceil(this.count));
+      count: betBcnt,
+    }).animate(
+      {
+        count: betBcnt + betBcnt_ubound,
+      },
+      {
+        duration: 2600,
+        easing: 'swing',
+        progress: function progress() {
+          $('[data-js="betB-counter"]')
+            .find('.p-event__article__bet__guage__label__counter')
+            .text(Math.ceil(this.count))
+        },
       }
-    });
-    $('[data-js="betA-counter"]').css('width', betAcnt_ubound + '%');
-    $('[data-js="betB-counter"]').css('width', betBcnt_ubound + '%');
-    $('.p-event__article__bet__guage').addClass('is-start');
+    )
+    $('[data-js="betA-counter"]').css('width', betAcnt_ubound + '%')
+    $('[data-js="betB-counter"]').css('width', betBcnt_ubound + '%')
+    $('.p-event__article__bet__guage').addClass('is-start')
   },
   methods: {
     async actionBetA() {
@@ -173,9 +187,10 @@ export default {
     async actionBet() {
       this.bet.bookId = this.detail.id
       await this.$store.dispatch('book/betPoint', {
-        json: this.bet
+        json: this.bet,
       })
-    }
-  }
+      window.location.reload()
+    },
+  },
 }
 </script>
