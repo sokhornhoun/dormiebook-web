@@ -28,6 +28,8 @@ export default () => ({
     pageCount: 0,
   },
   detail: {
-    totalBetAmount: 0
+    totalBetAmount: 0,
+    oddOfItemA: 0,
+    oddOfItemB: 0,
   },
 })

@@ -31,7 +31,7 @@
             <div
               class="p-event__article__bet__guage -betA"
               data-js="betA-counter"
-              :data-cnt="detail.numberOfBetsA"
+              :data-cnt="detail.oddOfItemA"
             >
               <div class="p-event__article__bet__guage__label">
                 <span
@@ -43,7 +43,7 @@
             <div
               class="p-event__article__bet__guage -betB"
               data-js="betB-counter"
-              :data-cnt="detail.numberOfBetsB"
+              :data-cnt="detail.oddOfItemB"
             >
               <div class="p-event__article__bet__guage__label">
                 <span
@@ -109,8 +109,8 @@ export default {
   components: { MBTextField },
   async asyncData(ctx) {
     const { id } = ctx.params
-    const detail = await ctx.store.dispatch('book/detail', id)
-    return { detail }
+   await ctx.store.dispatch('book/detail', id)
+    // return { detail }
   },
   data() {
     return {
@@ -125,47 +125,12 @@ export default {
     loggedIn() {
       return this.$auth.loggedIn
     },
+    detail() {
+      return this.$store.getters['book/detail']
+    }
   },
   mounted() {
-    const betAcnt = 0
-    const betAcnt_ubound = $('[data-js="betA-counter"]').attr('data-cnt')
-    $({
-      count: betAcnt,
-    }).animate(
-      {
-        count: betAcnt + betAcnt_ubound,
-      },
-      {
-        duration: 2600,
-        easing: 'swing',
-        progress: function progress() {
-          $('[data-js="betA-counter"]')
-            .find('.p-event__article__bet__guage__label__counter')
-            .text(Math.ceil(this.count))
-        },
-      }
-    )
-    const betBcnt = 0
-    const betBcnt_ubound = $('[data-js="betB-counter"]').attr('data-cnt')
-    $({
-      count: betBcnt,
-    }).animate(
-      {
-        count: betBcnt + betBcnt_ubound,
-      },
-      {
-        duration: 2600,
-        easing: 'swing',
-        progress: function progress() {
-          $('[data-js="betB-counter"]')
-            .find('.p-event__article__bet__guage__label__counter')
-            .text(Math.ceil(this.count))
-        },
-      }
-    )
-    $('[data-js="betA-counter"]').css('width', betAcnt_ubound + '%')
-    $('[data-js="betB-counter"]').css('width', betBcnt_ubound + '%')
-    $('.p-event__article__bet__guage').addClass('is-start')
+    this.animateProcessItem()
   },
   methods: {
     async actionBetA() {
@@ -189,8 +154,49 @@ export default {
       await this.$store.dispatch('book/betPoint', {
         json: this.bet,
       })
-      window.location.reload()
+      this.animateProcessItem()
     },
+    animateProcessItem() {
+      const betAcnt = 0
+      const betAcnt_ubound = $('[data-js="betA-counter"]').attr('data-cnt')
+      $({
+        count: betAcnt,
+      }).animate(
+        {
+          count: betAcnt + betAcnt_ubound,
+        },
+        {
+          duration: 2600,
+          easing: 'swing',
+          progress: function progress() {
+            $('[data-js="betA-counter"]')
+              .find('.p-event__article__bet__guage__label__counter')
+              .text(Math.ceil(this.count))
+          },
+        }
+      )
+      const betBcnt = 0
+      const betBcnt_ubound = $('[data-js="betB-counter"]').attr('data-cnt')
+      $({
+        count: betBcnt,
+      }).animate(
+        {
+          count: betBcnt + betBcnt_ubound,
+        },
+        {
+          duration: 2600,
+          easing: 'swing',
+          progress: function progress() {
+            $('[data-js="betB-counter"]')
+              .find('.p-event__article__bet__guage__label__counter')
+              .text(Math.ceil(this.count))
+          },
+        }
+      )
+      $('[data-js="betA-counter"]').css('width', betAcnt_ubound + '%')
+      $('[data-js="betB-counter"]').css('width', betBcnt_ubound + '%')
+      $('.p-event__article__bet__guage').addClass('is-start')
+    }
   },
 }
 </script>
