@@ -1,3 +1,4 @@
+import { ADD_WALLET_ADDRESS } from './mutation-types'
 import { ProfileService } from '~/services'
 import { DETAIL } from '~/util/vuex/mutation-types'
 import { notifyException, notifySuccess } from '~/util'
@@ -11,21 +12,22 @@ const detail = async ({ commit }: any) => {
     return data
   } catch (e) {}
 }
-const updateIcon = async ({ dispatch }: any, payload: any) => {
-  const { waitType = 'loading', data } = payload
+const updateIcon = async ({ commit, dispatch }: any, payload: any) => {
+  const { waitType = 'loading', json } = payload
   profileService.removeParameters(['page', 'limit'])
   try {
     await dispatch('waiting/start', `create.${waitType}`, {
       root: true,
     })
-    const resp = await profileService.submit(
+    const { resp, data } = await profileService.submit(
       'put',
       `${profileService.endpoint}/update-icon`,
-      data
+      json
     )
     if (resp.success) {
       notifySuccess({ text: resp.message })
     }
+    commit(ADD_WALLET_ADDRESS, data)
     return true
   } catch (e) {
     notifyException(e)
@@ -60,8 +62,59 @@ const update = async ({ dispatch }: any, payload: any) => {
     })
   }
 }
+const changeEmail = async ({ dispatch }: any, payload: any) => {
+  const { waitType = 'loading', data } = payload
+  profileService.removeParameters(['page', 'limit'])
+  try {
+    await dispatch('waiting/start', `create.${waitType}`, {
+      root: true,
+    })
+    const resp = await profileService.submit(
+      'put',
+      `${profileService.endpoint}/email`,
+      data
+    )
+    if (resp.success) {
+      notifySuccess({ text: resp.message })
+    }
+    return true
+  } catch (e) {
+    notifyException(e)
+  } finally {
+    await dispatch('waiting/end', `create.${waitType}`, {
+      root: true,
+    })
+  }
+}
+
+const confirmEmail = async ({ dispatch }: any, payload: any) => {
+  const { waitType = 'loading', data } = payload
+  profileService.removeParameters(['page', 'limit'])
+  try {
+    await dispatch('waiting/start', `create.${waitType}`, {
+      root: true,
+    })
+    const resp = await profileService.submit(
+      'put',
+      `${profileService.endpoint}/email/confirm`,
+      data
+    )
+    if (resp.success) {
+      notifySuccess({ text: resp.message })
+    }
+    return true
+  } catch (e) {
+    notifyException(e)
+  } finally {
+    await dispatch('waiting/end', `create.${waitType}`, {
+      root: true,
+    })
+  }
+}
 export default {
   detail,
   updateIcon,
   update,
+  changeEmail,
+  confirmEmail,
 }

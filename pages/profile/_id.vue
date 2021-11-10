@@ -41,19 +41,13 @@
                 placeholder="メールアドレス"
                 :error-messages="$errors.first('email')"
               />
-              <dl class="c-form__item">
-                <dt class="c-form__title">
-                  {{ $t('label.profile.password') }}
-                </dt>
-                <dd class="c-form__body">
-                  <input
-                    class="c-form-input"
-                    type="password"
-                    name="password"
-                    :placeholder="$t('label.profile.password')"
-                  />
-                </dd>
-              </dl>
+              <MBTextField
+                v-model="detail.password"
+                type="password"
+                :label="$t('label.profile.password')"
+                :placeholder="$t('label.profile.password')"
+                :error-messages="$errors.first('password')"
+              />
             </div>
           </div>
           <dl class="p-memberEdit__form__item">
@@ -168,14 +162,7 @@ export default Vue.extend({
         userId: '',
       },
       itemWallets: [],
-      items: [
-        {
-          currency: '',
-        },
-        {
-          address: '',
-        },
-      ],
+      items: [],
     }
   },
   fetch(ctx: Context): Promise<void> | void {
@@ -206,8 +193,16 @@ export default Vue.extend({
       }
     },
     onUpdate() {
-      this.detail.wallets = this.itemWallets
+      if (this.itemWallets) {
+        this.detail.wallets = this.itemWallets
+      }
+      if (this.detail.email) {
+        this.$store.dispatch('profile/changeEmail', {
+          data: this.detail.email,
+        })
+      }
       this.$store.dispatch('profile/update', { data: this.detail })
+      // window.location.reload()
     },
     addWallet() {
       this.itemWallets.push({

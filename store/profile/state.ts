@@ -1,6 +1,7 @@
 export default () => ({
   detail: {},
   all: [],
+  wallet: [],
   pagination: {
     count: 0,
     total: 0,
