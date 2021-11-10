@@ -13,7 +13,6 @@
         <MBTextField
           v-model="form.email"
           :label="$t('label.signup.email')"
-          type="email"
           name="email"
           :disabled="loading"
           :error-messages="$errors.first('email')"
