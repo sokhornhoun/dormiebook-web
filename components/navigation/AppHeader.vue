@@ -55,6 +55,7 @@
             <nuxt-link
               class="l-header__nav__link"
               :to="localePath({ name: 'book' })"
+              @click="$forceUpdate"
               >{{ $t('menu.navbar.book') }}</nuxt-link
             >
           </li>
@@ -174,11 +175,6 @@ export default Vue.extend({
     },
     user() {
       return this.$auth.user
-    },
-  },
-  watch: {
-    $route() {
-      location.reload()
     },
   },
   methods: {

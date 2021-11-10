@@ -22,12 +22,10 @@
             :key="index"
             class="p-event__item"
           >
-              <nuxt-link
-                :to="
-                    localePath({ name: 'book-id', params: { id: event.id } })
-                  "
-                class="p-event__link"
-              >
+            <nuxt-link
+              :to="localePath({ name: 'book-id', params: { id: event.id } })"
+              class="p-event__link"
+            >
               <time class="p-event__postdate" datetime="2021-05-08">
                 {{ event.postDate | simpleDateFormat }}
               </time>
@@ -44,7 +42,7 @@
                   まで
                 </time>
               </div>
-              </nuxt-link>
+            </nuxt-link>
           </article>
         </common-simple-slick-open>
       </section>
@@ -66,12 +64,10 @@
             :key="index"
             class="p-event__item"
           >
-              <nuxt-link
-                :to="
-                    localePath({ name: 'book-id', params: { id: event.id } })
-                  "
-                class="p-event__link"
-              >
+            <nuxt-link
+              :to="localePath({ name: 'book-id', params: { id: event.id } })"
+              class="p-event__link"
+            >
               <time class="p-event__postdate" datetime="2021-05-08">
                 {{ event.postDate | simpleDateFormat }}
               </time>
@@ -88,7 +84,7 @@
                   まで
                 </time>
               </div>
-              </nuxt-link>
+            </nuxt-link>
           </article>
         </common-simple-slick-result>
       </section>
@@ -111,9 +107,7 @@
             class="p-event__item"
           >
             <nuxt-link
-              :to="
-                    localePath({ name: 'book-id', params: { id: event.id } })
-                  "
+              :to="localePath({ name: 'book-id', params: { id: event.id } })"
               class="p-event__link"
             >
               <time class="p-event__postdate" datetime="2021-05-08">
