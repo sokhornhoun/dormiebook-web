@@ -13,7 +13,7 @@
         >
           Yes
         </button>
-        <button class="p-change-button">No</button>
+        <button class="p-change-button" @click="back">No</button>
       </div>
     </section>
   </main>
@@ -34,6 +34,9 @@ export default {
       this.$store.dispatch('profile/confirmEmail', {
         data: { token: this.token },
       })
+    },
+    back() {
+      this.$router.push(this.localePath({ name: 'index' }))
     },
   },
 }

@@ -101,6 +101,7 @@ const confirmEmail = async ({ dispatch }: any, payload: any) => {
     )
     if (resp.success) {
       notifySuccess({ text: resp.message })
+      window.$nuxt.$router.push(window.$nuxt.localePath({ name: 'index' }))
     }
     return true
   } catch (e) {
