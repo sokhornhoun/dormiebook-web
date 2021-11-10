@@ -148,11 +148,9 @@
   </main>
 </template>
 
-<script lang="ts">
-import Vue from 'vue'
-import { Context } from '@nuxt/types'
+<script>
 import MBTextField from '~/components/MBTextField.vue'
-export default Vue.extend({
+export default {
   name: 'ProfileDetail',
   components: { MBTextField },
   data() {
@@ -165,8 +163,8 @@ export default Vue.extend({
       items: [],
     }
   },
-  fetch(ctx: Context): Promise<void> | void {
-    ctx.store.dispatch('profile/detail')
+  async fetch({ store }) {
+    await store.dispatch('profile/detail')
   },
   computed: {
     detail() {
@@ -174,7 +172,7 @@ export default Vue.extend({
     },
   },
   methods: {
-    async onFileChoose(event: any) {
+    async onFileChoose(event) {
       const files = event.target.files
       const file = files[0]
       this.detail.icon = URL.createObjectURL(file)
@@ -212,7 +210,7 @@ export default Vue.extend({
       this.items = []
     },
   },
-})
+}
 </script>
 <style>
 .p-memberEdit-wallet {
