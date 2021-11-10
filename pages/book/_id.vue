@@ -27,7 +27,7 @@
               <img :src="detail.itemB" width="532px" height="299px" />
             </div>
           </div>
-          <div class="p-event__article__bet__guage__outer">
+          <div v-if="detail.numberOfParticipants > 0" class="p-event__article__bet__guage__outer">
             <div
               class="p-event__article__bet__guage -betA"
               data-js="betA-counter"
