@@ -202,7 +202,7 @@ export default Vue.extend({
         })
       }
       this.$store.dispatch('profile/update', { data: this.detail })
-      // window.location.reload()
+      window.location.reload()
     },
     addWallet() {
       this.itemWallets.push({
