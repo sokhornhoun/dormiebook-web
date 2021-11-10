@@ -20,6 +20,7 @@
                   class="p-memberEdit__basic__picture__input"
                   type="file"
                   aria-label="画像を選択する"
+                  @change="uploadIcon"
                 />
               </label>
             </div>
@@ -123,12 +124,16 @@ export default Vue.extend({
   name: 'ProfileDetail',
   components: { MBTextField },
   fetch(ctx: Context): Promise<void> | void {
-    const { id } = ctx.params
-    ctx.store.dispatch('user/detail', id)
+    ctx.store.dispatch('profile/detail')
   },
   computed: {
     detail() {
-      return this.$store.getters['user/detail']
+      return this.$store.getters['profile/detail']
+    },
+  },
+  methods: {
+    uploadIcon() {
+      console.log('icon')
     },
   },
 })
