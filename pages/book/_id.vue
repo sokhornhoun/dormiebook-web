@@ -78,6 +78,7 @@
               <MBTextField
                 v-model="bet.betPoint"
                 name="point"
+                type="number"
                 placeholder="Point"
                 :error-messages="$errors.first('betPoint')"
               />
