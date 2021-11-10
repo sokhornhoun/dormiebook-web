@@ -240,9 +240,11 @@ export default {
       if (orientation === 'portrait-primary') {
         this.slickKey += 1
         this.slickSetting = 'unslick'
+        this.$('#slick-slider').slick('refresh')
       } else if (orientation === 'landscape-primary') {
         this.slickKey -= 1
         this.slickSetting = 'slick'
+        this.$('#slick-slider').slick('refresh')
       }
     },
   },
