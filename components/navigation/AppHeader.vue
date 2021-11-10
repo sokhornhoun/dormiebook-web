@@ -176,6 +176,11 @@ export default Vue.extend({
       return this.$auth.user
     },
   },
+  watch: {
+    $route() {
+      location.reload()
+    },
+  },
   methods: {
     async logout() {
       await this.$auth.logout()
