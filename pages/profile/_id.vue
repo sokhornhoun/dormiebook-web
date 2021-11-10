@@ -3,7 +3,7 @@
     <section class="p-memberEdit c-mypage l-container--middle">
       <div class="c-mypage__inner">
         <h1 class="c-mypage__heading">{{ $t('label.profile.title') }}</h1>
-        <form class="p-memberEdit__form" action="">
+        <form class="p-memberEdit__form" @submit.prevent="onUpdate">
           <div class="p-memberEdit__basic">
             <div class="p-memberEdit__basic__picture">
               <img
@@ -20,7 +20,7 @@
                   class="p-memberEdit__basic__picture__input"
                   type="file"
                   aria-label="画像を選択する"
-                  @change="uploadIcon"
+                  @change="onFileChoose($event)"
                 />
               </label>
             </div>
@@ -81,10 +81,14 @@
                 </dt>
                 <dd class="c-form__body">
                   <div class="c-form-pulldown__outer">
-                    <select class="c-form-pulldown" name="currency">
-                      <option value="1">ETH</option>
-                      <option value="2">BTC</option>
-                      <option value="3">USDT</option>
+                    <select
+                      v-model="items.currency"
+                      class="c-form-pulldown"
+                      name="currency"
+                    >
+                      <option value="ETH">ETH</option>
+                      <option value="BTC">BTC</option>
+                      <option value="USDT">USDT</option>
                     </select>
                   </div>
                 </dd>
@@ -93,18 +97,52 @@
                 <dt class="c-form__title">{{ $t('label.profile.address') }}</dt>
                 <dd class="c-form__body">
                   <input
+                    v-model="items.address"
                     class="c-form-input"
                     type="text"
-                    name="walletaddress"
                     :placeholder="$t('label.profile.address')"
                   />
-                  <button class="p-memberEdit__form__button" type="button">
+                  <button
+                    class="p-memberEdit__form__button"
+                    type="button"
+                    @click="addWallet"
+                  >
                     {{ $t('label.profile.add_wallet') }}
                   </button>
                 </dd>
               </dl>
             </dd>
           </dl>
+          <div class="p-memberEdit__form__item">
+            <div class="p-memberEdit-wallet">
+              <div v-for="(item, key) in itemWallets" :key="key">
+                <div v-if="item" class="p-wallet__list">
+                  <article class="p-news__item c-topics__item">
+                    <div class="p-wallet-currency">
+                      {{ item.currency }}
+                    </div>
+                    <div class="p-wallet-address">
+                      {{ item.address }}
+                    </div>
+                  </article>
+                </div>
+              </div>
+              <div
+                v-for="(wallet, index) in detail.wallets"
+                :key="index"
+                class="p-wallet__list"
+              >
+                <article class="p-news__item c-topics__item">
+                  <div class="p-wallet-currency">
+                    {{ wallet.currency }}
+                  </div>
+                  <div class="p-wallet-address">
+                    {{ wallet.address }}
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
           <div class="c-button__outer">
             <button class="c-mypage__submit c-button" type="submit">
               {{ $t('label.profile.update') }}
@@ -123,6 +161,23 @@ import MBTextField from '~/components/MBTextField.vue'
 export default Vue.extend({
   name: 'ProfileDetail',
   components: { MBTextField },
+  data() {
+    return {
+      form: {
+        icon: '',
+        userId: '',
+      },
+      itemWallets: [],
+      items: [
+        {
+          currency: '',
+        },
+        {
+          address: '',
+        },
+      ],
+    }
+  },
   fetch(ctx: Context): Promise<void> | void {
     ctx.store.dispatch('profile/detail')
   },
@@ -132,9 +187,44 @@ export default Vue.extend({
     },
   },
   methods: {
-    uploadIcon() {
-      console.log('icon')
+    async onFileChoose(event: any) {
+      const files = event.target.files
+      const file = files[0]
+      this.detail.icon = URL.createObjectURL(file)
+      const resp = await this.$store.dispatch('file/upload', {
+        data: file,
+      })
+      if (!resp) {
+        return
+      }
+      if (resp && resp.data.url) {
+        this.form.icon = resp.data.url
+        this.form.userId = this.detail.id
+        this.$store.dispatch('profile/updateIcon', {
+          data: this.form,
+        })
+      }
+    },
+    onUpdate() {
+      this.detail.wallets = this.itemWallets
+      this.$store.dispatch('profile/update', { data: this.detail })
+    },
+    addWallet() {
+      this.itemWallets.push({
+        currency: this.items.currency,
+        address: this.items.address,
+      })
+      this.items = []
     },
   },
 })
 </script>
+<style>
+.p-memberEdit-wallet {
+  width: 100%;
+}
+.p-wallet-currency {
+  width: 20%;
+  float: left;
+}
+</style>
