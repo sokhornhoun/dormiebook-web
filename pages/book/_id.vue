@@ -13,6 +13,11 @@
             detail.deadline | simpleDateFormat('YYYY-MM-DD')
           }}</time>
         </div>
+        <div class="p-news_tags">
+          <div class="p-news__article__label c-topics__label -new">
+            {{ getStatus(detail.status) }}
+          </div>
+        </div>
         <div class="p-event__article__body">
           <p>
             {{ detail.description }}
@@ -199,7 +204,27 @@ export default {
       $('[data-js="betA-counter"]').css('width', betAcnt_ubound + '%')
       $('[data-js="betB-counter"]').css('width', betBcnt_ubound + '%')
       $('.p-event__article__bet__guage').addClass('is-start')
-    }
+    },
+    getStatus(status) {
+      let statusJapan = ''
+      switch (status) {
+        case 'Open':
+          statusJapan = '投票受付中'
+          break
+        case 'Closed':
+          statusJapan = '投票終了'
+          break
+        case 'Result':
+          statusJapan = 'イベント終了'
+          break
+        case 'Canceled':
+          statusJapan = 'イベントキャンセル'
+          break
+        default:
+          statusJapan = '投票受付中'
+      }
+      return statusJapan
+    },
   },
 }
 </script>
