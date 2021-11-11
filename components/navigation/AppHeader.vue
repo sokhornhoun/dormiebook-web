@@ -28,11 +28,11 @@
             :to="localePath({ name: 'profile-id' })"
             class="l-header__nav__profile__link"
             ><img
-              v-if="!user.icon"
+              v-if="!profile.icon"
               src="@/assets/images/common/picture-profile.png"
             />
-            <img v-if="user.icon" :src="user.icon" />
-            {{ user.username }}</nuxt-link
+            <img v-if="profile.icon" :src="profile.icon" />
+            {{ profile.username }}</nuxt-link
           >
         </div>
         <ul class="l-header__nav__list" @click="closeMenuMobile">
@@ -99,11 +99,11 @@
             class="l-header__member__link"
           >
             <img
-              v-if="!user.icon"
+              v-if="!profile.icon"
               src="@/assets/images/common/picture-profile.png"
             />
-            <img v-if="user.icon" :src="user.icon" />
-            {{ user.username }}
+            <img v-if="profile.icon" :src="profile.icon" />
+            {{ profile.username }}
           </nuxt-link>
         </label>
         <ul
@@ -172,6 +172,9 @@ export default Vue.extend({
     },
     user() {
       return this.$auth.user
+    },
+    profile() {
+      return this.$store.getters['profile/detail']
     },
   },
   methods: {

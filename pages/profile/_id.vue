@@ -42,10 +42,10 @@
                 :error-messages="$errors.first('email')"
               />
               <MBTextField
-                v-model="detail.password"
+                v-model="password"
                 type="password"
                 :label="$t('label.profile.password')"
-                :placeholder="$t('label.profile.password')"
+                placeholder="************"
                 :error-messages="$errors.first('password')"
               />
             </div>
@@ -159,6 +159,7 @@ export default {
         icon: '',
         userId: '',
       },
+      password: '',
       itemWallets: [],
       items: [],
     }
@@ -191,8 +192,9 @@ export default {
       }
     },
     onUpdate() {
+      this.detail.password = this.password
       if (this.itemWallets) {
-        this.detail.wallets = this.itemWallets
+        this.detail.wallets.push(...this.itemWallets)
       }
       if (this.detail.email) {
         this.$store.dispatch('profile/changeEmail', {
@@ -200,7 +202,7 @@ export default {
         })
       }
       this.$store.dispatch('profile/update', { data: this.detail })
-      window.location.reload()
+      this.itemWallets = []
     },
     addWallet() {
       this.itemWallets.push({
