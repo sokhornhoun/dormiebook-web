@@ -79,7 +79,7 @@
                 v-model="bet.betPoint"
                 name="point"
                 type="number"
-                placeholder="Point"
+                :placeholder="$t('label.book.point')"
                 :error-messages="$errors.first('betPoint')"
               />
             </div>
@@ -111,7 +111,6 @@ export default {
   async asyncData(ctx) {
     const { id } = ctx.params
    await ctx.store.dispatch('book/detail', id)
-    // return { detail }
   },
   data() {
     return {

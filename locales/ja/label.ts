@@ -35,4 +35,7 @@ export default {
     update: '更新',
     pt: 'ポイント',
   },
+  book: {
+    point: 'ポイント'
+  },
 }
