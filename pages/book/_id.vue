@@ -12,10 +12,10 @@
           <time class="p-event__article__date" datetime="2021-01-01">{{
             detail.postDate | simpleDateFormat('YYYY-MM-DD')
           }}</time>
-        </div>
-        <div class="p-news_tags">
-          <div class="p-news__article__label c-topics__label -new">
-            {{ getStatus(detail.status) }}
+          <div class="p-news_tags">
+            <div class="p-news__article__label c-topics__label -new">
+              {{ getStatus(detail.status) }}
+            </div>
           </div>
         </div>
         <div class="p-event__article__body">
