@@ -34,7 +34,7 @@
                 :error-messages="$errors.first('username')"
               />
               <MBTextField
-                v-model="detail.email"
+                v-model="email"
                 type="text"
                 name="mailaddress"
                 :label="$t('label.profile.email')"
@@ -42,10 +42,10 @@
                 :error-messages="$errors.first('email')"
               />
               <MBTextField
-                v-model="detail.password"
+                v-model="password"
                 type="password"
                 :label="$t('label.profile.password')"
-                :placeholder="$t('label.profile.password')"
+                placeholder="************"
                 :error-messages="$errors.first('password')"
               />
             </div>
@@ -159,6 +159,8 @@ export default {
         icon: '',
         userId: '',
       },
+      password: '',
+      email: '',
       itemWallets: [],
       items: [],
     }
@@ -170,6 +172,9 @@ export default {
     detail() {
       return this.$store.getters['profile/detail']
     },
+  },
+  mounted() {
+    this.email = this.detail.email
   },
   methods: {
     async onFileChoose(event) {
@@ -191,16 +196,17 @@ export default {
       }
     },
     onUpdate() {
+      this.detail.password = this.password
       if (this.itemWallets) {
-        this.detail.wallets = this.itemWallets
+        this.detail.wallets.push(...this.itemWallets)
       }
-      if (this.detail.email) {
+      if (this.email !== this.detail.email) {
         this.$store.dispatch('profile/changeEmail', {
-          data: this.detail.email,
+          data: { email: this.detail.email },
         })
       }
       this.$store.dispatch('profile/update', { data: this.detail })
-      window.location.reload()
+      this.itemWallets = []
     },
     addWallet() {
       this.itemWallets.push({

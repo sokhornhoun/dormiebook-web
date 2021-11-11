@@ -36,6 +36,6 @@ export default {
     pt: 'ポイント',
   },
   book: {
-    point: 'ポイント'
+    point: 'BETポイント'
   },
 }
