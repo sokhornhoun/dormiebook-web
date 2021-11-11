@@ -111,7 +111,6 @@ export default {
   async asyncData(ctx) {
     const { id } = ctx.params
    await ctx.store.dispatch('book/detail', id)
-    // return { detail }
   },
   data() {
     return {
