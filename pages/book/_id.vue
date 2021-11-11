@@ -62,7 +62,7 @@
           <div class="p-event__article__bet__period">
             {{ detail.deadline | simpleDateFormat('YYYY-MM-DD HH:mm') }}
           </div>
-          <form v-if="!detail.isDeadline" class="p-event__article__bet__form">
+          <form v-if="!isDeadline" class="p-event__article__bet__form">
             <div class="p-event__article__bet__form__button__outer">
               <button
                 class="p-event__article__bet__form__button -betA"
@@ -127,6 +127,9 @@ export default {
     },
     detail() {
       return this.$store.getters['book/detail']
+    },
+    isDeadline() {
+      return new Date(this.detail.deadline).getTime() < new Date().getTime()
     }
   },
   mounted() {
