@@ -196,7 +196,9 @@ export default {
       }
     },
     onUpdate() {
-      this.detail.password = this.password
+      if (this.password) {
+        this.detail.password = this.password
+      }
       if (this.itemWallets) {
         this.detail.wallets.push(...this.itemWallets)
       }
