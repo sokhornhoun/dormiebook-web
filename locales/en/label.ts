@@ -35,4 +35,7 @@ export default {
     update: 'Update',
     pt: 'pt',
   },
+  book: {
+    point: 'Point'
+  }
 }

@@ -31,6 +31,6 @@ export default () => ({
     totalBetAmount: 0,
     oddOfItemA: 0,
     oddOfItemB: 0,
-    value: 0.2 // Margin Rate from configuration api
+    marginRate: 0.2,
   }
 })

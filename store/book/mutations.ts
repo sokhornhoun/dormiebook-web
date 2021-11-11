@@ -6,7 +6,7 @@ export default {
   ALL,
   [DETAIL](state: any, payload: any) {
     state.detail = payload
-    const percentOfMarginRate = parseInt(state.detail.value) / 100
+    const percentOfMarginRate = parseFloat(state.detail.marginRate)
     state.detail.oddOfItemA = OddUtil.percentOfOdds(parseInt(payload.numberOfBetsA), parseInt(payload.numberOfParticipants), percentOfMarginRate)
     state.detail.oddOfItemB = OddUtil.percentOfOdds(parseInt(payload.numberOfBetsB), parseInt(payload.numberOfParticipants), percentOfMarginRate)
   },
@@ -33,7 +33,7 @@ export default {
     } else if (payload.betItem === 'B') {
       state.detail.numberOfBetsB += 1
     }
-    const percentOfMarginRate = parseInt(state.detail.value) / 100
+    const percentOfMarginRate = parseFloat(state.detail.marginRate)
     state.detail.oddOfItemA = OddUtil.percentOfOdds(state.detail.numberOfBetsA, state.detail.numberOfParticipants, percentOfMarginRate)
     state.detail.oddOfItemB = OddUtil.percentOfOdds(state.detail.numberOfBetsB, state.detail.numberOfParticipants, percentOfMarginRate)
   }

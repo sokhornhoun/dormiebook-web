@@ -79,7 +79,7 @@
                 v-model="bet.betPoint"
                 name="point"
                 type="number"
-                placeholder="Point"
+                :placeholder="$t('label.book.point')"
                 :error-messages="$errors.first('betPoint')"
               />
             </div>
