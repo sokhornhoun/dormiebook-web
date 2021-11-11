@@ -34,7 +34,7 @@
                 :error-messages="$errors.first('username')"
               />
               <MBTextField
-                v-model="detail.email"
+                v-model="email"
                 type="text"
                 name="mailaddress"
                 :label="$t('label.profile.email')"
@@ -160,6 +160,7 @@ export default {
         userId: '',
       },
       password: '',
+      email: '',
       itemWallets: [],
       items: [],
     }
@@ -171,6 +172,9 @@ export default {
     detail() {
       return this.$store.getters['profile/detail']
     },
+  },
+  mounted() {
+    this.email = this.detail.email
   },
   methods: {
     async onFileChoose(event) {
@@ -196,9 +200,9 @@ export default {
       if (this.itemWallets) {
         this.detail.wallets.push(...this.itemWallets)
       }
-      if (this.detail.email) {
+      if (this.email !== this.detail.email) {
         this.$store.dispatch('profile/changeEmail', {
-          data: this.detail.email,
+          data: { email: this.detail.email },
         })
       }
       this.$store.dispatch('profile/update', { data: this.detail })
