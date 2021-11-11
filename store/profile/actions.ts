@@ -1,6 +1,5 @@
-import { ADD_WALLET_ADDRESS } from './mutation-types'
+import { PROFILE_DETAIL, UPDATE_ICON } from './mutation-types'
 import { ProfileService } from '~/services'
-import { DETAIL } from '~/util/vuex/mutation-types'
 import { notifyException, notifySuccess } from '~/util'
 
 const profileService = new ProfileService()
@@ -8,27 +7,26 @@ const profileService = new ProfileService()
 const detail = async ({ commit }: any) => {
   try {
     const { data } = await profileService.all()
-    commit(DETAIL, data)
+    commit(PROFILE_DETAIL, data)
     return data
   } catch (e) {}
 }
 const updateIcon = async ({ commit, dispatch }: any, payload: any) => {
-  const { waitType = 'loading', json } = payload
-  profileService.removeParameters(['page', 'limit'])
+  const { waitType = 'loading', data } = payload
   try {
     await dispatch('waiting/start', `create.${waitType}`, {
       root: true,
     })
-    const { resp, data } = await profileService.submit(
+    const resp = await profileService.submit(
       'put',
       `${profileService.endpoint}/update-icon`,
-      json
+      data
     )
     if (resp.success) {
       notifySuccess({ text: resp.message })
     }
-    commit(ADD_WALLET_ADDRESS, data)
-    return true
+    commit(UPDATE_ICON, data)
+    return data
   } catch (e) {
     notifyException(e)
   } finally {

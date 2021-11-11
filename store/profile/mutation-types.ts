@@ -1,5 +1,9 @@
 export const ADD_WALLET_ADDRESS = 'ADD_WALLET_ADDRESS'
+export const UPDATE_ICON = 'UPDATE_ICON'
+export const PROFILE_DETAIL = 'PROFILE_DETAIL'
 
 export default {
   ADD_WALLET_ADDRESS,
+  UPDATE_ICON,
+  PROFILE_DETAIL,
 }

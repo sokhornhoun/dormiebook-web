@@ -8,4 +8,5 @@ export default () => ({
     page: 1,
     pageCount: 0,
   },
+  profileDetail: {},
 })
