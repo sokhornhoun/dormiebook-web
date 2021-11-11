@@ -6,9 +6,8 @@ export default {
   ALL,
   [DETAIL](state: any, payload: any) {
     state.detail = payload
-    const percentOfMarginRate = parseFloat(state.detail.marginRate)
-    state.detail.oddOfItemA = OddUtil.percentOfOdds(parseInt(payload.numberOfBetsA), parseInt(payload.numberOfParticipants), percentOfMarginRate)
-    state.detail.oddOfItemB = OddUtil.percentOfOdds(parseInt(payload.numberOfBetsB), parseInt(payload.numberOfParticipants), percentOfMarginRate)
+    state.detail.oddOfItemA = OddUtil.percentOfOddNumber(parseInt(payload.numberOfBetsA), parseInt(payload.numberOfParticipants))
+    state.detail.oddOfItemB = OddUtil.percentOfOddNumber(parseInt(payload.numberOfBetsB), parseInt(payload.numberOfParticipants))
   },
   [NEWEST](state: any, payload: any) {
     const { items, pagination } = payload
@@ -33,8 +32,7 @@ export default {
     } else if (payload.betItem === 'B') {
       state.detail.numberOfBetsB += 1
     }
-    const percentOfMarginRate = parseFloat(state.detail.marginRate)
-    state.detail.oddOfItemA = OddUtil.percentOfOdds(state.detail.numberOfBetsA, state.detail.numberOfParticipants, percentOfMarginRate)
-    state.detail.oddOfItemB = OddUtil.percentOfOdds(state.detail.numberOfBetsB, state.detail.numberOfParticipants, percentOfMarginRate)
+    state.detail.oddOfItemA = OddUtil.percentOfOddNumber(state.detail.numberOfBetsA, state.detail.numberOfParticipants)
+    state.detail.oddOfItemB = OddUtil.percentOfOddNumber(state.detail.numberOfBetsB, state.detail.numberOfParticipants)
   }
 }
