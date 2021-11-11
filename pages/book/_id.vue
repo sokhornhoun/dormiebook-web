@@ -10,7 +10,7 @@
         </h2>
         <div class="p-event__article__info">
           <time class="p-event__article__date" datetime="2021-01-01">{{
-            detail.deadline | simpleDateFormat('YYYY-MM-DD')
+            detail.postDate | simpleDateFormat('YYYY-MM-DD')
           }}</time>
         </div>
         <div class="p-news_tags">
