@@ -177,6 +177,9 @@ export default Vue.extend({
       return this.$store.getters['profile/detail']
     },
   },
+  async mounted() {
+    await this.$store.dispatch('profile/detail')
+  },
   methods: {
     async logout() {
       await this.$auth.logout()

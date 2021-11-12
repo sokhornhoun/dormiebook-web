@@ -149,6 +149,7 @@
 </template>
 
 <script>
+import { cloneDeep } from 'lodash'
 import MBTextField from '~/components/MBTextField.vue'
 export default {
   name: 'ProfileDetail',
@@ -170,7 +171,7 @@ export default {
   },
   computed: {
     detail() {
-      return this.$store.getters['profile/detail']
+      return cloneDeep(this.$store.getters['profile/detail'])
     },
   },
   mounted() {
