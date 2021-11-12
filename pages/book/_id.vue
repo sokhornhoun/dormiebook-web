@@ -32,7 +32,10 @@
               <img :src="detail.itemB" width="532px" height="299px" />
             </div>
           </div>
-          <div v-if="detail.numberOfParticipants > 0" class="p-event__article__bet__guage__outer">
+          <div
+            v-if="detail.numberOfParticipants > 0"
+            class="p-event__article__bet__guage__outer"
+          >
             <div
               class="p-event__article__bet__guage -betA"
               data-js="betA-counter"
@@ -67,7 +70,7 @@
           <div class="p-event__article__bet__period">
             {{ detail.deadline | simpleDateFormat('YYYY-MM-DD HH:mm') }}
           </div>
-          <form v-if="!isDeadline" class="p-event__article__bet__form">
+          <form v-if="loggedIn" class="p-event__article__bet__form">
             <div class="p-event__article__bet__form__button__outer">
               <button
                 class="p-event__article__bet__form__button -betA"
@@ -115,7 +118,7 @@ export default {
   components: { MBTextField },
   async asyncData(ctx) {
     const { id } = ctx.params
-   await ctx.store.dispatch('book/detail', id)
+    await ctx.store.dispatch('book/detail', id)
   },
   data() {
     return {
@@ -135,7 +138,7 @@ export default {
     },
     isDeadline() {
       return new Date(this.detail.deadline).getTime() < new Date().getTime()
-    }
+    },
   },
   mounted() {
     this.animateProcessItem()
