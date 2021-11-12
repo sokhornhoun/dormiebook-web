@@ -70,7 +70,10 @@
           <div class="p-event__article__bet__period">
             {{ detail.deadline | simpleDateFormat('YYYY-MM-DD HH:mm') }}
           </div>
-          <form v-if="loggedIn" class="p-event__article__bet__form">
+          <form
+            v-if="loggedIn && !isDeadline"
+            class="p-event__article__bet__form"
+          >
             <div class="p-event__article__bet__form__button__outer">
               <button
                 class="p-event__article__bet__form__button -betA"
