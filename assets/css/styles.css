@@ -1435,6 +1435,7 @@ iframe {
   display: block;
   float: left;
   margin: 3px;
+  width: auto;
 }
 
 .c-topics__label.-event {
