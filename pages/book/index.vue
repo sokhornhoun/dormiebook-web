@@ -13,7 +13,6 @@
           >新着イベント
         </h2>
         <common-simple-slick-open
-          id="simple-slick-open"
           :key="'slickKey' + slickKey"
           class="p-event__list"
           :slick-setting="slickSetting"
