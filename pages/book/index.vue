@@ -135,6 +135,7 @@
 </template>
 
 <script>
+import * as $ from '@/assets/js/libraries'
 export default {
   name: 'Event',
   data() {
@@ -181,6 +182,7 @@ export default {
     },
   },
   mounted() {
+    this.slickRe()
     window.addEventListener('orientationchange', this.handleOrientationChange)
   },
   methods: {
@@ -238,6 +240,9 @@ export default {
         this.slickKey -= 1
         this.slickSetting = 'slick'
       }
+    },
+    slickRe() {
+      $('.p-event__list').slick('refresh')
     },
   },
 }
