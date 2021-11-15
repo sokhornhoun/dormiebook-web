@@ -13,6 +13,7 @@
           >新着イベント
         </h2>
         <common-simple-slick-open
+          id="simple-slick-open"
           :key="'slickKey' + slickKey"
           class="p-event__list"
           :slick-setting="slickSetting"
@@ -135,6 +136,7 @@
 </template>
 
 <script>
+import * as $ from '@/assets/js/libraries'
 export default {
   name: 'Event',
   data() {
@@ -181,6 +183,7 @@ export default {
     },
   },
   mounted() {
+    this.slickRe()
     window.addEventListener('orientationchange', this.handleOrientationChange)
   },
   methods: {
@@ -238,6 +241,9 @@ export default {
         this.slickKey -= 1
         this.slickSetting = 'slick'
       }
+    },
+    slickRe() {
+      $('.p-event__list')[0].slick.refresh()
     },
   },
 }
