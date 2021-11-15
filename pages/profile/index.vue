@@ -203,11 +203,12 @@ export default {
       if (this.itemWallets) {
         this.detail.wallets.push(...this.itemWallets)
       }
-      if (this.email !== this.detail.email) {
+      if (this.email !== this.detail.email || !this.email) {
         this.$store.dispatch('profile/changeEmail', {
-          data: { email: this.detail.email },
+          data: { email: this.email },
         })
       }
+      this.detail.email = this.email
       this.$store.dispatch('profile/update', { data: this.detail })
       this.itemWallets = []
     },
