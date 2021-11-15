@@ -242,7 +242,7 @@ export default {
       }
     },
     slickRe() {
-      $('.p-event__list')[0].slick.refresh()
+      $('.p-event__list').slick('refresh')
     },
   },
 }
