@@ -25,7 +25,7 @@
           @click="closeMenuMobile"
         >
           <nuxt-link
-            :to="localePath({ name: 'profile-id' })"
+            :to="localePath({ name: 'profile' })"
             class="l-header__nav__profile__link"
             ><img
               v-if="!profile.icon"
@@ -95,7 +95,7 @@
         />
         <label class="l-header__member is-login" for="header-member-check">
           <nuxt-link
-            :to="localePath({ name: 'profile-id' })"
+            :to="localePath({ name: 'profile' })"
             class="l-header__member__link"
           >
             <img
@@ -113,7 +113,7 @@
         >
           <li class="l-header__member__menu__item">
             <nuxt-link
-              :to="localePath({ name: 'profile-id' })"
+              :to="localePath({ name: 'profile' })"
               class="l-header__member__menu__link"
               >{{ $t('menu.navbar.profile') }}</nuxt-link
             >
