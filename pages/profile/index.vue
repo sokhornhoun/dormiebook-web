@@ -53,10 +53,15 @@
           <dl class="p-memberEdit__form__item">
             <dt class="p-memberEdit__form__title">
               {{ $t('label.profile.point') }}<br />
-              <a
+              <nuxt-link
+                :to="localePath({ name: 'point_history' })"
                 class="p-memberEdit__form__title__link"
-                href="../point_history/"
-                >{{ $t('label.profile.point_his') }}</a
+                >{{ $t('label.profile.point_his') }}</nuxt-link
+              ><br />
+              <nuxt-link
+                :to="localePath({ name: 'bet_history' })"
+                class="p-memberEdit__form__title__link"
+                >{{ $t('label.profile.bet_his') }}</nuxt-link
               >
             </dt>
             <dd class="p-memberEdit__form__body p-memberEdit__point">

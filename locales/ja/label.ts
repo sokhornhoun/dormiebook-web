@@ -34,6 +34,7 @@ export default {
     add_wallet: 'ウォレットを追加',
     update: '更新',
     pt: 'ポイント',
+    bet_his: 'ベット履歴',
   },
   book: {
     point: 'BETポイント'
