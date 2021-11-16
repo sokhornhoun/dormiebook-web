@@ -87,7 +87,16 @@
                 <div class="img-itemB"><img :src="event.itemB" /></div>
               </div>
               <div :class="getState(event.status)">
-                <div class="p-event__status">{{ getStatus(event.status) }}</div>
+                <div
+                  v-if="event.status === 'Canceled'"
+                  class="p-event__status"
+                  style="font-size: 12px"
+                >
+                  {{ getStatus(event.status) }}
+                </div>
+                <div v-else class="p-event__status">
+                  {{ getStatus(event.status) }}
+                </div>
                 <time class="p-event__deadline" datetime="2021-05-31">
                   {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }}
                   まで
@@ -129,7 +138,16 @@
                 <div class="img-itemB"><img :src="event.itemB" alt="" /></div>
               </div>
               <div :class="getState(event.status)">
-                <div class="p-event__status">{{ getStatus(event.status) }}</div>
+                <div
+                  v-if="event.status === 'Canceled'"
+                  class="p-event__status"
+                  style="font-size: 12px"
+                >
+                  {{ getStatus(event.status) }}
+                </div>
+                <div v-else class="p-event__status">
+                  {{ getStatus(event.status) }}
+                </div>
                 <time class="p-event__deadline" datetime="2021-05-31">
                   {{ event.deadline | simpleDateFormat('YYYY/MM/DD HH:mm') }}
                   まで
