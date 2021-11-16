@@ -46,8 +46,8 @@
             {{ p.book.title }}
           </a>
           <div class="p-pointHistory__point">+ {{ p.betAmount }} ポイント</div>
-          <div class="p-pointHistory__point">{{ p.book.answer }}</div>
-          <div class="p-pointHistory__point">報酬額</div>
+          <div class="p-pointHistory__point">{{ getResult(p) }}</div>
+          <div class="p-pointHistory__point"> {{ getWinPoint(p) }}</div>
         </li>
       </ul>
       <div class="c-pager">
@@ -71,15 +71,16 @@ export default Vue.extend({
   data() {
     return {
       page: 1,
-      limit: 6,
+      limit: 10,
       fromDate: '',
       toDate: '',
     }
   },
   fetch(ctx: Context): Promise<void> | void {
+    const userId = ctx.$auth.user ? ctx.$auth.user.id : ''
     ctx.store.dispatch('bet/all', {
       fn: (proxy: any) => {
-        proxy.setParameters({ page: 1, limit: 6 })
+        proxy.setParameters({ page: 1, limit: 10, userId: userId })
       },
     })
   },
@@ -90,13 +91,15 @@ export default Vue.extend({
     pagination() {
       return this.$store.getters['bet/pagination']
     },
+    userId() {
+      return this.$auth.user ? this.$auth.user.id : ''
+    }
   },
   methods: {
     async fetchPointHistories(page: number) {
-      const user: any = this.$auth.user
       await this.$store.dispatch('bet/all', {
         fn: (proxy: any) => {
-          proxy.setParameters({ page, limit: 6, userId: user.id })
+          proxy.setParameters({ page, limit: this.limit, userId: this.userId })
         },
       })
       window.scrollTo(0, 0)
@@ -106,9 +109,10 @@ export default Vue.extend({
         fn: (proxy: any) => {
           proxy.setParameters({
             page: 1,
-            limit: 6,
+            limit: this.limit,
             from: this.fromDate,
             to: this.toDate,
+            userId: this.userId
           })
         },
       })
@@ -116,6 +120,22 @@ export default Vue.extend({
     onBookDetail(id: any) {
       this.$router.push(this.localePath({ name: 'book-id', params: { id } }))
     },
+    getResult(bet: any) {
+      if (bet.betItem === bet.book.winner) {
+        return '当たり'
+      } else if (bet.betItem !== bet.book.winner) {
+        return '外れ'
+      } else {
+        return '相談させて'
+      }
+    },
+    getWinPoint(bet: any) {
+      if (!bet.book.bookWinners) {
+        return 0
+      }
+      const users: any[] = bet.book.bookWinners.filter((w: { userId: string }) => w.userId === bet.userId)
+      return users.length > 0 ? users[0].point : 0
+    }
   },
 })
 </script>
