@@ -76,8 +76,9 @@
           >
             <div class="p-event__article__bet__form__button__outer">
               <button
-                class="p-event__article__bet__form__button -betA"
+                class="p-event__article__bet__form__button -betA not-allowA"
                 type="button"
+                :disabled="isDisabled"
                 @click="actionBetA"
               >
                 BET<span class="p-event__article__bet__form__button__emphasis"
@@ -92,12 +93,14 @@
                 type="number"
                 :placeholder="$t('label.book.point')"
                 :error-messages="$errors.first('betPoint')"
+                :disabled="isDisabled"
               />
             </div>
             <div class="p-event__article__bet__form__button__outer">
               <button
-                class="p-event__article__bet__form__button -betB"
+                class="p-event__article__bet__form__button -betB not-allowB"
                 type="button"
+                :disabled="isDisabled"
                 @click="actionBetB"
               >
                 BET<span class="p-event__article__bet__form__button__emphasis"
@@ -142,9 +145,18 @@ export default {
     isDeadline() {
       return new Date(this.detail.deadline).getTime() < new Date().getTime()
     },
+    isDisabled() {
+      return this.detail.status !== 'Open'
+    },
   },
   mounted() {
     this.animateProcessItem()
+    if (this.isDisabled) {
+      document.getElementsByClassName('not-allowA')[0].style.cursor =
+        'not-allowed'
+      document.getElementsByClassName('not-allowB')[0].style.cursor =
+        'not-allowed'
+    }
   },
   methods: {
     async actionBetA() {
