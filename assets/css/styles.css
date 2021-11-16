@@ -1565,6 +1565,23 @@ iframe {
 .p-deposit__select__point__radio:checked + img {
   border-color: #ff8b7c;
 }
+.p-news-content {
+  white-space: pre-line;
+}
+
+.p-news-content p {
+  margin-bottom: 20px;
+}
+.p-news-content ol,
+ul {
+  padding-left: 48px;
+}
+.p-news-content li {
+  list-style: auto;
+}
+.p-news-content ul li {
+  list-style-type: disc;
+}
 
 .p-event__section__heading {
   display: -webkit-box;
