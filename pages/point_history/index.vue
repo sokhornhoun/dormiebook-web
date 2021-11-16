@@ -48,17 +48,11 @@ import { Context } from '@nuxt/types'
 export default Vue.extend({
   name: 'PointHistory',
   middleware: ['auth'],
-  data() {
-    return {
-      page: 1,
-      limit: 6,
-    }
-  },
   fetch(ctx: Context): Promise<void> | void {
     const user: any = ctx.$auth.user
     ctx.store.dispatch('point_history/all', {
       fn: (proxy: any) => {
-        proxy.setParameters({ page: 1, limit: 6, userId: user.id })
+        proxy.setParameters({ page: 1, limit: 10, userId: user.id })
       },
     })
   },
@@ -75,7 +69,7 @@ export default Vue.extend({
       const user: any = this.$auth.user
       await this.$store.dispatch('point_history/all', {
         fn: (proxy: any) => {
-          proxy.setParameters({ page, limit: 6, userId: user.id })
+          proxy.setParameters({ page, limit: 10, userId: user.id })
         },
       })
       window.scrollTo(0, 0)
