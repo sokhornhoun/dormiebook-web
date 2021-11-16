@@ -36,7 +36,7 @@
               {{ p.createdAt | simpleDateFormat('YYYY/MM/DD') }}
             </time>
             <div class="p-pointHistory__label -success">
-              {{ getStatus(p.book.status) }}
+              {{ p.book.status | status }}
             </div>
           </div>
           <a
@@ -112,24 +112,6 @@ export default Vue.extend({
           })
         },
       })
-    },
-    getStatus(status: any) {
-      let statusJapan = ''
-      switch (status) {
-        case 'Open':
-          statusJapan = '投票受付中'
-          break
-        case 'Closed':
-          statusJapan = '投票終了'
-          break
-        case 'Result':
-          statusJapan = 'イベント終了'
-          break
-        case 'Canceled':
-          statusJapan = 'イベントキャンセル'
-          break
-      }
-      return statusJapan
     },
     onBookDetail(id: any) {
       this.$router.push(this.localePath({ name: 'book-id', params: { id } }))
