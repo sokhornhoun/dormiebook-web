@@ -1572,8 +1572,10 @@ iframe {
 .p-news-content p {
   margin-bottom: 20px;
 }
-.p-news-content ol,
-ul {
+.p-news-content ol {
+  padding-left: 48px;
+}
+.p-news-content ul {
   padding-left: 48px;
 }
 .p-news-content li {
