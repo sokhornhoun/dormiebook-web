@@ -34,6 +34,7 @@ export default {
     add_wallet: 'Add Wallet Address',
     update: 'Update',
     pt: 'pt',
+    bet_his: 'Bet History',
   },
   book: {
     point: 'Point'
