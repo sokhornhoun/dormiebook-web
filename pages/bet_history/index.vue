@@ -47,7 +47,7 @@
           </a>
           <div class="p-pointHistory__point">+ {{ p.betAmount }} ポイント</div>
           <div class="p-pointHistory__point">{{ getResult(p) }}</div>
-          <div class="p-pointHistory__point"> {{ getWinPoint(p) }}</div>
+          <div class="p-pointHistory__point"> {{ getWinPoint(p) | simpleFormatCurrency }}倍</div>
         </li>
       </ul>
       <div class="c-pager">
