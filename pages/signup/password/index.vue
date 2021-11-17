@@ -7,21 +7,39 @@
           v-model="form.password"
           :label="$t('label.signup.password')"
           name="password"
-          type="password"
+          :type="showPassword ? 'password' : 'text'"
           :disabled="loading"
           :error-messages="$errors.first('password')"
         />
+        <div class="icon-pw" @click="showPassword = !showPassword">
+          <b-icon
+            v-if="showPassword"
+            icon="eye-slash"
+            aria-hidden="true"
+          ></b-icon>
+          <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+        </div>
         <MBTextField
           v-model="form.passwordConfirm"
           :label="$t('label.signup.confirmPassword')"
           name="passwordConfirm"
-          type="password"
+          :type="show ? 'password' : 'text'"
           :disabled="loading"
           :error-messages="$errors.first('passwordConfirm')"
         />
+        <div class="icon-pw" @click="show = !show">
+          <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
+          <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+        </div>
         <div class="c-form__submit__outer">
-          <b-button :disabled="loading" class="c-form__submit c-button" type="submit">
-            <template> <pulse-loader :loading="loading" size="16px"></pulse-loader> </template>
+          <b-button
+            :disabled="loading"
+            class="c-form__submit c-button"
+            type="submit"
+          >
+            <template>
+              <pulse-loader :loading="loading" size="16px"></pulse-loader>
+            </template>
             登録
           </b-button>
         </div>
@@ -61,6 +79,8 @@ export default Vue.extend({
         passwordConfirm: '',
         token: '',
       },
+      showPassword: true,
+      show: true,
     }
   },
   computed: {
