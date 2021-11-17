@@ -5,19 +5,31 @@
       <MBTextField
         v-model="form.password"
         :label="$t('label.password_reset.password')"
-        type="password"
         name="password"
+        :type="showPassword ? 'password' : 'text'"
         :disabled="loading"
         :error-messages="$errors.first('password')"
       />
+      <div class="icon-pw" @click="showPassword = !showPassword">
+        <b-icon
+          v-if="showPassword"
+          icon="eye-slash"
+          aria-hidden="true"
+        ></b-icon>
+        <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+      </div>
       <MBTextField
         v-model="form.passwordConfirm"
         :label="$t('label.password_reset.confirmPassword')"
-        type="password"
+        :type="show ? 'password' : 'text'"
         name="passwordConfirm"
         :disabled="loading"
         :error-messages="$errors.first('passwordConfirm')"
       />
+      <div class="icon-pw" @click="show = !show">
+        <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
+        <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+      </div>
       <div class="c-form__submit__outer">
         <b-button :disabled="loading" class="c-form__submit c-button" type="submit">
           <template> <pulse-loader :loading="loading" size="16px"></pulse-loader> </template>
@@ -51,6 +63,8 @@ export default Vue.extend({
         password: '',
         passwordConfirm: '',
       },
+      showPassword: true,
+      show: true,
     }
   },
   computed: {
