@@ -43,11 +43,19 @@
               />
               <MBTextField
                 v-model="password"
-                type="password"
                 :label="$t('label.profile.password')"
                 placeholder="************"
                 :error-messages="$errors.first('password')"
+                :type="show ? 'password' : 'text'"
               />
+              <div class="icon-pw" @click="show = !show">
+                <b-icon
+                  v-if="show"
+                  icon="eye-slash"
+                  aria-hidden="true"
+                ></b-icon>
+                <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+              </div>
             </div>
           </div>
           <dl class="p-memberEdit__form__item">
@@ -169,6 +177,7 @@ export default {
       email: '',
       itemWallets: [],
       items: [],
+      show: true,
     }
   },
   async fetch({ store }) {

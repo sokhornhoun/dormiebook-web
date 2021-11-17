@@ -1171,6 +1171,18 @@ iframe {
   pointer-events: none;
 }
 
+.icon-pw {
+  cursor: pointer;
+  display: block;
+  text-align: right;
+  margin-top: -53px;
+  margin-right: 11px;
+  font-size: 23px;
+}
+.icon-pw:hover {
+  color: #1628ff;
+}
+
 .c-form-pulldown {
   display: block;
   width: 100%;
