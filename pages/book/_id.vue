@@ -94,6 +94,7 @@
                 :placeholder="$t('label.book.point')"
                 :error-messages="$errors.first('betPoint')"
                 :disabled="isDisabled"
+                class="p-event-text"
               />
             </div>
             <div class="p-event__article__bet__form__button__outer">
