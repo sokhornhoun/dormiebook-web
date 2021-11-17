@@ -14,11 +14,15 @@
         <MBTextField
           v-model="form.password"
           name="password"
-          type="password"
           :disabled="authLoading"
           :label="$t('label.login.password')"
           :error-messages="$errors.first('password')"
+          :type="show ? 'password' : 'text'"
         />
+        <div class="icon-pw" @click="show = !show">
+          <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
+          <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+        </div>
         <div class="c-form-forget">
           <nuxt-link
             class="c-form__suggest__link"
@@ -28,8 +32,14 @@
         </div>
         <div class="c-form__item"><recaptcha /></div>
         <div class="c-form__submit__outer">
-          <b-button :disabled="authLoading" class="c-form__submit c-button" type="submit">
-            <template> <pulse-loader :loading="authLoading" size="16px"></pulse-loader> </template>
+          <b-button
+            :disabled="authLoading"
+            class="c-form__submit c-button"
+            type="submit"
+          >
+            <template>
+              <pulse-loader :loading="authLoading" size="16px"></pulse-loader>
+            </template>
             {{ $t('label.login.login') }}
           </b-button>
         </div>
@@ -71,6 +81,7 @@ export default Vue.extend({
         password: '',
         token: '',
       },
+      show: true,
     }
   },
   computed: {
