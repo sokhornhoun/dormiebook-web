@@ -85,7 +85,7 @@
             <nuxt-link
               :to="localePath({ name: 'news' })"
               class="p-top__section__more__button"
-              >さらに</nuxt-link
+              >もっと見る</nuxt-link
             >
           </div>
         </div>
