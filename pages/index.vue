@@ -25,7 +25,7 @@
             <nuxt-link
               :to="localePath({ name: 'book' })"
               class="p-top__section__more__button"
-              >さらに</nuxt-link
+              >もっと見る</nuxt-link
             >
           </div>
         </div>
