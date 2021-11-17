@@ -1,5 +1,14 @@
 import config from './config'
-const { i18n, axios, auth, storage, waiting, recaptcha, googleFonts, moment } = config
+const {
+  i18n,
+  axios,
+  auth,
+  storage,
+  waiting,
+  recaptcha,
+  googleFonts,
+  moment,
+} = config
 export default {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
   ssr: false,
@@ -28,7 +37,7 @@ export default {
   },
   // Global page headers: https://go.nuxtjs.dev/config-head
   head: {
-    titleTemplate: `%s - ${process.env.npm_package_title}`,
+    titleTemplate: `%s${process.env.npm_package_title}`,
     title: process.env.npm_package_titl,
     htmlAttrs: {
       lang: 'ja',
@@ -97,7 +106,7 @@ export default {
   moment,
   // bootstrapVue,
   optimizedImages: {
-    optimizeImages: true
+    optimizeImages: true,
   },
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {
