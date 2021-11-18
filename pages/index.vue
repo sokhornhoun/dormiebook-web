@@ -47,7 +47,7 @@
                   class="p-event__link"
                 >
                   <time class="p-event__postdate" datetime="2021-05-08">
-                    {{ event.postDate | simpleDateFormat }}
+                    {{ event.deadline | simpleDateFormat }}
                   </time>
                   <div class="book-itemA">
                     <div class="img-itemA"><img :src="event.itemA" /></div>
