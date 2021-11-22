@@ -13,7 +13,7 @@
           >新着イベント
         </h2>
         <common-simple-slick-open
-          :key="'slickKey' + slickKey"
+          :key="`${slickKey}-${newest.length}`"
           class="p-event__list"
           :slick-setting="slickSetting"
         >
@@ -64,7 +64,7 @@
           >締め切りが近いイベント
         </h2>
         <common-simple-slick-result
-          :key="'slickKey' + slickKey"
+          :key="`${slickKey}-${nearestDeadline.length}`"
           :slick-setting="slickSetting"
           class="p-event__list"
         >
@@ -115,7 +115,7 @@
           >ベット数の多いイベント
         </h2>
         <common-simple-slick
-          :key="'slickKey' + slickKey"
+          :key="`${slickKey}-${bets.length}`"
           :slick-setting="slickSetting"
           class="p-event__list"
         >
