@@ -19,7 +19,7 @@
           :error-messages="$errors.first('password')"
           :type="show ? 'password' : 'text'"
         />
-        <div class="icon-pw" @click="show = !show">
+        <div class="icon-password" @click="show = !show">
           <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
           <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
         </div>
