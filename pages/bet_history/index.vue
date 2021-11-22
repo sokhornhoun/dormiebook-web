@@ -45,9 +45,13 @@
           >
             {{ p.book.title }}
           </a>
-          <div class="p-pointHistory__point">+ {{ p.betAmount }} ポイント</div>
+          <div class="p-pointHistory__point bet-amount">
+            + {{ p.betAmount }} ポイント
+          </div>
           <div class="p-pointHistory__point">{{ getResult(p) }}</div>
-          <div class="p-pointHistory__point"> {{ getWinPoint(p) | simpleFormatCurrency }}倍</div>
+          <div class="p-pointHistory__point">
+            {{ getWinPoint(p) | simpleFormatCurrency }}倍
+          </div>
         </li>
       </ul>
       <div class="c-pager">
@@ -80,7 +84,7 @@ export default Vue.extend({
     const userId = ctx.$auth.user ? ctx.$auth.user.id : ''
     ctx.store.dispatch('bet/all', {
       fn: (proxy: any) => {
-        proxy.setParameters({ page: 1, limit: 10, userId: userId })
+        proxy.setParameters({ page: 1, limit: 10, userId })
       },
     })
   },
@@ -93,7 +97,7 @@ export default Vue.extend({
     },
     userId() {
       return this.$auth.user ? this.$auth.user.id : ''
-    }
+    },
   },
   methods: {
     async fetchPointHistories(page: number) {
@@ -112,7 +116,7 @@ export default Vue.extend({
             limit: this.limit,
             from: this.fromDate,
             to: this.toDate,
-            userId: this.userId
+            userId: this.userId,
           })
         },
       })
@@ -133,13 +137,18 @@ export default Vue.extend({
       if (!bet.book.bookWinners) {
         return 0
       }
-      const users: any[] = bet.book.bookWinners.filter((w: { userId: string }) => w.userId === bet.userId)
+      const users: any[] = bet.book.bookWinners.filter(
+        (w: { userId: string }) => w.userId === bet.userId
+      )
       return users.length > 0 ? users[0].point : 0
-    }
+    },
   },
 })
 </script>
 <style>
+.p-pointHistory__label__outer {
+  width: 30%;
+}
 .bet-history-search {
   width: 100%;
   display: flex;
@@ -163,5 +172,9 @@ export default Vue.extend({
 }
 .p-pointHistory__item .title {
   cursor: pointer;
+  width: 25%;
+}
+.p-pointHistory__item .bet-amount {
+  width: 17%;
 }
 </style>
