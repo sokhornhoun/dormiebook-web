@@ -6,6 +6,6 @@ export class BetService extends BaseService {
   }
 
   async getBetHistory() {
-    return await this.submit('get', `${this.endpoint}/betHistory`)
+    return await this.submit('get', `${this.endpoint}/histories`)
   }
 }
