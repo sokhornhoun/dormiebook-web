@@ -47,7 +47,7 @@
           </a>
           <div class="p-pointHistory__point">+ {{ p.betAmount }} ポイント</div>
           <div class="p-pointHistory__point">{{ getResult(p) }}</div>
-          <div class="p-pointHistory__point"> {{ getWinPoint(p) | simpleFormatCurrency }}倍</div>
+          <div class="p-pointHistory__point"> {{ p.wonPoint | simpleFormatCurrency }}倍</div>
         </li>
       </ul>
       <div class="c-pager">
@@ -129,13 +129,6 @@ export default Vue.extend({
         return '相談させて'
       }
     },
-    getWinPoint(bet: any) {
-      if (!bet.book.bookWinners) {
-        return 0
-      }
-      const users: any[] = bet.book.bookWinners.filter((w: { userId: string }) => w.userId === bet.userId)
-      return users.length > 0 ? users[0].point : 0
-    }
   },
 })
 </script>
