@@ -191,13 +191,13 @@ export default {
           statusJapan = '投票受付中'
           break
         case 'Closed':
-          statusJapan = '投票終了'
+          statusJapan = '投票締め切り'
           break
         case 'Result':
-          statusJapan = 'イベント終了'
+          statusJapan = '結果発表'
           break
         case 'Canceled':
-          statusJapan = 'イベントキャンセル'
+          statusJapan = '投票中止'
           break
         default:
           statusJapan = '投票受付中'
