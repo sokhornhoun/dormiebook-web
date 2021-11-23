@@ -23,10 +23,10 @@
             v-if="p.status === 'Bet' || p.status === 'Withdrawal'"
             class="p-pointHistory__point"
           >
-            - {{ p.targetPoint }} {{ $t('label.profile.pt') }}
+            - {{ p.targetPoint | simpleFormatCurrency }} {{ $t('label.profile.pt') }}
           </div>
           <div v-else class="p-pointHistory__point">
-            + {{ p.targetPoint }} {{ $t('label.profile.pt') }}
+            + {{ p.targetPoint | simpleFormatCurrency }} {{ $t('label.profile.pt') }}
           </div>
         </li>
       </ul>
