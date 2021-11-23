@@ -45,9 +45,10 @@ export default Vue.extend({
     }
   },
   fetch(ctx: Context): Promise<void> | void {
+    const postedAt = new Date(ctx.$moment().format('YYYY/MM/DD HH:mm:ss Z')).toISOString()
     ctx.store.dispatch('news/all', {
       fn: (proxy: any) => {
-        proxy.setParameters({ page: 1, limit: 10 })
+        proxy.setParameters({ page: 1, limit: 10, postedAt })
       },
     })
   },
@@ -61,9 +62,10 @@ export default Vue.extend({
   },
   methods: {
     async fetchNews(page: number) {
+      const postedAt = new Date(this.$moment().format('YYYY/MM/DD HH:mm:ss Z')).toISOString()
       await this.$store.dispatch('news/all', {
         fn: (proxy: any) => {
-          proxy.setParameters({ page, limit: 10 })
+          proxy.setParameters({ page, limit: 10, postedAt })
         },
       })
       window.scrollTo(0, 0)
