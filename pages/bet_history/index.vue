@@ -48,8 +48,10 @@
           <div class="p-pointHistory__point bet-amount">
             + {{ p.betAmount }} ポイント
           </div>
-          <div class="p-pointHistory__point">{{ getResult(p) }}</div>
-          <div class="p-pointHistory__point"> {{ p.wonPoint | simpleFormatCurrency }}倍</div>
+          <div class="p-pointHistory__point result">{{ getResult(p) }}</div>
+          <div class="p-pointHistory__point won-point">
+            {{ p.wonPoint | simpleFormatCurrency }}倍
+          </div>
         </li>
       </ul>
       <div class="c-pager">
@@ -164,6 +166,12 @@ export default Vue.extend({
   width: 25%;
 }
 .p-pointHistory__item .bet-amount {
+  width: 17%;
+}
+.p-pointHistory__item .result {
+  width: 10%;
+}
+.p-pointHistory__item .won-point {
   width: 17%;
 }
 </style>

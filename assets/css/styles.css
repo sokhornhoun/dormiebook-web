@@ -2183,6 +2183,7 @@ iframe {
 
 .p-pointHistory__label.-success {
   background-color: #ffc27c;
+  margin-right: 8px;
 }
 
 .p-top__hero {
