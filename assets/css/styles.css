@@ -1842,7 +1842,7 @@ iframe {
 
 .-betA.p-event__article__bet__guage::before {
   left: 0;
-  border-radius: 8px 0 0 8px;
+  border-radius: 8px 8px 8px 8px;
   background-color: #ff7765;
 }
 

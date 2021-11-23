@@ -1,12 +1,10 @@
 <template>
-  <main class="l-main main-mobile">
-    <section class="p-page">
-      <div class="c-pageTitle">
-        <h1 class="c-pageTitle__heading">利用規約</h1>
-      </div>
-      <div class="c-pageContents l-container--middle"></div>
-    </section>
-  </main>
+  <section class="p-page main-mobile">
+    <div class="c-pageTitle">
+      <h1 class="c-pageTitle__heading">利用規約</h1>
+    </div>
+    <div class="c-pageContents l-container--middle"></div>
+  </section>
 </template>
 
 <script lang="ts">
