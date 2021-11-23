@@ -1,4 +1,4 @@
-import { PROFILE_DETAIL, UPDATE_ICON } from './mutation-types'
+import { PROFILE_DETAIL, UPDATE_ICON, UPDATE } from './mutation-types'
 import { ProfileService } from '~/services'
 import { notifyException, notifySuccess } from '~/util'
 
@@ -36,7 +36,7 @@ const updateIcon = async ({ commit, dispatch }: any, payload: any) => {
   }
 }
 
-const update = async ({ dispatch }: any, payload: any) => {
+const update = async ({ commit, dispatch }: any, payload: any) => {
   const { waitType = 'loading', data } = payload
   profileService.removeParameters(['page', 'limit'])
   try {
@@ -51,7 +51,8 @@ const update = async ({ dispatch }: any, payload: any) => {
     if (resp.success) {
       notifySuccess({ text: resp.message })
     }
-    return true
+    commit(UPDATE, data)
+    return data
   } catch (e) {
     notifyException(e)
   } finally {

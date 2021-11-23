@@ -1179,6 +1179,54 @@ iframe {
   margin-right: 11px;
   font-size: 23px;
 }
+.icon-password {
+  cursor: pointer;
+  display: block;
+  top: 42%;
+  right: 7%;
+  margin-right: 11px;
+  font-size: 23px;
+  position: absolute;
+}
+.icon-confirm {
+  cursor: pointer;
+  display: block;
+  top: 58%;
+  right: 7%;
+  margin-right: 11px;
+  font-size: 23px;
+  position: absolute;
+}
+.icon-password-reset {
+  cursor: pointer;
+  display: block;
+  top: 33%;
+  right: 9%;
+  font-size: 23px;
+  position: absolute;
+}
+.icon-p-reset {
+  cursor: pointer;
+  display: block;
+  top: 33%;
+  right: 9%;
+  font-size: 23px;
+  position: absolute;
+}
+.icon-pw-reset {
+  cursor: pointer;
+  display: block;
+  top: 37%;
+  right: 9%;
+  font-size: 23px;
+  position: absolute;
+}
+.icon-password:hover {
+  color: #1628ff;
+}
+.icon-confirm:hover {
+  color: #1628ff;
+}
 .icon-pw:hover {
   color: #1628ff;
 }
@@ -2135,6 +2183,7 @@ iframe {
 
 .p-pointHistory__label.-success {
   background-color: #ffc27c;
+  margin-right: 8px;
 }
 
 .p-top__hero {
