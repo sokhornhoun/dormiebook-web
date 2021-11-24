@@ -128,13 +128,14 @@ export default {
       slickSetting: 'unslick',
     }
   },
-  async fetch({ store }) {
-    await store.dispatch('news/all', {
+  async fetch(ctx) {
+    const postedAt = new Date(ctx.$moment().format('YYYY/MM/DD HH:mm:ss Z')).toISOString()
+    await ctx.store.dispatch('news/all', {
       fn: (proxy) => {
-        proxy.setParameters({ page: 1, limit: 10 })
+        proxy.setParameters({ page: 1, limit: 10, postedAt })
       },
     })
-    await store.dispatch('book/all', {
+    await ctx.store.dispatch('book/all', {
       fn: (proxy) => {
         proxy.setParameters({ page: 1, limit: 30 })
       },
