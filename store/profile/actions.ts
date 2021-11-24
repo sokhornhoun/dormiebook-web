@@ -43,13 +43,9 @@ const update = async ({ commit, dispatch }: any, payload: any) => {
     await dispatch('waiting/start', `create.${waitType}`, {
       root: true,
     })
-    const resp = await profileService.submit(
-      'put',
-      `${profileService.endpoint}`,
-      data
-    )
-    if (resp.success) {
-      notifySuccess({ text: resp.message })
+    const { success, message } = await profileService.updateEmail(data.id, data)
+    if (success) {
+      notifySuccess({ text: message })
     }
     commit(UPDATE, data)
     return data
@@ -68,11 +64,7 @@ const changeEmail = async ({ dispatch }: any, payload: any) => {
     await dispatch('waiting/start', `create.${waitType}`, {
       root: true,
     })
-    const resp = await profileService.submit(
-      'put',
-      `${profileService.endpoint}/email`,
-      data
-    )
+    const resp = await profileService.updateEmail(data.id, data)
     if (resp.success) {
       notifySuccess({ text: resp.message })
     }

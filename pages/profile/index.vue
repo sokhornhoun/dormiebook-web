@@ -184,6 +184,7 @@ export default {
   },
   mounted() {
     this.email = this.detail.email
+    this.form.userId = this.detail.id
   },
   methods: {
     async onFileChoose(event) {
@@ -213,7 +214,7 @@ export default {
       }
       if (this.email !== this.detail.email || !this.email) {
         this.$store.dispatch('profile/changeEmail', {
-          data: { email: this.email },
+          data: { email: this.email, id: this.$auth.user.id },
         })
       }
       this.detail.email = this.email
