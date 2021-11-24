@@ -223,6 +223,11 @@ export default {
       $('[data-js="betA-counter"]').css('width', betAcnt_ubound + '%')
       $('[data-js="betB-counter"]').css('width', betBcnt_ubound + '%')
       $('.p-event__article__bet__guage').addClass('is-start')
+      if ((parseFloat(betAcnt_ubound) && parseFloat(betBcnt_ubound)) > 0) {
+        $('.p-event__article__bet__guage').addClass('custom-progress')
+      } else {
+        $('.p-event__article__bet__guage').addClass('custom-progress-two')
+      }
     },
     getStatus(status) {
       let statusJapan = ''
