@@ -99,7 +99,9 @@
               <time class="c-topics__date" datetime="2021-01-01">
                 {{ news.postedAt | simpleDateFormat('YYYY/MM/DD') }}</time
               >
-              <div class="c-topics__label -new">{{ news.tags[0].name }}</div>
+              <div class="top-news-tags">
+                <div class="c-topics__label -new">{{ news.tags[0].name }}</div>
+              </div>
               <div class="c-topics__title">
                 {{ news.title }}
               </div>
