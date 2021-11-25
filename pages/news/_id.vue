@@ -10,7 +10,7 @@
         </h2>
         <div class="p-news__article__info">
           <time class="p-news__article__date" datetime="2021-01-01">
-            {{ detail.postedAt | simpleDateFormat('YYYY/MM/DD HH:MM') }}</time
+            {{ detail.postedAt | simpleDateFormat('YYYY/MM/DD HH:mm') }}</time
           >
           <div class="p-news_tags">
             <div
