@@ -29,7 +29,12 @@
         :disabled="loading"
         :error-messages="$errors.first('passwordConfirm')"
       />
-      <div class="icon-confirm" @click="show = !show">
+      <div
+        :class="
+          $errors.first('password') ? 'icon-confirm-error' : 'icon-confirm'
+        "
+        @click="show = !show"
+      >
         <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
         <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
       </div>

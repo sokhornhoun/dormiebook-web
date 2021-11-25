@@ -10,7 +10,10 @@
         :disabled="loading"
         :error-messages="$errors.first('password')"
       />
-      <div class="icon-pw" @click="showPassword = !showPassword">
+      <div
+        :class="$errors.first('password') ? 'icon-pw-error' : 'icon-pw'"
+        @click="showPassword = !showPassword"
+      >
         <b-icon
           v-if="showPassword"
           icon="eye-slash"
@@ -26,7 +29,14 @@
         :disabled="loading"
         :error-messages="$errors.first('passwordConfirm')"
       />
-      <div class="icon-pw" @click="show = !show">
+      <div
+        :class="
+          $errors.first('password')
+            ? 'icon-pw-confirm-error'
+            : 'icon-pw-confirm'
+        "
+        @click="show = !show"
+      >
         <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
         <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
       </div>
