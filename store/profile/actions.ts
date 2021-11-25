@@ -43,7 +43,7 @@ const update = async ({ commit, dispatch }: any, payload: any) => {
     await dispatch('waiting/start', `create.${waitType}`, {
       root: true,
     })
-    const { success, message } = await profileService.updateEmail(data.id, data)
+    const { success, message } = await profileService.put(data.id, data)
     if (success) {
       notifySuccess({ text: message })
     }
