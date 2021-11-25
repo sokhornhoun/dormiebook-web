@@ -1489,7 +1489,12 @@ iframe {
       -ms-flex: 0 0 auto;
           flex: 0 0 auto;
 }
-
+.top-news-tags {
+  width: 24%;
+}
+.news-tags {
+  width: 27%;
+}
 .c-topics__label.-new {
   background-color: #ff5454;
   display: block;
@@ -1503,6 +1508,7 @@ iframe {
 }
 
 .c-topics__title {
+  width: 60%;
   font-weight: 700;
 }
 
