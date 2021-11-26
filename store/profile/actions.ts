@@ -85,14 +85,9 @@ const confirmEmail = async ({ dispatch }: any, payload: any) => {
     await dispatch('waiting/start', `create.${waitType}`, {
       root: true,
     })
-    const resp = await profileService.submit(
-      'put',
-      `${profileService.endpoint}/email/confirm`,
-      data
-    )
+    const resp = await profileService.confirmEmail(data.id, data)
     if (resp.success) {
       notifySuccess({ text: resp.message })
-      window.$nuxt.$router.push(window.$nuxt.localePath({ name: 'index' }))
     }
     return true
   } catch (e) {

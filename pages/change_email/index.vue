@@ -2,18 +2,24 @@
   <main class="l-main main-mobile">
     <section class="p-page">
       <div class="c-pageTitle">
-        <h1 class="c-pageTitle__heading">Change Email</h1>
+        <h1 class="c-pageTitle__heading">メールアドレスの変更</h1>
       </div>
       <div class="c-pageContents l-container--middle change-email">
-        <h1>Are you want change email?</h1>
-        <button
-          class="p-memberEdit__form__button"
-          type="submit"
-          @click="onConfirm"
-        >
-          Yes
-        </button>
-        <button class="p-change-button" @click="back">No</button>
+        <h1 style="text-align: center">Are you want change email?</h1>
+        <div class="c-form__submit__outer">
+          <b-button
+            class="c-form__submit c-button"
+            type="submit"
+            @click="onConfirm"
+          >
+            {{ $t('common.send') }}
+          </b-button>
+        </div>
+        <div class="c-form__return">
+          <a class="c-form__return__link" href="../">{{
+            $t('common.backTop')
+          }}</a>
+        </div>
       </div>
     </section>
   </main>
@@ -34,9 +40,6 @@ export default {
       this.$store.dispatch('profile/confirmEmail', {
         data: { token: this.token },
       })
-    },
-    back() {
-      this.$router.push(this.localePath({ name: 'index' }))
     },
   },
 }
