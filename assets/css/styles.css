@@ -1909,6 +1909,9 @@ iframe {
 .custom-progress::before {
   border-radius: 8px 0 0 8px;
 }
+.custom-progress-betB::before {
+  border-radius: 0 8px 8px 0px;
+}
 .custom-progress-two::before {
   border-radius: 8px 8px 8px 8px;
 }

@@ -224,7 +224,8 @@ export default {
       $('[data-js="betB-counter"]').css('width', betBcnt_ubound + '%')
       $('.p-event__article__bet__guage').addClass('is-start')
       if ((parseFloat(betAcnt_ubound) && parseFloat(betBcnt_ubound)) > 0) {
-        $('.p-event__article__bet__guage').addClass('custom-progress')
+        $('.-betA').addClass('custom-progress')
+        $('.-betB').addClass('custom-progress-betB')
       } else {
         $('.p-event__article__bet__guage').addClass('custom-progress-two')
       }
