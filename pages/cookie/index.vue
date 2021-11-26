@@ -8,8 +8,8 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
-export default Vue.extend({
-  name: 'Cookie',
-})
+import { Component, Vue } from 'nuxt-property-decorator'
+
+@Component
+export default class Cookie extends Vue {}
 </script>

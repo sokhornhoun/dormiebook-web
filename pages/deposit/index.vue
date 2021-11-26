@@ -117,8 +117,8 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
-export default Vue.extend({
-  name: 'Deposit',
-})
+import { Component, Vue } from 'nuxt-property-decorator'
+
+@Component
+export default class Deposit extends Vue {}
 </script>

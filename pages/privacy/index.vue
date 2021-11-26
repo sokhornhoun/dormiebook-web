@@ -8,8 +8,8 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
-export default Vue.extend({
-  name: 'Privacy',
-})
+import { Component, Vue } from 'nuxt-property-decorator'
+
+@Component
+export default class Privacy extends Vue {}
 </script>

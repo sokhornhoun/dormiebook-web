@@ -7,7 +7,7 @@
         :label="$t('label.password_reset.password')"
         name="password"
         :type="showPassword ? 'password' : 'text'"
-        :disabled="loading"
+        :disabled="$waiting.is('passwordNew.loading')"
         :error-messages="$errors.first('password')"
       />
       <div
@@ -26,7 +26,7 @@
         :label="$t('label.password_reset.confirmPassword')"
         :type="show ? 'password' : 'text'"
         name="passwordConfirm"
-        :disabled="loading"
+        :disabled="$waiting.is('passwordNew.loading')"
         :error-messages="$errors.first('passwordConfirm')"
       />
       <div
@@ -40,12 +40,12 @@
       </div>
       <div class="c-form__submit__outer">
         <b-button
-          :disabled="loading"
+          :disabled="$waiting.is('passwordNew.loading')"
           class="c-form__submit c-button"
           type="submit"
         >
           <template>
-            <pulse-loader :loading="loading" size="16px"></pulse-loader>
+            <pulse-loader :loading="$waiting.is('passwordNew.loading')" size="16px"></pulse-loader>
           </template>
           {{ $t('common.reset') }}
         </b-button>
@@ -63,40 +63,29 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
-import { mapWaitingGetters } from 'vue-waiting'
-import MBTextField from '~/components/MBTextField.vue'
-export default Vue.extend({
-  name: 'PasswordReset',
-  components: { MBTextField },
+import { Component, Vue } from 'nuxt-property-decorator'
+
+@Component({
   layout: 'empty',
-  data() {
-    return {
-      form: {
-        token: '',
-        password: '',
-        passwordConfirm: '',
-      },
-      showPassword: true,
-      show: true,
-    }
-  },
-  computed: {
-    ...mapWaitingGetters({
-      loading: ['passwordNew.loading'],
-    }),
-  },
-  methods: {
-    async actionSave() {
-      const query: any = this.$route.query
-      this.form.token = query.token
-      const response = await this.$store.dispatch('user/passwordNew', {
-        data: this.form,
-      })
-      if (response) {
-        await this.$router.push(this.localePath({ name: 'login' }))
-      }
-    },
-  },
 })
+export default class PasswordReset extends Vue {
+  showPassword = true
+  show = true
+  form = {
+    token: '',
+    password: '',
+    passwordConfirm: '',
+  }
+
+  async actionSave() {
+    const query: any = this.$route.query
+    this.form.token = query.token
+    const response = await this.$store.dispatch('user/passwordNew', {
+      data: this.form,
+    })
+    if (response) {
+      await this.$router.push(this.localePath({ name: 'login' }))
+    }
+  }
+}
 </script>

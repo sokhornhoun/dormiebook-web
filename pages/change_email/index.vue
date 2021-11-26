@@ -19,26 +19,24 @@
   </main>
 </template>
 
-<script>
-export default {
-  name: 'ChangeEmail',
-  data() {
-    return {
-      token: '',
-    }
-  },
-  methods: {
-    onConfirm() {
-      const query = this.$route.query
-      this.token = query.token
-      this.$store.dispatch('profile/confirmEmail', {
-        data: { token: this.token },
-      })
-    },
-    back() {
-      this.$router.push(this.localePath({ name: 'index' }))
-    },
-  },
+<script lang="ts">
+import { Component, Vue } from 'nuxt-property-decorator'
+
+@Component
+export default class ChangeEmail extends Vue {
+  token = ''
+
+  onConfirm() {
+    const query = this.$route.query
+    this.token = query.token
+    this.$store.dispatch('profile/confirmEmail', {
+      data: { token: this.token },
+    })
+  }
+
+  back() {
+    this.$router.push(this.localePath({ name: 'index' }))
+  }
 }
 </script>
 <style>
