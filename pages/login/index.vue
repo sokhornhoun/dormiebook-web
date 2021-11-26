@@ -1,6 +1,6 @@
 <template>
   <section class="l-container--single">
-    <form class="c-form" @submit.prevent="authenticate">
+    <form class="c-form c-form-login" @submit.prevent="authenticate">
       <h1 class="c-heading--lv1">{{ $t('label.login.login') }}</h1>
       <MBTextField
         v-model="form.identifier"
@@ -27,7 +27,11 @@
         <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
         <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
       </div>
-      <div class="c-form-forget">
+      <div
+        :class="
+          $errors.first('password') ? 'c-form-forget-error' : 'c-form-forget'
+        "
+      >
         <nuxt-link
           class="c-form__suggest__link"
           :to="localePath({ name: 'reminder' })"

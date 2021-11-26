@@ -1170,6 +1170,11 @@ iframe {
   content: '\e5c5';
   pointer-events: none;
 }
+
+.c-form-login .c-form__title-smg {
+  width: 87%;
+  position: absolute;
+}
 .icon-pw-profile {
   cursor: pointer;
   display: flex;
@@ -1183,8 +1188,9 @@ iframe {
   display: flex;
   margin-right: 11px;
   font-size: 23px;
-  justify-content: flex-end;
-  margin-top: -80px;
+  margin-top: -45px;
+  position: absolute;
+  right: 14%;
 }
 .icon-pw {
   cursor: pointer;
@@ -1234,7 +1240,7 @@ iframe {
 .icon-password-login {
   cursor: pointer;
   display: block;
-  top: 43%;
+  top: 41%;
   right: 7%;
   margin-right: 11px;
   font-size: 23px;
@@ -2008,6 +2014,10 @@ iframe {
 .p-memberEdit__basic {
   border-bottom: 1px solid #ccc;
 }
+.p-memberEdit-profile .c-form__title-smg {
+  position: absolute;
+  width: 40%;
+}
 
 .p-memberEdit__basic__picture {
   position: relative;
@@ -2779,6 +2789,11 @@ iframe {
     display: flex;
     justify-content: flex-end;
     margin-top: 10px;
+  }
+  .c-form-forget-error {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
   }
   .c-form__title {
     font-size: 18px;

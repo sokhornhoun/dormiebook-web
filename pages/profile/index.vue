@@ -40,23 +40,29 @@
               placeholder="メールアドレス"
               :error-messages="$errors.first('email')"
             />
-            <MBTextField
-              v-model="password"
-              :label="$t('label.profile.password')"
-              placeholder="************"
-              :error-messages="$errors.first('password')"
-              :type="show ? 'password' : 'text'"
-            />
-            <div
-              :class="
-                $errors.first('password')
-                  ? 'icon-pw-profile-error'
-                  : 'icon-pw-profile'
-              "
-              @click="show = !show"
-            >
-              <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
-              <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+            <div class="p-memberEdit-profile">
+              <MBTextField
+                v-model="password"
+                :label="$t('label.profile.password')"
+                placeholder="************"
+                :error-messages="$errors.first('password')"
+                :type="show ? 'password' : 'text'"
+              />
+              <div
+                :class="
+                  $errors.first('password')
+                    ? 'icon-pw-profile-error'
+                    : 'icon-pw-profile'
+                "
+                @click="show = !show"
+              >
+                <b-icon
+                  v-if="show"
+                  icon="eye-slash"
+                  aria-hidden="true"
+                ></b-icon>
+                <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+              </div>
             </div>
           </div>
         </div>
