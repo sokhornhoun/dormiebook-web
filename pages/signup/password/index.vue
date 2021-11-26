@@ -7,7 +7,7 @@
         :label="$t('label.signup.password')"
         name="password"
         :type="showPassword ? 'password' : 'text'"
-        :disabled="loading"
+        :disabled="$waiting.is('setPassword.loading')"
         :error-messages="$errors.first('password')"
       />
       <div
@@ -26,7 +26,7 @@
         :label="$t('label.signup.confirmPassword')"
         name="passwordConfirm"
         :type="show ? 'password' : 'text'"
-        :disabled="loading"
+        :disabled="$waiting.is('setPassword.loading')"
         :error-messages="$errors.first('passwordConfirm')"
       />
       <div
@@ -42,12 +42,12 @@
       </div>
       <div class="c-form__submit__outer">
         <b-button
-          :disabled="loading"
+          :disabled="$waiting.is('setPassword.loading')"
           class="c-form__submit c-button"
           type="submit"
         >
           <template>
-            <pulse-loader :loading="loading" size="16px"></pulse-loader>
+            <pulse-loader :loading="$waiting.is('setPassword.loading')" size="16px"></pulse-loader>
           </template>
           登録
         </b-button>
@@ -74,43 +74,34 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
-import { mapWaitingGetters } from 'vue-waiting'
+import { Component, Vue } from 'nuxt-property-decorator'
 import { notifyError } from '~/util'
-export default Vue.extend({
-  name: 'SetPassword',
+
+@Component({
   layout: 'empty',
-  data() {
-    return {
-      form: {
-        password: '',
-        passwordConfirm: '',
-        token: '',
-      },
-      showPassword: true,
-      show: true,
-    }
-  },
-  computed: {
-    ...mapWaitingGetters({
-      loading: ['setPassword.loading'],
-    }),
-  },
-  methods: {
-    async onSetPassword() {
-      try {
-        const query: any = this.$route.query
-        this.form.token = query.token
-        const response = await this.$store.dispatch('user/setPassword', {
-          data: this.form,
-        })
-        if (response === true) {
-          await this.$router.push(this.localePath({ name: 'login' }))
-        }
-      } catch (e) {
-        notifyError(e)
-      }
-    },
-  },
 })
+export default class SetPassword extends Vue {
+  showPassword = true
+  show = true
+  form = {
+    password: '',
+    passwordConfirm: '',
+    token: '',
+  }
+
+  async onSetPassword() {
+    try {
+      const query: any = this.$route.query
+      this.form.token = query.token
+      const response = await this.$store.dispatch('user/setPassword', {
+        data: this.form,
+      })
+      if (response === true) {
+        await this.$router.push(this.localePath({ name: 'login' }))
+      }
+    } catch (e) {
+      notifyError(e)
+    }
+  }
+}
 </script>

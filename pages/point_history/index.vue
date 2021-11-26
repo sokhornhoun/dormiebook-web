@@ -43,37 +43,38 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
+import { Component, Vue } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
-export default Vue.extend({
-  name: 'PointHistory',
+
+@Component({
   middleware: ['auth'],
-  fetch(ctx: Context): Promise<void> | void {
+})
+export default class PointHistory extends Vue {
+  async fetch(ctx: Context): Promise<void> {
     const user: any = ctx.$auth.user
-    ctx.store.dispatch('point_history/all', {
+    await ctx.store.dispatch('point_history/all', {
       fn: (proxy: any) => {
         proxy.setParameters({ page: 1, limit: 10, userId: user.id })
       },
     })
-  },
-  computed: {
-    pointHistories() {
-      return this.$store.getters['point_history/all']
-    },
-    pagination() {
-      return this.$store.getters['point_history/pagination']
-    },
-  },
-  methods: {
-    async fetchPointHistories(page: number) {
-      const user: any = this.$auth.user
-      await this.$store.dispatch('point_history/all', {
-        fn: (proxy: any) => {
-          proxy.setParameters({ page, limit: 10, userId: user.id })
-        },
-      })
-      window.scrollTo(0, 0)
-    },
-  },
-})
+  }
+
+  get pointHistories() {
+    return this.$store.getters['point_history/all']
+  }
+
+  get pagination() {
+    return this.$store.getters['point_history/pagination']
+  }
+
+  async fetchPointHistories(page: number) {
+    const user: any = this.$auth.user
+    await this.$store.dispatch('point_history/all', {
+      fn: (proxy: any) => {
+        proxy.setParameters({ page, limit: 10, userId: user.id })
+      },
+    })
+    window.scrollTo(0, 0)
+  }
+}
 </script>

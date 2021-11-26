@@ -7,12 +7,12 @@
         :label="$t('label.reminder.email')"
         :error-messages="$errors.first('email')"
         name="email"
-        :disabled="loading"
+        :disabled="$waiting.is('reminder.loading')"
       />
       <div class="c-form__item"><recaptcha /></div>
       <div class="c-form__submit__outer">
-        <b-button :disabled="loading" class="c-form__submit c-button" type="submit">
-          <template> <pulse-loader :loading="loading" size="16px"></pulse-loader> </template>
+        <b-button :disabled="$waiting.is('reminder.loading')" class="c-form__submit c-button" type="submit">
+          <template> <pulse-loader :loading="$waiting.is('reminder.loading')" size="16px"></pulse-loader> </template>
           {{ $t('common.send') }}
         </b-button>
       </div>
@@ -24,37 +24,26 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
-import { mapWaitingGetters } from 'vue-waiting'
-import MBTextField from '~/components/MBTextField.vue'
+import { Component, Vue } from 'nuxt-property-decorator'
 import { notifyError } from '~/util'
-export default Vue.extend({
-  name: 'Reminder',
-  components: { MBTextField },
+
+@Component({
   layout: 'empty',
-  data() {
-    return {
-      form: {
-        email: '',
-        token: '',
-      },
-    }
-  },
-  computed: {
-    ...mapWaitingGetters({
-      loading: ['reminder.loading'],
-    }),
-  },
-  methods: {
-    async actionSave() {
-      try {
-        this.form.token = await this.$recaptcha.getResponse()
-        await this.$store.dispatch('user/reminderEmail', { data: this.form })
-        await this.$recaptcha.reset()
-      } catch (e) {
-        notifyError({ text: 'あなたはロボットではないことを確認してください' })
-      }
-    },
-  },
 })
+export default class Reminder extends Vue {
+  form = {
+    email: '',
+    token: '',
+  }
+
+  async actionSave() {
+    try {
+      this.form.token = await this.$recaptcha.getResponse()
+      await this.$store.dispatch('user/reminderEmail', { data: this.form })
+      await this.$recaptcha.reset()
+    } catch (e) {
+      notifyError({ text: 'あなたはロボットではないことを確認してください' })
+    }
+  }
+}
 </script>
