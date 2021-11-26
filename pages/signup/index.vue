@@ -6,25 +6,25 @@
         v-model="form.username"
         :label="$t('label.signup.username')"
         name="username"
-        :disabled="loading"
+        :disabled="$waiting.is('create.loading')"
         :error-messages="$errors.first('username')"
       />
       <MBTextField
         v-model="form.email"
         :label="$t('label.signup.email')"
         name="email"
-        :disabled="loading"
+        :disabled="$waiting.is('create.loading')"
         :error-messages="$errors.first('email')"
       />
       <div class="c-form__item"><recaptcha /></div>
       <div class="c-form__submit__outer">
         <b-button
-          :disabled="loading"
+          :disabled="$waiting.is('create.loading')"
           class="c-form__submit c-button"
           type="submit"
         >
           <template>
-            <pulse-loader :loading="loading" size="16px"></pulse-loader>
+            <pulse-loader :loading="$waiting.is('create.loading')" size="16px"></pulse-loader>
           </template>
           サインアップ
         </b-button>
@@ -51,44 +51,33 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
-import { mapWaitingGetters } from 'vue-waiting'
+import { Component, Vue } from 'nuxt-property-decorator'
 import { notifyError } from '~/util'
-import MBTextField from '~/components/MBTextField.vue'
-export default Vue.extend({
-  name: 'Signup',
-  components: { MBTextField },
+
+@Component({
   layout: 'empty',
-  data() {
-    return {
-      form: {
-        username: '',
-        email: '',
-        token: '',
-      },
-    }
-  },
-  computed: {
-    ...mapWaitingGetters({
-      loading: ['create.loading'],
-    }),
-  },
-  methods: {
-    async register() {
-      try {
-        this.form.token = await this.$recaptcha.getResponse()
-        const response = await this.$store.dispatch('user/create', {
-          data: this.form,
-        })
-        if (response) {
-          this.form.username = ''
-          this.form.email = ''
-        }
-        await this.$recaptcha.reset()
-      } catch (e) {
-        notifyError({ text: 'あなたはロボットではないことを確認してください' })
-      }
-    },
-  },
 })
+export default class Signup extends Vue {
+  form = {
+    username: '',
+    email: '',
+    token: '',
+  }
+
+  async register() {
+    try {
+      this.form.token = await this.$recaptcha.getResponse()
+      const response = await this.$store.dispatch('user/create', {
+        data: this.form,
+      })
+      if (response) {
+        this.form.username = ''
+        this.form.email = ''
+      }
+      await this.$recaptcha.reset()
+    } catch (e) {
+      notifyError({ text: 'あなたはロボットではないことを確認してください' })
+    }
+  }
+}
 </script>
