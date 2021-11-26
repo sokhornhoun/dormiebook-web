@@ -172,14 +172,17 @@ export default {
     }
   },
   fetch(ctx) {
+    const now = new Date(
+      ctx.$moment().format('YYYY/MM/DD HH:mm:ss Z')
+    ).toISOString()
     ctx.store.dispatch('book/newest', {
       fn: (proxy) => {
-        proxy.setParameters({ page: 1, limit: 30 })
+        proxy.setParameters({ page: 1, limit: 30, now })
       },
     })
     ctx.store.dispatch('book/nearestDeadline', {
       fn: (proxy) => {
-        proxy.setParameters({ page: 1, limit: 30 })
+        proxy.setParameters({ page: 1, limit: 30, now })
       },
     })
     ctx.store.dispatch('book/bets', {

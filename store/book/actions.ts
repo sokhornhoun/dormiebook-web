@@ -14,7 +14,9 @@ const all = async ({ commit }: any, param: any) => {
   try {
     const { data } = await bookService.all()
     commit(ALL, data)
-  } catch (e) {}
+  } catch (e) {
+    notifyException(e)
+  }
 }
 const newest = async ({ commit }: any, param: any) => {
   const { fn } = param
@@ -24,7 +26,9 @@ const newest = async ({ commit }: any, param: any) => {
   try {
     const { data } = await bookService.getBooksPageByNewest()
     commit(NEWEST, data)
-  } catch (e) {}
+  } catch (e) {
+    notifyException(e)
+  }
 }
 const nearestDeadline = async ({ commit }: any, param: any) => {
   const { fn } = param
@@ -34,7 +38,9 @@ const nearestDeadline = async ({ commit }: any, param: any) => {
   try {
     const { data } = await bookService.getAllByNearestDeadline()
     commit(NEAREST_DEADLINE, data)
-  } catch (e) {}
+  } catch (e) {
+    notifyException(e)
+  }
 }
 const bets = async ({ commit }: any, param: any) => {
   const { fn } = param
