@@ -46,11 +46,11 @@
             {{ p.book.title }}
           </a>
           <div class="p-pointHistory__point bet-amount">
-            + {{ p.betAmount }} ポイント
+            - {{ p.betAmount }} ポイント
           </div>
           <div class="p-pointHistory__point result">{{ getResult(p) }}</div>
           <div class="p-pointHistory__point won-point">
-            {{ p.wonPoint | simpleFormatCurrency }}倍
+            + {{ p.wonPoint | simpleFormatCurrency }} 倍
           </div>
         </li>
       </ul>
