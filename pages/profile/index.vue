@@ -40,16 +40,29 @@
               placeholder="メールアドレス"
               :error-messages="$errors.first('email')"
             />
-            <MBTextField
-              v-model="password"
-              :label="$t('label.profile.password')"
-              placeholder="************"
-              :error-messages="$errors.first('password')"
-              :type="show ? 'password' : 'text'"
-            />
-            <div class="icon-pw" @click="show = !show">
-              <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
-              <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+            <div class="p-memberEdit-profile">
+              <MBTextField
+                v-model="password"
+                :label="$t('label.profile.password')"
+                placeholder="************"
+                :error-messages="$errors.first('password')"
+                :type="show ? 'password' : 'text'"
+              />
+              <div
+                :class="
+                  $errors.first('password')
+                    ? 'icon-pw-profile-error'
+                    : 'icon-pw-profile'
+                "
+                @click="show = !show"
+              >
+                <b-icon
+                  v-if="show"
+                  icon="eye-slash"
+                  aria-hidden="true"
+                ></b-icon>
+                <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+              </div>
             </div>
           </div>
         </div>
@@ -206,19 +219,20 @@ export default {
       }
     },
     onUpdate() {
+      const form = cloneDeep(this.detail)
       if (this.password) {
-        this.detail.password = this.password
+        form.password = this.password
       }
       if (this.itemWallets) {
-        this.detail.wallets.push(...this.itemWallets)
+        form.wallets.push(...this.itemWallets)
       }
-      if (this.email !== this.detail.email || !this.email) {
+      if (this.email !== form.email || !this.email) {
         this.$store.dispatch('profile/changeEmail', {
           data: { email: this.email, id: this.$auth.user.id },
         })
       }
-      this.detail.email = this.email
-      this.$store.dispatch('profile/update', { data: this.detail })
+      form.email = this.email
+      this.$store.dispatch('profile/update', { data: form })
       this.itemWallets = []
     },
     addWallet() {
