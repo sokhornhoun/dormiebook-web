@@ -2,6 +2,7 @@ import Vue from 'vue'
 import { AxiosRequestConfig, AxiosError } from 'axios'
 import { isUndefined, get } from 'lodash'
 import { Context } from '@nuxt/types'
+import { notifyException } from '~/util'
 
 export default function (ctx: Context) {
   Object.assign(ctx, {
@@ -23,8 +24,9 @@ export default function (ctx: Context) {
   })
   $axios.onError((error: AxiosError) => {
     const code = error.response && error.response.status
-    if (code === 400) {
-      // redirect('/400')
+    const status = [400, 422]
+    if (status.filter((s) => s === code).length === 0) {
+      notifyException(error)
     }
   })
 }
