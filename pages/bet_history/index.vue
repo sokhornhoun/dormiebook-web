@@ -67,76 +67,78 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
+import { Component, Vue } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
-export default Vue.extend({
-  name: 'BetHistory',
-  middleware: ['auth'],
-  data() {
-    return {
-      page: 1,
-      limit: 10,
-      fromDate: '',
-      toDate: '',
-    }
-  },
-  fetch(ctx: Context): Promise<void> | void {
+
+@Component({
+  middleware: ['auth']
+})
+export default class BetHistory extends Vue {
+  page = 1
+  limit = 10
+  fromDate = ''
+  toDate = ''
+
+  async fetch(ctx: Context): Promise<void> {
     const userId = ctx.$auth.user ? ctx.$auth.user.id : ''
-    ctx.store.dispatch('bet/all', {
+    await ctx.store.dispatch('bet/all', {
       fn: (proxy: any) => {
         proxy.setParameters({ page: 1, limit: 10, userId, sort: 'createdAt', direction: 'ASC' })
       },
     })
-  },
-  computed: {
-    betHistories() {
-      return this.$store.getters['bet/all']
-    },
-    pagination() {
-      return this.$store.getters['bet/pagination']
-    },
-    userId() {
-      return this.$auth.user ? this.$auth.user.id : ''
-    },
-  },
-  methods: {
-    async fetchPointHistories(page: number) {
-      await this.$store.dispatch('bet/all', {
-        fn: (proxy: any) => {
-          proxy.setParameters({ page, limit: this.limit, userId: this.userId, sort: 'createdAt', direction: 'ASC' })
-        },
-      })
-      window.scrollTo(0, 0)
-    },
-    async betSearch() {
-      await this.$store.dispatch('bet/all', {
-        fn: (proxy: any) => {
-          proxy.setParameters({
-            page: 1,
-            limit: this.limit,
-            from: this.fromDate,
-            to: this.toDate,
-            userId: this.userId,
-            sort: 'createdAt',
-            direction: 'ASC',
-          })
-        },
-      })
-    },
-    onBookDetail(id: any) {
-      this.$router.push(this.localePath({ name: 'book-id', params: { id } }))
-    },
-    getResult(bet: any) {
-      if (bet.betItem === bet.book.winner) {
-        return '当たり'
-      } else if (bet.betItem !== bet.book.winner) {
-        return '外れ'
-      } else {
-        return '相談させて'
-      }
-    },
-  },
-})
+  }
+
+  get betHistories() {
+    return this.$store.getters['bet/all']
+  }
+
+  get pagination() {
+    return this.$store.getters['bet/pagination']
+  }
+
+  get userId() {
+    return this.$auth.user ? this.$auth.user.id : ''
+  }
+
+  async fetchPointHistories(page: number) {
+    await this.$store.dispatch('bet/all', {
+      fn: (proxy: any) => {
+        proxy.setParameters({ page, limit: this.limit, userId: this.userId, sort: 'createdAt', direction: 'ASC' })
+      },
+    })
+    window.scrollTo(0, 0)
+  }
+
+  async betSearch() {
+    await this.$store.dispatch('bet/all', {
+      fn: (proxy: any) => {
+        proxy.setParameters({
+          page: 1,
+          limit: this.limit,
+          from: this.fromDate,
+          to: this.toDate,
+          userId: this.userId,
+          sort: 'createdAt',
+          direction: 'ASC',
+        })
+      },
+    })
+  }
+
+  onBookDetail(id: any) {
+    this.$router.push(this.localePath({ name: 'book-id', params: { id } }))
+  }
+
+  getResult(bet: any) {
+    if (bet.betItem === bet.book.winner) {
+      return '当たり'
+    } else if (bet.betItem !== bet.book.winner) {
+      return '外れ'
+    } else {
+      return '相談させて'
+    }
+  }
+}
 </script>
 <style>
 .p-pointHistory__label__outer {
