@@ -1170,7 +1170,10 @@ iframe {
   content: '\e5c5';
   pointer-events: none;
 }
-
+.c-form-login .c-form__title-smg {
+  width: 87%;
+  position: absolute;
+}
 .icon-pw {
   cursor: pointer;
   display: block;
@@ -1219,7 +1222,7 @@ iframe {
 .icon-password-login {
   cursor: pointer;
   display: block;
-  top: 43%;
+  top: 41%;
   right: 7%;
   margin-right: 11px;
   font-size: 23px;
@@ -2764,6 +2767,11 @@ iframe {
     display: flex;
     justify-content: flex-end;
     margin-top: 10px;
+  }
+  .c-form-forget-error {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
   }
   .c-form__title {
     font-size: 18px;
