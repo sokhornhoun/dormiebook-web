@@ -68,6 +68,7 @@
             </dd>
           </dl>
           <div class="p-event__article__bet__period">
+            締切日時
             {{ detail.deadline | simpleDateFormat('YYYY-MM-DD HH:mm') }}
           </div>
           <form
