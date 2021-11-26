@@ -84,7 +84,7 @@ export default Vue.extend({
     const userId = ctx.$auth.user ? ctx.$auth.user.id : ''
     ctx.store.dispatch('bet/all', {
       fn: (proxy: any) => {
-        proxy.setParameters({ page: 1, limit: 10, userId })
+        proxy.setParameters({ page: 1, limit: 10, userId, sort: 'createdAt', direction: 'ASC' })
       },
     })
   },
@@ -103,7 +103,7 @@ export default Vue.extend({
     async fetchPointHistories(page: number) {
       await this.$store.dispatch('bet/all', {
         fn: (proxy: any) => {
-          proxy.setParameters({ page, limit: this.limit, userId: this.userId })
+          proxy.setParameters({ page, limit: this.limit, userId: this.userId, sort: 'createdAt', direction: 'ASC' })
         },
       })
       window.scrollTo(0, 0)
@@ -117,6 +117,8 @@ export default Vue.extend({
             from: this.fromDate,
             to: this.toDate,
             userId: this.userId,
+            sort: 'createdAt',
+            direction: 'ASC',
           })
         },
       })
