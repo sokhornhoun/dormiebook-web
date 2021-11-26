@@ -168,79 +168,80 @@
   </section>
 </template>
 
-<script lang="ts">
+<script>
 import { cloneDeep } from 'lodash'
-import { Component, Vue } from 'nuxt-property-decorator'
-import { Context } from '@nuxt/types'
-
-@Component
-export default class ProfileDetail extends Vue {
-  form = {
-    icon: '',
-    userId: '',
-  }
-  password = ''
-  email = ''
-  itemWallets = []
-  items = []
-  show = true
-
-  async fetch(ctx: Context) {
-    await ctx.store.dispatch('profile/detail')
-  }
-
-  get detail() {
-    return cloneDeep(this.$store.getters['profile/detail'])
-  }
-
+import MBTextField from '~/components/MBTextField.vue'
+export default {
+  name: 'ProfileDetail',
+  components: { MBTextField },
+  data() {
+    return {
+      form: {
+        icon: '',
+        userId: '',
+      },
+      password: '',
+      email: '',
+      itemWallets: [],
+      items: [],
+      show: true,
+    }
+  },
+  async fetch({ store }) {
+    await store.dispatch('profile/detail')
+  },
+  computed: {
+    detail() {
+      return cloneDeep(this.$store.getters['profile/detail'])
+    },
+  },
   mounted() {
     this.email = this.detail.email
     this.form.userId = this.detail.id
-  }
-
-  async onFileChoose(event) {
-    const files = event.target.files
-    const file = files[0]
-    this.detail.icon = URL.createObjectURL(file)
-    const resp = await this.$store.dispatch('file/upload', {
-      data: file,
-    })
-    if (!resp) {
-      return
-    }
-    if (resp && resp.data.url) {
-      this.form.icon = resp.data.url
-      this.form.userId = this.detail.id
-      this.$store.dispatch('profile/updateIcon', {
-        data: this.form,
+  },
+  methods: {
+    async onFileChoose(event) {
+      const files = event.target.files
+      const file = files[0]
+      this.detail.icon = URL.createObjectURL(file)
+      const resp = await this.$store.dispatch('file/upload', {
+        data: file,
       })
-    }
-  }
-
-  onUpdate() {
-    const form = cloneDeep(this.detail)
-    if (this.password) {
-      form.password = this.password
-    }
-    if (this.itemWallets) {
-      form.wallets.push(...this.itemWallets)
-    }
-    if (this.email !== form.email || !this.email) {
-      this.$store.dispatch('profile/changeEmail', {
-        data: { email: this.email, id: this.$auth.user.id },
+      if (!resp) {
+        return
+      }
+      if (resp && resp.data.url) {
+        this.form.icon = resp.data.url
+        this.form.userId = this.detail.id
+        this.$store.dispatch('profile/updateIcon', {
+          data: this.form,
+        })
+      }
+    },
+    onUpdate() {
+      const form = cloneDeep(this.detail)
+      if (this.password) {
+        form.password = this.password
+      }
+      if (this.itemWallets) {
+        form.wallets.push(...this.itemWallets)
+      }
+      if (this.email !== form.email || !this.email) {
+        this.$store.dispatch('profile/changeEmail', {
+          data: { email: this.email, id: this.$auth.user.id },
+        })
+      }
+      form.email = this.email
+      this.$store.dispatch('profile/update', { data: form })
+      this.itemWallets = []
+    },
+    addWallet() {
+      this.itemWallets.push({
+        currency: this.items.currency,
+        address: this.items.address,
       })
+      this.items = []
     }
-    form.email = this.email
-    this.$store.dispatch('profile/update', { data: form })
-    this.itemWallets = []
-  }
-
-  addWallet() {
-    this.itemWallets.push({
-      currency: this.items.currency,
-      address: this.items.address,
-    })
-    this.items = []
   }
 }
 </script>
