@@ -24,7 +24,7 @@ import { Component, Vue } from 'nuxt-property-decorator'
 
 @Component
 export default class ChangeEmail extends Vue {
-  token = ''
+  token: any = null
 
   onConfirm() {
     const query = this.$route.query
