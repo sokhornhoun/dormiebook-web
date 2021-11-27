@@ -8,4 +8,8 @@ export class ProfileService extends BaseService {
   updateEmail(id: string, payload: Record<string, any>) {
     return this.submit('put', `${this.endpoint}/${id}/email`, payload)
   }
+
+  confirmEmail(id: string, payload: Record<string, any>) {
+    return this.submit('put', `${this.endpoint}/${id}/email/confirm`, payload)
+  }
 }
