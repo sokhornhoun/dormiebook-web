@@ -33,50 +33,47 @@
   </section>
 </template>
 <script lang="ts">
-import Vue from 'vue'
+import { Component, Vue } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
 
-export default Vue.extend({
-  name: 'News',
-  data() {
-    return {
-      page: 1,
-      limit: 10,
-    }
-  },
-  fetch(ctx: Context): Promise<void> | void {
+@Component
+export default class NewsList extends Vue {
+  page = 1
+  limit = 10
+
+  async fetch(ctx: Context): Promise<void> {
     const postedAt = new Date(
       ctx.$moment().format('YYYY/MM/DD HH:mm:ss Z')
     ).toISOString()
-    ctx.store.dispatch('news/all', {
+    await ctx.store.dispatch('news/all', {
       fn: (proxy: any) => {
         proxy.setParameters({ page: 1, limit: 10, postedAt })
       },
     })
-  },
-  computed: {
-    news() {
-      return this.$store.getters['news/all']
-    },
-    pagination() {
-      return this.$store.getters['news/pagination']
-    },
-  },
-  methods: {
-    async fetchNews(page: number) {
-      const postedAt = new Date(
-        this.$moment().format('YYYY/MM/DD HH:mm:ss Z')
-      ).toISOString()
-      await this.$store.dispatch('news/all', {
-        fn: (proxy: any) => {
-          proxy.setParameters({ page, limit: 10, postedAt })
-        },
-      })
-      window.scrollTo(0, 0)
-    },
-    showItem(id: string) {
-      this.$router.push(this.localePath({ name: 'news-id', params: { id } }))
-    },
-  },
-})
+  }
+
+  get news() {
+    return this.$store.getters['news/all']
+  }
+
+  get pagination() {
+    return this.$store.getters['news/pagination']
+  }
+
+  async fetchNews(page: number) {
+    const postedAt = new Date(
+      this.$moment().format('YYYY/MM/DD HH:mm:ss Z')
+    ).toISOString()
+    await this.$store.dispatch('news/all', {
+      fn: (proxy: any) => {
+        proxy.setParameters({ page, limit: 10, postedAt })
+      },
+    })
+    window.scrollTo(0, 0)
+  }
+
+  showItem(id: string) {
+    this.$router.push(this.localePath({ name: 'news-id', params: { id } }))
+  }
+}
 </script>

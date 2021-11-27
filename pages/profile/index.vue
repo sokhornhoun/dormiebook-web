@@ -241,8 +241,8 @@ export default {
         address: this.items.address,
       })
       this.items = []
-    },
-  },
+    }
+  }
 }
 </script>
 <style>

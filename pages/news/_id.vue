@@ -46,18 +46,18 @@
 </template>
 
 <script lang="ts">
-import Vue from 'vue'
+import { Component, Vue } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
-export default Vue.extend({
-  name: 'NewsDetail',
-  fetch(ctx: Context): Promise<void> | void {
+
+@Component
+export default class NewsDetail extends Vue {
+  async fetch(ctx: Context): Promise<void> {
     const { id } = ctx.params
-    ctx.store.dispatch('news/detail', id)
-  },
-  computed: {
-    detail() {
-      return this.$store.getters['news/detail']
-    },
-  },
-})
+    await ctx.store.dispatch('news/detail', id)
+  }
+
+  get detail() {
+    return this.$store.getters['news/detail']
+  }
+}
 </script>

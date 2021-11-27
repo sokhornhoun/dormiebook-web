@@ -82,8 +82,9 @@
   </section>
 </template>
 
-<script>
-export default {
-  name: 'Payment',
-}
+<script lang="ts">
+import { Component, Vue } from 'nuxt-property-decorator'
+
+@Component
+export default class Payment extends Vue {}
 </script>
