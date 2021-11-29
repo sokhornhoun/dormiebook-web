@@ -1209,7 +1209,7 @@ iframe {
 .icon-pw {
   cursor: pointer;
   display: block;
-  top: 51%;
+  top: 33%;
   right: 7%;
   margin-right: 11px;
   font-size: 23px;
@@ -1218,7 +1218,7 @@ iframe {
 .icon-pw-error {
   cursor: pointer;
   display: block;
-  top: 54%;
+  top: 31%;
   right: 7%;
   margin-right: 11px;
   font-size: 23px;
@@ -1227,7 +1227,7 @@ iframe {
 .icon-pw-confirm {
   cursor: pointer;
   display: block;
-  top: 33%;
+  top: 51%;
   right: 7%;
   margin-right: 11px;
   font-size: 23px;
@@ -1236,7 +1236,7 @@ iframe {
 .icon-pw-confirm-error {
   cursor: pointer;
   display: block;
-  top: 31%;
+  top: 54%;
   right: 7%;
   margin-right: 11px;
   font-size: 23px;
@@ -4155,6 +4155,27 @@ iframe {
     font-size: 2.4rem;
     line-height: 1.1;
   }
+  .icon-pw-profile {
+    cursor: pointer;
+    display: flex;
+    margin-right: 11px;
+    font-size: 23px;
+    justify-content: flex-end;
+    margin-top: -42px;
+  }
+  .icon-pw-profile-error {
+    cursor: pointer;
+    display: flex;
+    margin-right: 11px;
+    font-size: 23px;
+    margin-top: -43px;
+    position: absolute;
+    right: 6%;
+  }
+  .p-memberEdit-profile .c-form__title-smg {
+    position: absolute;
+    width: 92%;
+  }
   .p-news__item:first-child .c-topics__link {
     padding-top: 0 16px;
   }
@@ -4392,6 +4413,111 @@ iframe {
     margin-top: -163px;
     margin-left: -4px;
     z-index: -3;
+  }
+  .icon-password {
+    cursor: pointer;
+    display: block;
+    top: 38%;
+    right: 7%;
+    margin-right: 11px;
+    font-size: 23px;
+    position: absolute;
+  }
+  .icon-password-login {
+    cursor: pointer;
+    display: block;
+    top: 34%;
+    right: 7%;
+    margin-right: 11px;
+    font-size: 23px;
+    position: absolute;
+  }
+  .c-form-forget-error {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+  }
+  .c-form-login .c-form__title-smg {
+    width: 92%;
+    position: absolute;
+  }
+  .icon-pw-confirm {
+    cursor: pointer;
+    display: block;
+    top: 45%;
+    right: 7%;
+    margin-right: 11px;
+    font-size: 23px;
+    position: absolute;
+  }
+  .icon-pw {
+    cursor: pointer;
+    display: block;
+    top: 24%;
+    right: 7%;
+    margin-right: 11px;
+    font-size: 23px;
+    position: absolute;
+  }
+  .icon-pw-error {
+    cursor: pointer;
+    display: block;
+    top: 22%;
+    right: 7%;
+    margin-right: 11px;
+    font-size: 23px;
+    position: absolute;
+  }
+  .icon-pw-confirm-error {
+    cursor: pointer;
+    display: block;
+    top: 50%;
+    right: 7%;
+    margin-right: 11px;
+    font-size: 23px;
+    position: absolute;
+  }
+  .icon-confirm {
+    cursor: pointer;
+    display: block;
+    top: 52%;
+    right: 7%;
+    margin-right: 11px;
+    font-size: 23px;
+    position: absolute;
+  }
+  .icon-pw-reset {
+    cursor: pointer;
+    display: block;
+    top: 28%;
+    right: 9%;
+    font-size: 23px;
+    position: absolute;
+  }
+  .icon-confirm-error {
+    cursor: pointer;
+    display: block;
+    top: 57%;
+    right: 7%;
+    margin-right: 11px;
+    font-size: 23px;
+    position: absolute;
+  }
+  .icon-p-reset {
+    cursor: pointer;
+    display: block;
+    top: 26%;
+    right: 9%;
+    font-size: 23px;
+    position: absolute;
+  }
+  .reset_password .c-form__title-smg {
+    width: 92%;
+    position: absolute;
+  }
+  .signup_password .c-form__title-smg {
+    width: 92%;
+    position: absolute;
   }
 }
 
