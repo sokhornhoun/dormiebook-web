@@ -1175,6 +1175,20 @@ iframe {
   width: 87%;
   position: absolute;
 }
+.reset_password .c-form__title-smg{
+  width: 87%;
+  position: absolute;
+}
+.reset_password .form_password {
+  margin-top: 62px;
+}
+.signup_password .form_password {
+  margin-top: 62px;
+}
+.signup_password .c-form__title-smg {
+  width: 87%;
+  position: absolute;
+}
 .icon-pw-profile {
   cursor: pointer;
   display: flex;
@@ -1204,7 +1218,7 @@ iframe {
 .icon-pw-error {
   cursor: pointer;
   display: block;
-  top: 51%;
+  top: 54%;
   right: 7%;
   margin-right: 11px;
   font-size: 23px;
@@ -1222,7 +1236,7 @@ iframe {
 .icon-pw-confirm-error {
   cursor: pointer;
   display: block;
-  top: 30%;
+  top: 31%;
   right: 7%;
   margin-right: 11px;
   font-size: 23px;
@@ -1258,7 +1272,7 @@ iframe {
 .icon-confirm-error {
   cursor: pointer;
   display: block;
-  top: 57%;
+  top: 61%;
   right: 7%;
   margin-right: 11px;
   font-size: 23px;
@@ -1275,7 +1289,7 @@ iframe {
 .icon-p-reset {
   cursor: pointer;
   display: block;
-  top: 34%;
+  top: 35%;
   right: 9%;
   font-size: 23px;
   position: absolute;

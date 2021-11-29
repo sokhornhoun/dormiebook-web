@@ -1,6 +1,6 @@
 <template>
   <section class="l-container--single">
-    <form class="c-form" @submit.prevent="actionSave">
+    <form class="c-form reset_password" @submit.prevent="actionSave">
       <h1 class="c-heading--lv1">{{ $t('label.password_reset.title') }}</h1>
       <MBTextField
         v-model="form.password"
@@ -21,22 +21,24 @@
         ></b-icon>
         <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
       </div>
-      <MBTextField
-        v-model="form.passwordConfirm"
-        :label="$t('label.password_reset.confirmPassword')"
-        :type="show ? 'password' : 'text'"
-        name="passwordConfirm"
-        :disabled="$waiting.is('passwordNew.loading')"
-        :error-messages="$errors.first('passwordConfirm')"
-      />
-      <div
-        :class="
-          $errors.first('password') ? 'icon-confirm-error' : 'icon-confirm'
-        "
-        @click="show = !show"
-      >
-        <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
-        <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+      <div :class="$errors.first('password') ? 'form_password' : ''">
+        <MBTextField
+          v-model="form.passwordConfirm"
+          :label="$t('label.password_reset.confirmPassword')"
+          :type="show ? 'password' : 'text'"
+          name="passwordConfirm"
+          :disabled="$waiting.is('passwordNew.loading')"
+          :error-messages="$errors.first('passwordConfirm')"
+        />
+        <div
+          :class="
+            $errors.first('password') ? 'icon-confirm-error' : 'icon-confirm'
+          "
+          @click="show = !show"
+        >
+          <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
+          <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+        </div>
       </div>
       <div class="c-form__submit__outer">
         <b-button
@@ -45,7 +47,10 @@
           type="submit"
         >
           <template>
-            <pulse-loader :loading="$waiting.is('passwordNew.loading')" size="16px"></pulse-loader>
+            <pulse-loader
+              :loading="$waiting.is('passwordNew.loading')"
+              size="16px"
+            ></pulse-loader>
           </template>
           {{ $t('common.reset') }}
         </b-button>

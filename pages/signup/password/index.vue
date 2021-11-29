@@ -1,6 +1,6 @@
 <template>
   <section class="l-container--single">
-    <form class="c-form" @submit.prevent="onSetPassword">
+    <form class="c-form signup_password" @submit.prevent="onSetPassword">
       <h1 class="c-heading--lv1">パスワード設定</h1>
       <MBTextField
         v-model="form.password"
@@ -21,24 +21,26 @@
         ></b-icon>
         <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
       </div>
-      <MBTextField
-        v-model="form.passwordConfirm"
-        :label="$t('label.signup.confirmPassword')"
-        name="passwordConfirm"
-        :type="show ? 'password' : 'text'"
-        :disabled="$waiting.is('setPassword.loading')"
-        :error-messages="$errors.first('passwordConfirm')"
-      />
-      <div
-        :class="
-          $errors.first('password')
-            ? 'icon-pw-confirm-error'
-            : 'icon-pw-confirm'
-        "
-        @click="show = !show"
-      >
-        <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
-        <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+      <div :class="$errors.first('password') ? 'form_password' : ''">
+        <MBTextField
+          v-model="form.passwordConfirm"
+          :label="$t('label.signup.confirmPassword')"
+          name="passwordConfirm"
+          :type="show ? 'password' : 'text'"
+          :disabled="$waiting.is('setPassword.loading')"
+          :error-messages="$errors.first('passwordConfirm')"
+        />
+        <div
+          :class="
+            $errors.first('password')
+              ? 'icon-pw-confirm-error'
+              : 'icon-pw-confirm'
+          "
+          @click="show = !show"
+        >
+          <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
+          <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
+        </div>
       </div>
       <div class="c-form__submit__outer">
         <b-button
@@ -47,7 +49,10 @@
           type="submit"
         >
           <template>
-            <pulse-loader :loading="$waiting.is('setPassword.loading')" size="16px"></pulse-loader>
+            <pulse-loader
+              :loading="$waiting.is('setPassword.loading')"
+              size="16px"
+            ></pulse-loader>
           </template>
           登録
         </b-button>
