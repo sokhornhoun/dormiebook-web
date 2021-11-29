@@ -5,7 +5,7 @@
         <h1 class="c-pageTitle__heading">メールアドレスの変更</h1>
       </div>
       <div class="c-pageContents l-container--middle change-email">
-        <h1 style="text-align: center">Are you want change email?</h1>
+        <h1 style="text-align: center">メールアドレスを変更しますか。</h1>
         <div class="c-form__submit__outer">
           <b-button
             class="c-form__submit c-button"
