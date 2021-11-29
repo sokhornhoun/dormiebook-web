@@ -12,4 +12,8 @@ export class ProfileService extends BaseService {
   confirmEmail(id: string, payload: Record<string, any>) {
     return this.submit('put', `${this.endpoint}/${id}/email/confirm`, payload)
   }
+
+  updateIcon(id: string, payload: Record<string, any>) {
+    return this.submit('put', `${this.endpoint}/${id}/update-icon`, payload)
+  }
 }
