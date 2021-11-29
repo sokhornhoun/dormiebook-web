@@ -8,6 +8,7 @@
         <h1 style="text-align: center">メールアドレスを変更しますか。</h1>
         <div class="c-form__submit__outer">
           <b-button
+            v-if="showButton"
             class="c-form__submit c-button"
             type="submit"
             @click="onConfirm"
@@ -31,6 +32,7 @@ import { Component, Vue } from 'nuxt-property-decorator'
 @Component
 export default class ChangeEmail extends Vue {
   token: any = null
+  showButton: any = true
 
   onConfirm() {
     const query = this.$route.query
@@ -38,6 +40,7 @@ export default class ChangeEmail extends Vue {
     this.$store.dispatch('profile/confirmEmail', {
       data: { token: this.token },
     })
+    this.showButton = false
   }
 
   back() {
