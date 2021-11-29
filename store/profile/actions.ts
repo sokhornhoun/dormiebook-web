@@ -19,11 +19,7 @@ const updateIcon = async ({ commit, dispatch }: any, payload: any) => {
     await dispatch('waiting/start', `create.${waitType}`, {
       root: true,
     })
-    const resp = await profileService.submit(
-      'put',
-      `${profileService.endpoint}/update-icon`,
-      data
-    )
+    const resp = await profileService.updateIcon(data.id, data)
     if (resp.success) {
       notifySuccess({ text: resp.message })
     }

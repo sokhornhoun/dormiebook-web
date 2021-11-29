@@ -178,7 +178,7 @@ export default {
     return {
       form: {
         icon: '',
-        userId: '',
+        id: '',
       },
       password: '',
       email: '',
@@ -197,7 +197,7 @@ export default {
   },
   mounted() {
     this.email = this.detail.email
-    this.form.userId = this.detail.id
+    this.form.id = this.detail.id
   },
   methods: {
     async onFileChoose(event) {
@@ -212,7 +212,7 @@ export default {
       }
       if (resp && resp.data.url) {
         this.form.icon = resp.data.url
-        this.form.userId = this.detail.id
+        this.form.id = this.detail.id
         this.$store.dispatch('profile/updateIcon', {
           data: this.form,
         })
@@ -241,8 +241,8 @@ export default {
         address: this.items.address,
       })
       this.items = []
-    }
-  }
+    },
+  },
 }
 </script>
 <style>
