@@ -71,15 +71,12 @@
             締切日時
             {{ detail.deadline | simpleDateFormat('YYYY-MM-DD HH:mm') }}
           </div>
-          <form
-            v-if="loggedIn && !isDeadline"
-            class="p-event__article__bet__form"
-          >
+          <form v-if="isDisplay" class="p-event__article__bet__form">
             <div class="p-event__article__bet__form__button__outer">
               <button
-                class="p-event__article__bet__form__button -betA not-allowA"
+                class="p-event__article__bet__form__button -betA"
                 type="button"
-                :disabled="isDisabled"
+                :disabled="!loggedIn"
                 @click="actionBetA"
               >
                 BET<span class="p-event__article__bet__form__button__emphasis"
@@ -94,15 +91,15 @@
                 type="number"
                 :placeholder="$t('label.book.point')"
                 :error-messages="$errors.first('betPoint')"
-                :disabled="isDisabled"
+                :disabled="!loggedIn"
                 class="p-event-text"
               />
             </div>
             <div class="p-event__article__bet__form__button__outer">
               <button
-                class="p-event__article__bet__form__button -betB not-allowB"
+                class="p-event__article__bet__form__button -betB"
                 type="button"
-                :disabled="isDisabled"
+                :disabled="!loggedIn"
                 @click="actionBetB"
               >
                 BET<span class="p-event__article__bet__form__button__emphasis"
@@ -144,8 +141,8 @@ export default {
     detail() {
       return this.$store.getters['book/detail']
     },
-    isDeadline() {
-      return new Date(this.detail.deadline).getTime() < new Date().getTime()
+    isDisplay() {
+      return this.detail.status === 'Open'
     },
     isDisabled() {
       return this.detail.status !== 'Open'
