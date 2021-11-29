@@ -9,7 +9,9 @@ const detail = async ({ commit }: any) => {
     const { data } = await profileService.all()
     commit(PROFILE_DETAIL, data)
     return data
-  } catch (e) {}
+  } catch (e) {
+    return null
+  }
 }
 const updateIcon = async ({ commit, dispatch }: any, payload: any) => {
   const { waitType = 'loading', data } = payload
