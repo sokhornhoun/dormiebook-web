@@ -12,13 +12,9 @@
       />
       <div
         :class="$errors.first('password') ? 'icon-pw-error' : 'icon-pw'"
-        @click="showPassword = !showPassword"
+        @click="show = !show"
       >
-        <b-icon
-          v-if="showPassword"
-          icon="eye-slash"
-          aria-hidden="true"
-        ></b-icon>
+        <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
         <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
       </div>
       <div :class="$errors.first('password') ? 'form_password' : ''">
@@ -36,9 +32,13 @@
               ? 'icon-pw-confirm-error'
               : 'icon-pw-confirm'
           "
-          @click="show = !show"
+          @click="showPassword = !showPassword"
         >
-          <b-icon v-if="show" icon="eye-slash" aria-hidden="true"></b-icon>
+          <b-icon
+            v-if="showPassword"
+            icon="eye-slash"
+            aria-hidden="true"
+          ></b-icon>
           <b-icon v-else icon="eye-fill" aria-hidden="true"></b-icon>
         </div>
       </div>
