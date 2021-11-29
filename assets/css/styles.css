@@ -2254,6 +2254,43 @@ iframe {
 .p-pointHistory__item:first-child {
   padding-top: 0;
 }
+.p-pointHistory__label__outer {
+  width: 30%;
+}
+.bet-history-search {
+  width: 100%;
+  display: flex;
+  margin-bottom: 3%;
+}
+.bet-btn-search {
+  width: 10%;
+  background-color: #ff8b7c;
+  cursor: pointer;
+  color: white;
+  margin-left: 20px;
+}
+.bet-history-search .bet-search-form {
+  width: 30%;
+  float: left;
+  margin-right: 20px;
+}
+.bet-history-search .bet-search-to {
+  width: 30%;
+  float: left;
+}
+.p-pointHistory__item .title {
+  cursor: pointer;
+  width: 25%;
+}
+.p-pointHistory__item .bet-amount {
+  width: 17%;
+}
+.p-pointHistory__item .result {
+  width: 10%;
+}
+.p-pointHistory__item .won-point {
+  width: 17%;
+}
 
 .p-pointHistory__label__outer {
   display: -webkit-box;
@@ -4180,10 +4217,23 @@ iframe {
     font-size: 1.2rem;
   }
   .p-pointHistory__label + .p-pointHistory__label {
-    margin-left: 8px;
+    margin-left: 25px;
   }
   .p-pointHistory__point {
     margin-left: 12px;
+  }
+  .p-pointHistory__item .title {
+    margin-left: 2px;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    width: 25%;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+  }
+  .p-pointHistory__item .bet-amount {
+    width: 30%;
+    margin-left: 30px;
   }
   .p-top__hero__text {
     display: -webkit-box;
