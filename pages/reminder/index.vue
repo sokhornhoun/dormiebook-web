@@ -11,14 +11,27 @@
       />
       <div class="c-form__item"><recaptcha /></div>
       <div class="c-form__submit__outer">
-        <b-button :disabled="$waiting.is('reminder.loading')" class="c-form__submit c-button" type="submit">
-          <template> <pulse-loader :loading="$waiting.is('reminder.loading')" size="16px"></pulse-loader> </template>
+        <b-button
+          :disabled="$waiting.is('reminder.loading')"
+          class="c-form__submit c-button"
+          type="submit"
+        >
+          <template>
+            <pulse-loader
+              :loading="$waiting.is('reminder.loading')"
+              size="16px"
+            ></pulse-loader>
+          </template>
           {{ $t('common.send') }}
         </b-button>
       </div>
     </form>
     <div class="c-form__return">
-      <a class="c-form__return__link" href="../">{{ $t('common.backTop') }}</a>
+      <nuxt-link
+        class="c-form__return__link"
+        :to="localePath({ name: 'index' })"
+        >{{ $t('common.backTop') }}</nuxt-link
+      >
     </div>
   </section>
 </template>

@@ -178,7 +178,7 @@ export default Vue.extend({
     },
   },
   async mounted() {
-    if (this.loggedIn) {
+    if (this.$auth.loggedIn) {
       await this.$store.dispatch('profile/detail')
     }
   },
