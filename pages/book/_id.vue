@@ -144,9 +144,6 @@ export default {
     isDisplay() {
       return this.detail.status === 'Open'
     },
-    isDisabled() {
-      return this.detail.status !== 'Open'
-    },
   },
   mounted() {
     this.animateProcessItem()
