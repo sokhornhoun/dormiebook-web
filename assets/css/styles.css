@@ -4148,6 +4148,14 @@ iframe {
   .p-news-img {
     max-width: 100%;
   }
+  .top-news-tags {
+    max-width: 66%;
+    width: auto;
+  }
+  .news-tags {
+    max-width: 65%;
+    width: auto;
+  }
   .p-payment__point {
     margin-bottom: 22px;
     padding: 20px 5%;
