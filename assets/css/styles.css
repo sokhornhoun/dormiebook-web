@@ -4519,6 +4519,13 @@ iframe {
     width: 92%;
     position: absolute;
   }
+  .bet-btn-search {
+    width: 20%;
+    background-color: #ff8b7c;
+    cursor: pointer;
+    color: white;
+    margin-left: 20px;
+  }
 }
 
 /*# sourceMappingURL=maps/styles.css.map */
