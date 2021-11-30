@@ -5,7 +5,7 @@ export default {
     password: 'パスワード',
   },
   reminder: {
-    title: 'パスワードリマインダー',
+    title: 'パスワード忘れ',
     email: 'メールアドレス',
   },
   password_reset: {
