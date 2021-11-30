@@ -5,11 +5,11 @@ export default {
     password: 'パスワード',
   },
   reminder: {
-    title: 'パスワードリマインダー',
+    title: 'パスワード忘れ',
     email: 'メールアドレス',
   },
   password_reset: {
-    title: 'パスワード忘れ',
+    title: 'パスワードリセット',
     password: 'パスワード',
     confirmPassword: 'パスワード(確認)',
     node: '注釈が入ります。注釈が入ります。',
