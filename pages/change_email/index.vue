@@ -61,4 +61,10 @@ export default class ChangeEmail extends Vue {
   font-weight: 700;
   cursor: pointer;
 }
+@media screen and (max-width: 768px) {
+  .l-container--middle {
+    width: 89.2%;
+  }
+}
+
 </style>
