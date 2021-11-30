@@ -3598,7 +3598,7 @@ iframe {
             flex: 0 0 auto;
   }
   .l-footer__nav__item:not(:last-child) {
-    margin-right: 12px;
+    margin-right: 8px;
   }
   .l-footer__nav__link {
     padding: 8px 15px;
@@ -4518,6 +4518,13 @@ iframe {
   .signup_password .c-form__title-smg {
     width: 92%;
     position: absolute;
+  }
+  .bet-btn-search {
+    width: 20%;
+    background-color: #ff8b7c;
+    cursor: pointer;
+    color: white;
+    margin-left: 20px;
   }
 }
 

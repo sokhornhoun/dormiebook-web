@@ -9,7 +9,7 @@ export default {
     email: 'メールアドレス',
   },
   password_reset: {
-    title: 'パスワードリセット',
+    title: 'パスワード忘れ',
     password: 'パスワード',
     confirmPassword: 'パスワード(確認)',
     node: '注釈が入ります。注釈が入ります。',
