@@ -98,6 +98,7 @@
                 <div class="c-form-pulldown__outer">
                   <select
                     v-model="items.currency"
+                    required
                     class="c-form-pulldown"
                     name="currency"
                   >
@@ -113,6 +114,7 @@
               <dd class="c-form__body">
                 <input
                   v-model="items.address"
+                  required
                   class="c-form-input"
                   type="text"
                   :placeholder="$t('label.profile.address')"
@@ -168,81 +170,98 @@
   </section>
 </template>
 
-<script>
+<script lang="ts">
+import { Component, mixins } from 'nuxt-property-decorator'
 import { cloneDeep } from 'lodash'
-import MBTextField from '~/components/MBTextField.vue'
-export default {
-  name: 'ProfileDetail',
-  components: { MBTextField },
-  data() {
-    return {
+import { Context } from '@nuxt/types'
+import ValidatorJs from '~/classable/validator-js'
+
+@Component
+export default class ProfileDetail extends mixins(ValidatorJs) {
+  form = {
+    icon: '',
+    id: '',
+    wallets: [],
+  }
+  password= ''
+  email= ''
+  itemWallets= []
+  items= []
+  show= true
+
+  validator = {
+    rules: {
       form: {
-        icon: '',
-        id: '',
+        'wallets.*.currency': 'required|string',
+        'wallets.*.address': 'required|string',
       },
-      password: '',
-      email: '',
-      itemWallets: [],
-      items: [],
-      show: true,
-    }
-  },
-  async fetch({ store }) {
-    await store.dispatch('profile/detail')
-  },
-  computed: {
-    detail() {
-      return cloneDeep(this.$store.getters['profile/detail'])
     },
-  },
+  }
+
+  async fetch(ctx: Context) {
+    await ctx.store.dispatch('profile/detail')
+  }
+
+  get detail() {
+    return cloneDeep(this.$store.getters['profile/detail'])
+  }
+
   mounted() {
     this.email = this.detail.email
     this.form.id = this.detail.id
-  },
-  methods: {
-    async onFileChoose(event) {
-      const files = event.target.files
-      const file = files[0]
-      this.detail.icon = URL.createObjectURL(file)
-      const resp = await this.$store.dispatch('file/upload', {
-        data: file,
+    this.$errors.flush()
+  }
+
+  async onFileChoose(event: any) {
+    const files = event.target.files
+    const file = files[0]
+    this.detail.icon = URL.createObjectURL(file)
+    const resp = await this.$store.dispatch('file/upload', {
+      data: file,
+    })
+    if (!resp) {
+      return
+    }
+    if (resp && resp.data.url) {
+      this.form.icon = resp.data.url
+      this.form.id = this.detail.id
+      await this.$store.dispatch('profile/updateIcon', {
+        data: this.form,
       })
-      if (!resp) {
-        return
-      }
-      if (resp && resp.data.url) {
-        this.form.icon = resp.data.url
-        this.form.id = this.detail.id
-        this.$store.dispatch('profile/updateIcon', {
-          data: this.form,
-        })
-      }
-    },
-    onUpdate() {
-      const form = cloneDeep(this.detail)
-      if (this.password) {
-        form.password = this.password
-      }
-      if (this.itemWallets) {
-        form.wallets.push(...this.itemWallets)
-      }
-      if (this.email !== form.email || !this.email) {
-        this.$store.dispatch('profile/changeEmail', {
-          data: { email: this.email, id: this.$auth.user.id },
-        })
-      }
-      form.email = this.email
-      this.$store.dispatch('profile/update', { data: form })
-      this.itemWallets = []
-    },
-    addWallet() {
-      this.itemWallets.push({
-        currency: this.items.currency,
-        address: this.items.address,
+    }
+  }
+
+  onUpdate() {
+    const form = cloneDeep(this.detail)
+    if (this.password) {
+      form.password = this.password
+    }
+    if (this.itemWallets) {
+      form.wallets.push(...this.itemWallets)
+    }
+    if (this.email !== form.email || !this.email) {
+      const id = this.$auth.user ? this.$auth.user.id : null
+      this.$store.dispatch('profile/changeEmail', {
+        data: { email: this.email, id },
       })
-      this.items = []
-    },
-  },
+    }
+    form.email = this.email
+    this.$store.dispatch('profile/update', { data: form })
+    this.itemWallets = []
+  }
+
+  addWallet() {
+    console.log(this.checkValidate())
+    if (this.checkValidate()) return
+    console.log('add Wallet address')
+    this.itemWallets.push({
+      // @ts-ignore
+      currency: this.items.currency,
+      // @ts-ignore
+      address: this.items.address,
+    })
+    this.items = []
+  }
 }
 </script>
 <style>

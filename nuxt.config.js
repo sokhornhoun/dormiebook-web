@@ -86,7 +86,9 @@ export default {
 
   // Modules: https://go.nuxtjs.dev/config-modules
   modules: [
-    'laravel-vue-form-validator/nuxt',
+    // 'laravel-vue-form-validator/nuxt',
+    'vue-api-queries/nuxt',
+    // ['vue-api-queries/nuxt', { errorsKeyName: 'message' }],
     // https://go.nuxtjs.dev/axios
     '@nuxtjs/axios',
     '@nuxtjs/auth-next',
