@@ -97,7 +97,7 @@
               <dd class="c-form__body">
                 <div class="c-form-pulldown__outer">
                   <select
-                    v-model="items.currency"
+                    v-model="wallet.currency"
                     required
                     class="c-form-pulldown"
                     name="currency"
@@ -108,17 +108,23 @@
                   </select>
                 </div>
               </dd>
+              <dt v-if="$errors.first(['currency', 'wallet.currency'])" class="c-form__title c-form__title-smg" style="color: red">
+                {{ $errors.first(['currency', 'wallet.currency']) }}
+              </dt>
             </dl>
             <dl class="c-form__item">
               <dt class="c-form__title">{{ $t('label.profile.address') }}</dt>
               <dd class="c-form__body">
                 <input
-                  v-model="items.address"
+                  v-model="wallet.address"
                   required
                   class="c-form-input"
                   type="text"
                   :placeholder="$t('label.profile.address')"
                 />
+              <div v-if="$errors.first(['address', 'wallet.address'])" class="c-form__title c-form__title-smg" style="color: red">
+                {{ $errors.first(['address', 'wallet.address']) }}
+              </div>
                 <button
                   class="p-memberEdit__form__button"
                   type="button"
@@ -176,6 +182,11 @@ import { cloneDeep } from 'lodash'
 import { Context } from '@nuxt/types'
 import ValidatorJs from '~/classable/validator-js'
 
+interface Wallet {
+  currency: '',
+  address: '',
+}
+
 @Component
 export default class ProfileDetail extends mixins(ValidatorJs) {
   form = {
@@ -189,11 +200,16 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
   items= []
   show= true
 
+  wallet = {
+    currency: null,
+    address: null,
+  }
+
   validator = {
     rules: {
-      form: {
-        'wallets.*.currency': 'required|string',
-        'wallets.*.address': 'required|string',
+      wallet: {
+        currency: 'required',
+        address: 'required',
       },
     },
   }
@@ -251,16 +267,18 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
   }
 
   addWallet() {
-    console.log(this.checkValidate())
-    if (this.checkValidate()) return
+    // console.log(this.checkValidate())
+    console.log(this.$errors)
+    if (!this.checkValidate()) return
     console.log('add Wallet address')
     this.itemWallets.push({
       // @ts-ignore
-      currency: this.items.currency,
+      currency: this.wallet.currency,
       // @ts-ignore
-      address: this.items.address,
+      address: this.wallet.address,
     })
-    this.items = []
+    this.wallet.currency = null
+    this.wallet.address = null
   }
 }
 </script>

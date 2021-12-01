@@ -60,7 +60,10 @@ export default class ValidatorJs extends Vue {
         customMessages: { ...messages, ...vMessage },
         customAttributes: { ...attributes, ...vAttributes },
       }
+      console.log(options)
       const validator = new Validator(options)
+      console.log(validator)
+      console.log(validator.errors.all())
       if (validator.fails()) {
         this_.$errors.fill(validator.errors.all())
         return false
@@ -81,6 +84,7 @@ export default class ValidatorJs extends Vue {
     const { validator } = data
     const { rules = {} } = validator
     const input = Object.assign(data, payload)
+    console.log(rules)
     delete input.validator
     return this.validateOnInput({ input, rules })
   }

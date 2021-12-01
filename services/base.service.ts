@@ -1,4 +1,4 @@
-import { BaseProxy as HttpProxy } from 'laravel-vue-form-validator'
+import { BaseService as HttpProxy } from 'vue-api-queries'
 class BaseProxy extends HttpProxy {}
 
 class BaseService extends BaseProxy {
