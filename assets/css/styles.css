@@ -4259,23 +4259,33 @@ iframe {
     font-size: 1.2rem;
   }
   .p-pointHistory__label + .p-pointHistory__label {
-    margin-left: 25px;
+    margin-left: 45px;
+  }
+  .p-pointHistory__purchase {
+    display: flex;
+    margin-right: 20px;
+    width: 115px;
   }
   .p-pointHistory__point {
-    margin-left: 12px;
+    margin-left: 26px;
   }
   .p-pointHistory__item .title {
     margin-left: 2px;
     text-overflow: ellipsis;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
-    width: 25%;
+    -webkit-line-clamp: 1;
+    width: 27%;
     overflow: hidden;
     -webkit-box-orient: vertical;
   }
   .p-pointHistory__item .bet-amount {
-    width: 30%;
+    width: 50%;
     margin-left: 30px;
+  }
+  .p-pointHistory__item .result {
+    width: 28%;
+    margin-left: 5px;
+    margin-top: 14px;
   }
   .p-top__hero__text {
     display: -webkit-box;

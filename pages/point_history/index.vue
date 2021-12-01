@@ -9,11 +9,15 @@
           class="p-pointHistory__item"
         >
           <div class="p-pointHistory__label__outer">
-            <div class="p-pointHistory__label -purchase">
-              {{ p.status | pointState }}
+            <div class="p-pointHistory__purchase">
+              <div class="p-pointHistory__label -purchase">
+                {{ p.status | pointState }}
+              </div>
             </div>
-            <div class="p-pointHistory__label -success">
-              {{ p.state | transactionState }}
+            <div class="p-pointHistory__status">
+              <div class="p-pointHistory__label -success">
+                {{ p.state | transactionState }}
+              </div>
             </div>
           </div>
           <time class="p-pointHistory__date" datetime="2021-05-05">
@@ -23,10 +27,12 @@
             v-if="p.status === 'Bet' || p.status === 'Withdrawal'"
             class="p-pointHistory__point"
           >
-            - {{ p.targetPoint | simpleFormatCurrency }} {{ $t('label.profile.pt') }}
+            - {{ p.targetPoint | simpleFormatCurrency }}
+            {{ $t('label.profile.pt') }}
           </div>
           <div v-else class="p-pointHistory__point">
-            + {{ p.targetPoint | simpleFormatCurrency }} {{ $t('label.profile.pt') }}
+            + {{ p.targetPoint | simpleFormatCurrency }}
+            {{ $t('label.profile.pt') }}
           </div>
         </li>
       </ul>
