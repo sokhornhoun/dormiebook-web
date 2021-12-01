@@ -4083,10 +4083,19 @@ iframe {
         justify-content: space-around;
   }
   .p-event__article__bet__form__button__outer {
-    width: 45%;
+    width: 30%;
     -webkit-box-pack: justify;
         -ms-flex-pack: justify;
             justify-content: space-between;
+  }
+  .p-event__article__bet__form__button__outer .-betA {
+    margin-left: -7px
+  }
+  .p-event__article__bet__form__button__outer .-betB {
+    margin-left: 7px
+  }
+  .p-event-text {
+    width: 100%;
   }
   .p-event__article__bet__form__button {
     width: 100%;
