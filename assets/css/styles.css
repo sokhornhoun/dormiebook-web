@@ -4533,11 +4533,25 @@ iframe {
     position: absolute;
   }
   .bet-btn-search {
-    width: 20%;
+    width: 30%;
     background-color: #ff8b7c;
     cursor: pointer;
     color: white;
-    margin-left: 20px;
+    margin-left: 2px;
+  }
+  .field-label {
+    font-size: 10px !important;
+  }
+  .bet-search-form {
+    width: 80% !important;
+    margin: 0px !important;
+  }
+  .bet-search-to {
+    width: 80% !important;
+    margin-left: 2px !important;
+  }
+  input {
+    font-size: 1.2rem !important;
   }
 }
 
