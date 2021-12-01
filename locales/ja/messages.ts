@@ -1,3 +1,3 @@
 export default {
-  required: ':attribute:は入力必須項目です。',
+  required: ':attributeは入力必須項目です。',
 }

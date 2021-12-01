@@ -1,6 +1,6 @@
 export default {
   wallet: {
-    currency: 'Currency',
-    address: 'Wallet address',
+    currency: '通貨',
+    address: 'ウォレットアドレス',
   }
 }
