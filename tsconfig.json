@@ -23,7 +23,8 @@
       "@nuxtjs/auth-next",
       "@nuxtjs/recaptcha",
       "@nuxtjs/i18n",
-      "@nuxtjs/moment"
+      "@nuxtjs/moment",
+      "vue-api-queries"
     ]
   },
   "exclude": ["node_modules", ".nuxt", "dist"]

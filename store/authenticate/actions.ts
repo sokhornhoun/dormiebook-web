@@ -11,13 +11,11 @@ const auth = async ({ dispatch }: any, payload: any) => {
     return true
   } catch (e) {
     const response: any = {}
-    // @ts-ignore
     window.$nuxt.$errors.flush()
     if (isValidJson(e.request.response)) {
       Object.assign(response, parseLodash(e.request.response))
       if (response && response.errors) {
-        // @ts-ignore
-        Validator.fill(response.errors)
+        window.$nuxt.$errors.fill(response.errors)
       }
     }
     notifyException(e)
