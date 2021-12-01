@@ -10,8 +10,9 @@ const all = async ({ commit }: any, param: any) => {
     fn(newsService)
   }
   try {
-    const { items, pagination } = await newsService.all()
-    commit(ALL, { items: items, pagination: pagination })
+    const { data } = await newsService.all()
+    commit(ALL, data)
+    return data
   } catch (e) {}
 }
 const detail = async ({ commit }: any, id: string) => {
