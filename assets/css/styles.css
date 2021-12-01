@@ -2310,7 +2310,10 @@ iframe {
   color: #fff;
   line-height: 1.1;
 }
-
+.p-pointHistory__purchase {
+  display: flex;
+  width: 135px;
+}
 .p-pointHistory__label.-purchase {
   background-color: #ff8b7c;
 }
