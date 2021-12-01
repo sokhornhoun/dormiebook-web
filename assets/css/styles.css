@@ -4538,6 +4538,7 @@ iframe {
     cursor: pointer;
     color: white;
     margin-left: 2px;
+    font-size: 11px !important;
   }
   .field-label {
     font-size: 10px !important;
