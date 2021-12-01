@@ -182,11 +182,6 @@ import { cloneDeep } from 'lodash'
 import { Context } from '@nuxt/types'
 import ValidatorJs from '~/classable/validator-js'
 
-interface Wallet {
-  currency: '',
-  address: '',
-}
-
 @Component
 export default class ProfileDetail extends mixins(ValidatorJs) {
   form = {
@@ -197,7 +192,6 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
   password= ''
   email= ''
   itemWallets= []
-  items= []
   show= true
 
   wallet = {
@@ -267,10 +261,7 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
   }
 
   addWallet() {
-    // console.log(this.checkValidate())
-    console.log(this.$errors)
     if (!this.checkValidate()) return
-    console.log('add Wallet address')
     this.itemWallets.push({
       // @ts-ignore
       currency: this.wallet.currency,
