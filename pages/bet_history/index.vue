@@ -71,7 +71,7 @@ import { Component, Vue } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
 
 @Component({
-  middleware: ['auth']
+  middleware: ['auth'],
 })
 export default class BetHistory extends Vue {
   page = 1
@@ -83,7 +83,13 @@ export default class BetHistory extends Vue {
     const userId = ctx.$auth.user ? ctx.$auth.user.id : ''
     await ctx.store.dispatch('bet/all', {
       fn: (proxy: any) => {
-        proxy.setParameters({ page: 1, limit: 10, userId, sort: 'createdAt', direction: 'ASC' })
+        proxy.setParameters({
+          page: 1,
+          limit: 10,
+          userId,
+          sort: 'createdAt',
+          direction: 'DESC',
+        })
       },
     })
   }
@@ -103,7 +109,13 @@ export default class BetHistory extends Vue {
   async fetchPointHistories(page: number) {
     await this.$store.dispatch('bet/all', {
       fn: (proxy: any) => {
-        proxy.setParameters({ page, limit: this.limit, userId: this.userId, sort: 'createdAt', direction: 'ASC' })
+        proxy.setParameters({
+          page,
+          limit: this.limit,
+          userId: this.userId,
+          sort: 'createdAt',
+          direction: 'DESC',
+        })
       },
     })
     window.scrollTo(0, 0)
@@ -119,7 +131,7 @@ export default class BetHistory extends Vue {
           to: this.toDate,
           userId: this.userId,
           sort: 'createdAt',
-          direction: 'ASC',
+          direction: 'DESC',
         })
       },
     })
