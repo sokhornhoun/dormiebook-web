@@ -4105,6 +4105,9 @@ iframe {
   .p-memberEdit__basic {
     padding-bottom: 30px;
   }
+  .p-memberEdit__basic-error {
+    padding-bottom: 30px;
+  }
   .p-memberEdit__basic__picture {
     width: 43vw;
     height: 43vw;
@@ -4174,7 +4177,7 @@ iframe {
   }
   .p-memberEdit-profile .c-form__title-smg {
     position: absolute;
-    width: 92%;
+    width: 91%;
   }
   .p-news__item:first-child .c-topics__link {
     padding-top: 0 16px;

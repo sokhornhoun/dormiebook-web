@@ -40,7 +40,7 @@
               placeholder="メールアドレス"
               :error-messages="$errors.first('email')"
             />
-            <div class="p-memberEdit-profile">
+            <div class="p-memberEdit-profile p-memberEdit__basic-error">
               <MBTextField
                 v-model="password"
                 :label="$t('label.profile.password')"
