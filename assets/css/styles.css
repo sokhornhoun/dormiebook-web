@@ -4082,6 +4082,7 @@ iframe {
   }
   .p-event__article__bet__form {
     margin-top: 12px;
+    align-items: baseline;
     -ms-flex-pack: distribute;
         justify-content: space-around;
   }
