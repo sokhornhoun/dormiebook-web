@@ -1,19 +1,19 @@
-import BaseService from '~/services/base.service'
+import { BaseProxy } from 'vue-api-queries'
 
-export class BookService extends BaseService {
+export class BookService extends BaseProxy {
   constructor(props = {}) {
     super('books', props)
   }
 
   async getBooksPageByNewest() {
-    return await this.submit('get', `${this.endpoint}/newest`)
+    return await this.submit('get', `/newest`)
   }
 
   async getAllByNearestDeadline() {
-    return await this.submit('get', `${this.endpoint}/deadline`)
+    return await this.submit('get', `/deadline`)
   }
 
   async getBooksPageByBets() {
-    return await this.submit('get', `${this.endpoint}/bets`)
+    return await this.submit('get', `/bets`)
   }
 }

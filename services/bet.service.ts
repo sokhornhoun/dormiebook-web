@@ -1,11 +1,11 @@
-import BaseService from '~/services/base.service'
+import { BaseProxy } from 'vue-api-queries'
 
-export class BetService extends BaseService {
+export class BetService extends BaseProxy {
   constructor(props = {}) {
     super('bet', props)
   }
 
   async getBetHistory() {
-    return await this.submit('get', `${this.endpoint}/histories`)
+    return await this.submit('get', `/histories`)
   }
 }

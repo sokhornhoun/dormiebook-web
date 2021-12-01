@@ -1,6 +1,6 @@
-import BaseService from '~/services/base.service'
+import { BaseProxy } from 'vue-api-queries'
 
-export class NewsService extends BaseService {
+export class NewsService extends BaseProxy {
   constructor(props = {}) {
     super('news', props)
   }

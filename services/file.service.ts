@@ -1,6 +1,6 @@
-import BaseService from '~/services/base.service'
+import { BaseProxy } from 'vue-api-queries'
 
-export class FileService extends BaseService {
+export class FileService extends BaseProxy {
   constructor(props = {}) {
     super('upload', props)
   }

@@ -1,19 +1,19 @@
-import BaseService from '~/services/base.service'
+import { BaseProxy } from 'vue-api-queries'
 
-export class UserService extends BaseService {
+export class UserService extends BaseProxy {
   constructor(props = {}) {
     super('users', props)
   }
 
   async getPointHistory() {
-    return await this.submit('get', `${this.endpoint}/pointHistory` )
+    return await this.submit('get', `/pointHistory` )
   }
 
   async passReset(data: any) {
-    return await this.submit('post', `${this.endpoint}/password/reset`, data )
+    return await this.submit('post', `/password/reset`, data )
   }
 
   async passNew(data: any) {
-    return await this.submit('post', `${this.endpoint}/password/new`, data)
+    return await this.submit('post', `/password/new`, data)
   }
 }

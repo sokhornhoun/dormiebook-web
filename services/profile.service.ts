@@ -1,19 +1,19 @@
-import BaseService from '~/services/base.service'
+import { BaseProxy } from 'vue-api-queries'
 
-export class ProfileService extends BaseService {
+export class ProfileService extends BaseProxy {
   constructor(props = {}) {
     super('profile', props)
   }
 
   updateEmail(id: string, payload: Record<string, any>) {
-    return this.submit('put', `${this.endpoint}/${id}/email`, payload)
+    return this.submit('put', `/${id}/email`, payload)
   }
 
   confirmEmail(id: string, payload: Record<string, any>) {
-    return this.submit('put', `${this.endpoint}/${id}/email/confirm`, payload)
+    return this.submit('put', `/${id}/email/confirm`, payload)
   }
 
   updateIcon(id: string, payload: Record<string, any>) {
-    return this.submit('put', `${this.endpoint}/${id}/update-icon`, payload)
+    return this.submit('put', `/${id}/update-icon`, payload)
   }
 }
