@@ -98,7 +98,6 @@
                 <div class="c-form-pulldown__outer">
                   <select
                     v-model="wallet.currency"
-                    required
                     class="c-form-pulldown"
                     name="currency"
                   >
@@ -117,7 +116,6 @@
               <dd class="c-form__body">
                 <input
                   v-model="wallet.address"
-                  required
                   class="c-form-input"
                   type="text"
                   :placeholder="$t('label.profile.address')"

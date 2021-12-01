@@ -28,11 +28,7 @@ const create = async ({ dispatch }: any, payload: any) => {
     await dispatch('waiting/start', `create.${waitType}`, {
       root: true,
     })
-    const resp = await userService.submit(
-      'post',
-      `${userService.endpoint}/signup/email`,
-      data
-    )
+    const resp = await userService.register(data)
     if (resp.success) {
       notifySuccess({ text: resp.message })
     }
@@ -53,11 +49,7 @@ const setPassword = async ({ dispatch }: any, payload: any) => {
     await dispatch('waiting/start', `setPassword.${waitType}`, {
       root: true,
     })
-    const resp = await userService.submit(
-      'post',
-      `${userService.endpoint}/signup/pass`,
-      data
-    )
+    const resp = await userService.setPassword(data)
     if (resp.success) {
       notifySuccess({ text: resp.message })
       return true
