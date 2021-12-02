@@ -73,7 +73,7 @@
           </div>
           <form
             v-if="loggedIn && isDisplay"
-            class="p-event__article__bet__form"
+            class="p-event__article__bet__form p-event__article__bet__form_bet"
           >
             <div class="p-event__article__bet__form__button__outer">
               <button
@@ -111,7 +111,10 @@
               </button>
             </div>
           </form>
-          <form v-else-if="!loggedIn" class="p-event__article__bet__form">
+          <form
+            v-else-if="!loggedIn"
+            class="p-event__article__bet__form p-event__article__bet__form_bet"
+          >
             <div class="p-event__article__bet__form__button__outer">
               <button
                 class="p-event__article__bet__form__button -betA"
