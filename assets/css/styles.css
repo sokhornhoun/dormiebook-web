@@ -1209,8 +1209,8 @@ iframe {
 .icon-pw {
   cursor: pointer;
   display: block;
-  top: 33%;
-  right: 7%;
+  top: 33.5%;
+  right: 8%;
   margin-right: 11px;
   font-size: 23px;
   position: absolute;
@@ -1218,8 +1218,8 @@ iframe {
 .icon-pw-error {
   cursor: pointer;
   display: block;
-  top: 31%;
-  right: 7%;
+  top: 31.5%;
+  right: 8%;
   margin-right: 11px;
   font-size: 23px;
   position: absolute;
@@ -1227,8 +1227,8 @@ iframe {
 .icon-pw-confirm {
   cursor: pointer;
   display: block;
-  top: 51%;
-  right: 7%;
+  top: 51.5%;
+  right: 8%;
   margin-right: 11px;
   font-size: 23px;
   position: absolute;
@@ -1236,8 +1236,8 @@ iframe {
 .icon-pw-confirm-error {
   cursor: pointer;
   display: block;
-  top: 54%;
-  right: 7%;
+  top: 54.5%;
+  right: 8%;
   margin-right: 11px;
   font-size: 23px;
   position: absolute;
@@ -4444,8 +4444,8 @@ iframe {
   .icon-password {
     cursor: pointer;
     display: block;
-    top: 38%;
-    right: 7%;
+    top: 37.5%;
+    right: 6%;
     margin-right: 11px;
     font-size: 23px;
     position: absolute;
@@ -4471,8 +4471,8 @@ iframe {
   .icon-pw-confirm {
     cursor: pointer;
     display: block;
-    top: 45%;
-    right: 7%;
+    top: 44.5%;
+    right: 6%;
     margin-right: 11px;
     font-size: 23px;
     position: absolute;
@@ -4480,8 +4480,8 @@ iframe {
   .icon-pw {
     cursor: pointer;
     display: block;
-    top: 24%;
-    right: 7%;
+    top: 24.5%;
+    right: 6%;
     margin-right: 11px;
     font-size: 23px;
     position: absolute;
@@ -4490,7 +4490,7 @@ iframe {
     cursor: pointer;
     display: block;
     top: 22%;
-    right: 7%;
+    right: 6%;
     margin-right: 11px;
     font-size: 23px;
     position: absolute;
@@ -4498,8 +4498,8 @@ iframe {
   .icon-pw-confirm-error {
     cursor: pointer;
     display: block;
-    top: 50%;
-    right: 7%;
+    top: 49%;
+    right: 6%;
     margin-right: 11px;
     font-size: 23px;
     position: absolute;
