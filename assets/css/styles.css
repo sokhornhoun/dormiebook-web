@@ -4272,6 +4272,7 @@ iframe {
   }
   .p-pointHistory__point {
     margin-left: 26px;
+    width: 50%;
   }
   .p-pointHistory__item .title {
     margin-left: 2px;
@@ -4290,6 +4291,9 @@ iframe {
     width: 28%;
     margin-left: 5px;
     margin-top: 14px;
+  }
+  .p-pointHistory__item .won-point {
+    width: 50%;
   }
   .p-top__hero__text {
     display: -webkit-box;
