@@ -4392,7 +4392,7 @@ iframe {
   .p-top__news {
     -webkit-box-ordinal-group: 4;
         -ms-flex-order: 3;
-            order: 3;
+            order: 0;
   }
   .p-top__news__list {
     height: 280px;
@@ -4401,6 +4401,9 @@ iframe {
   }
   .p-top__signup {
     margin-top: 32px;
+  }
+  .p-top__signup .p-top__signup__button {
+    flex-direction: inherit;
   }
   .p-top__signup__button {
     font-size: 16px;
