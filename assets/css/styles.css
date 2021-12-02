@@ -1175,6 +1175,18 @@ iframe {
   width: 87%;
   position: absolute;
 }
+.c-form-login .c-form-input {
+  padding-right: 40px;
+}
+.signup_password .c-form-input {
+  padding-right: 40px;
+}
+.p-memberEdit-profile .c-form-input {
+  padding-right: 40px;
+}
+.reset_password .c-form-input {
+  padding-right: 40px;
+}
 .reset_password .c-form__title-smg{
   width: 87%;
   position: absolute;
