@@ -4502,7 +4502,7 @@ iframe {
   .icon-pw-confirm-error {
     cursor: pointer;
     display: block;
-    top: 49%;
+    top: 48.5%;
     right: 6%;
     margin-right: 11px;
     font-size: 23px;
@@ -4511,8 +4511,8 @@ iframe {
   .icon-confirm {
     cursor: pointer;
     display: block;
-    top: 52%;
-    right: 7%;
+    top: 51%;
+    right: 5%;
     margin-right: 11px;
     font-size: 23px;
     position: absolute;
@@ -4521,15 +4521,15 @@ iframe {
     cursor: pointer;
     display: block;
     top: 28%;
-    right: 9%;
+    right: 7%;
     font-size: 23px;
     position: absolute;
   }
   .icon-confirm-error {
     cursor: pointer;
     display: block;
-    top: 57%;
-    right: 7%;
+    top: 56%;
+    right: 5%;
     margin-right: 11px;
     font-size: 23px;
     position: absolute;
@@ -4537,8 +4537,8 @@ iframe {
   .icon-p-reset {
     cursor: pointer;
     display: block;
-    top: 26%;
-    right: 9%;
+    top: 25.5%;
+    right: 7%;
     font-size: 23px;
     position: absolute;
   }
