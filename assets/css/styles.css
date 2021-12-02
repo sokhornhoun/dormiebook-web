@@ -3221,6 +3221,9 @@ iframe {
     -webkit-transition: .3s opacity;
     transition: .3s opacity;
   }
+  .p-event__article__bet__form_bet {
+    width: 90%;
+  }
   .p-event__article__bet__form__button:hover {
     opacity: .7;
   }
