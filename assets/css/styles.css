@@ -1202,7 +1202,7 @@ iframe {
   display: flex;
   margin-right: 11px;
   font-size: 23px;
-  margin-top: -45px;
+  margin-top: -49px;
   position: absolute;
   right: 14%;
 }
@@ -4181,14 +4181,14 @@ iframe {
     margin-right: 11px;
     font-size: 23px;
     justify-content: flex-end;
-    margin-top: -42px;
+    margin-top: -40px;
   }
   .icon-pw-profile-error {
     cursor: pointer;
     display: flex;
     margin-right: 11px;
     font-size: 23px;
-    margin-top: -43px;
+    margin-top: -40px;
     position: absolute;
     right: 6%;
   }
