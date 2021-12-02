@@ -2565,6 +2565,9 @@ iframe {
     font-size: 16px;
     font-size: 1.6rem;
   }
+  .p-event__item {
+    width: 6%;
+  }
   .is-sp {
     display: none !important;
   }
@@ -3561,6 +3564,11 @@ iframe {
   }
   .is-pc {
     display: none !important;
+  }
+  .p-event__item {
+    width: 6%;
+    max-width: 300px;
+    margin-top: 16px;
   }
   .main-mobile {
     padding-bottom: 81%;
