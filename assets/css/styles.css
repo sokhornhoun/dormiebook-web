@@ -2577,6 +2577,9 @@ iframe {
     font-size: 16px;
     font-size: 1.6rem;
   }
+  .p-event__item {
+    width: 6%;
+  }
   .is-sp {
     display: none !important;
   }
@@ -3574,6 +3577,10 @@ iframe {
   .is-pc {
     display: none !important;
   }
+  .p-event__item {
+    max-width: 300px;
+    margin-top: 16px;
+  }
   .main-mobile {
     padding-bottom: 81%;
   }
@@ -4434,7 +4441,7 @@ iframe {
     margin-left: 0 !important;
   }
   .p-top__event__list1 .slick-list {
-    padding: 0 50px !important;
+    padding: 0 9px !important;
   }
   .book-itemA {
     width: 212px;
