@@ -2,10 +2,30 @@
   <main class="l-main main-mobile">
     <section class="p-page">
       <div class="c-pageTitle">
-        <h1 class="c-pageTitle__heading">メールアドレスの変更</h1>
+        <h1 class="c-pageTitle__heading">メールアドレス変更</h1>
       </div>
       <div class="c-pageContents l-container--middle change-email">
-        <h1 style="text-align: center">メールアドレスを変更しますか。</h1>
+        <h1
+          v-if="showButton"
+          style="text-align: center"
+          class="text-confirm-email"
+        >
+          メールアドレスを変更しますか。
+        </h1>
+        <h1
+          v-if="!changeFail && changeSuccess"
+          style="text-align: center"
+          class="text-confirm-email"
+        >
+          {{ textSuccess }}
+        </h1>
+        <h1
+          v-if="changeFail"
+          style="text-align: center"
+          class="text-confirm-email"
+        >
+          {{ textFail }}
+        </h1>
         <div class="c-form__submit__outer">
           <b-button
             v-if="showButton"
@@ -33,14 +53,26 @@ import { Component, Vue } from 'nuxt-property-decorator'
 export default class ChangeEmail extends Vue {
   token: any = null
   showButton: any = true
+  changeSuccess: any = false
+  changeFail: any = false
+  textSuccess: any = '正常にメールアドレスが変更されました。 '
+  textFail: any = '認証URLが有効期限切れです。再度ご確認ください。'
 
-  onConfirm() {
+  async onConfirm() {
     const query = this.$route.query
     this.token = query.token
-    this.$store.dispatch('profile/confirmEmail', {
+    const resp = await this.$store.dispatch('profile/confirmEmail', {
       data: { token: this.token },
     })
-    this.showButton = false
+    if (resp) {
+      this.showButton = false
+      this.changeSuccess = true
+    }
+    if (!resp) {
+      this.changeSuccess = false
+      this.showButton = false
+      this.changeFail = true
+    }
   }
 
   back() {
@@ -66,5 +98,4 @@ export default class ChangeEmail extends Vue {
     width: 89.2%;
   }
 }
-
 </style>
