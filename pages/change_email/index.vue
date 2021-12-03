@@ -2,7 +2,7 @@
   <main class="l-main main-mobile">
     <section class="p-page">
       <div class="c-pageTitle">
-        <h1 class="c-pageTitle__heading">メールアドレスの変更</h1>
+        <h1 class="c-pageTitle__heading">メールアドレス変更</h1>
       </div>
       <div class="c-pageContents l-container--middle change-email">
         <h1
