@@ -4597,6 +4597,9 @@ iframe {
   input {
     font-size: 1.2rem !important;
   }
+  .text-confirm-email {
+    font-size: 18px;
+  }
 }
 
 /*# sourceMappingURL=maps/styles.css.map */

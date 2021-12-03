@@ -83,11 +83,11 @@ const confirmEmail = async ({ dispatch }: any, payload: any) => {
     await dispatch('waiting/start', `create.${waitType}`, {
       root: true,
     })
-    const resp = await profileService.confirmEmail(data.id, data)
-    if (resp.success) {
-      notifySuccess({ text: resp.message })
+    const { success, message } = await profileService.confirmEmail(data.id, data)
+    if (success) {
+      notifySuccess({ text: message })
     }
-    return true
+    return data
   } catch (e) {
     notifyException(e)
   } finally {
