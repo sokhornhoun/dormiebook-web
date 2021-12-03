@@ -122,6 +122,12 @@ export default class BetHistory extends Vue {
   }
 
   async betSearch() {
+    this.fromDate = new Date(
+      this.$moment(this.fromDate).format('YYYY-MM-DD')
+    ).toISOString()
+    this.toDate = new Date(
+      this.$moment(this.toDate).format('YYYY-MM-DD')
+    ).toISOString()
     await this.$store.dispatch('bet/all', {
       fn: (proxy: any) => {
         proxy.setParameters({
