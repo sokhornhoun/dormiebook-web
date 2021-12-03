@@ -3578,7 +3578,7 @@ iframe {
     display: none !important;
   }
   .p-event__item {
-    max-width: 300px;
+    max-width: 100%;
     margin-top: 16px;
   }
   .main-mobile {
@@ -4134,6 +4134,7 @@ iframe {
   }
   .p-event__link {
     z-index: 1;
+    margin-left: 0;
   }
   .p-event__link img {
     max-height: 170px;
@@ -4452,11 +4453,10 @@ iframe {
   }
   .img-itemA {
     position: relative;
-    width: 303px;
     height: 163px;
     background-repeat: no-repeat;
     background-size: cover;
-    clip-path: polygon(0 0, 70% 0, 0% 157%, 0 109%);
+    clip-path: polygon(0 0, 70% 0, 0% 236%, 0 109%);
     z-index: -1;
   }
   .img-itemB {
