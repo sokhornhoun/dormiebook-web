@@ -277,3 +277,23 @@ export default {
   },
 }
 </script>
+<style>
+@media (min-width: 576px) and (max-width: 767px) {
+  .img-itemA {
+    position: relative;
+    height: 163px;
+    clip-path: polygon(0 0, 100% 0, 26% 202%, 0 109%);
+    z-index: -1;
+    width: 349px;
+  }
+  .img-itemB {
+    position: relative;
+    width: 589px;
+    height: 163px;
+    clip-path: polygon(69% 100%, 69% 0, 0% 0%, 0 100%);
+    margin-top: -163px;
+    margin-left: -201px;
+    z-index: -3;
+  }
+}
+</style>
