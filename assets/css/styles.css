@@ -4278,7 +4278,7 @@ iframe {
         flex-wrap: wrap;
   }
   .p-pointHistory__label__outer {
-    width: 100%;
+    width: 50%;
     margin-bottom: 10px;
   }
   .p-pointHistory__label {
@@ -4294,8 +4294,8 @@ iframe {
     width: 115px;
   }
   .p-pointHistory__point {
-    margin-left: 26px;
-    width: 50%;
+    margin-left: 40px;
+    width: 25%;
   }
   .p-pointHistory__item .title {
     margin-left: 2px;
