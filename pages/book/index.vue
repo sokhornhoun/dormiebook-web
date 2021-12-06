@@ -12,10 +12,10 @@
           ></i
           >新着イベント
         </h2>
-        <common-simple-slick-open
+        <common-simple-slick
+          id="book-newest"
           :key="`${slickKey}-${newest.length}`"
           class="p-event__list"
-          :slick-setting="slickSetting"
         >
           <article
             v-for="(event, index) in newest"
@@ -53,7 +53,7 @@
               </div>
             </nuxt-link>
           </article>
-        </common-simple-slick-open>
+        </common-simple-slick>
       </section>
       <section v-if="nearestDeadline.length > 0" class="p-event__section">
         <h2 class="p-event__section__heading">
@@ -63,9 +63,9 @@
           ></i
           >締め切りが近いイベント
         </h2>
-        <common-simple-slick-result
+        <common-simple-slick
+          id="book-nearestDeadline"
           :key="`${slickKey}-${nearestDeadline.length}`"
-          :slick-setting="slickSetting"
           class="p-event__list"
         >
           <article
@@ -104,7 +104,7 @@
               </div>
             </nuxt-link>
           </article>
-        </common-simple-slick-result>
+        </common-simple-slick>
       </section>
       <section v-if="bets.length > 0" class="p-event__section">
         <h2 class="p-event__section__heading">
@@ -115,8 +115,8 @@
           >ベット数の多いイベント
         </h2>
         <common-simple-slick
+          id="book-bets"
           :key="`${slickKey}-${bets.length}`"
-          :slick-setting="slickSetting"
           class="p-event__list"
         >
           <article
@@ -162,13 +162,11 @@
 </template>
 
 <script>
-import * as $ from '@/assets/js/libraries'
 export default {
   name: 'Event',
   data() {
     return {
       slickKey: 0,
-      slickSetting: 'unslick',
     }
   },
   fetch(ctx) {
@@ -210,10 +208,6 @@ export default {
     betsPagination() {
       return this.$store.getters['book/betsPagination']
     },
-  },
-  mounted() {
-    this.slickRe()
-    window.addEventListener('orientationchange', this.handleOrientationChange)
   },
   methods: {
     showBookDetail() {
@@ -260,19 +254,6 @@ export default {
           statusJapan = '投票受付中'
       }
       return statusJapan
-    },
-    handleOrientationChange() {
-      const orientation = window.screen.orientation.type
-      if (orientation === 'portrait-primary') {
-        this.slickKey += 1
-        this.slickSetting = 'unslick'
-      } else if (orientation === 'landscape-primary') {
-        this.slickKey -= 1
-        this.slickSetting = 'slick'
-      }
-    },
-    slickRe() {
-      $('.p-event__list').slick('refresh')
     },
   },
 }
