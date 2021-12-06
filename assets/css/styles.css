@@ -1201,6 +1201,9 @@ iframe {
   width: 87%;
   position: absolute;
 }
+.p-memberEdit__basic-error {
+  padding-bottom: 25px;
+}
 .icon-pw-profile {
   cursor: pointer;
   display: flex;
@@ -1214,9 +1217,8 @@ iframe {
   display: flex;
   margin-right: 11px;
   font-size: 23px;
+  justify-content: flex-end;
   margin-top: -49px;
-  position: absolute;
-  right: 14%;
 }
 .icon-pw {
   cursor: pointer;
