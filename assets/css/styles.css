@@ -2167,7 +2167,14 @@ iframe {
       -ms-flex-align: center;
           align-items: center;
 }
-
+.p-news__article__top {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: block;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
 .p-news__article__date {
   display: -webkit-box;
   display: -ms-flexbox;
