@@ -1,5 +1,5 @@
 <template>
-  <section class="p-page main-mobile">
+  <section class="p-page">
     <div class="c-pageTitle">
       <h1 class="c-pageTitle__heading">運営会社概要</h1>
     </div>
