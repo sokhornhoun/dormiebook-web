@@ -4620,9 +4620,12 @@ iframe {
     display: block;
   }
 }
-@media (min-width: 576px) and (max-width: 767px) {
+@media (min-width: 576px) and (max-width: 768px) {
   .main-mobile {
     padding-bottom: 90%
+  }
+  .p-memberEdit__form__title {
+    width: 50%;
   }
 }
 
