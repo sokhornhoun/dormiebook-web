@@ -896,7 +896,7 @@ iframe {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  min-height: 100vh;
+  min-height: 100%;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-box-direction: normal;
@@ -2136,6 +2136,7 @@ iframe {
   display: flow-root;
   padding: 0 0 10px;
   margin-top: 15px;
+  margin-bottom: 10px;
 }
 .p-news__article__tags {
   float: left;
@@ -2166,7 +2167,14 @@ iframe {
       -ms-flex-align: center;
           align-items: center;
 }
-
+.p-news__article__top {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: block;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
 .p-news__article__date {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -3338,11 +3346,14 @@ iframe {
     line-height: 1.4;
   }
   .p-news__article__info {
-    margin-bottom: 16px;
+    margin-bottom: 6px;
     padding: 12px 0;
+    align-items: start;
   }
   .p-news__article__date {
-    margin-right: 16px;
+    margin-right: 65px;
+    width: 100%;
+    margin-top: 17px;
   }
   .p-news__article__date::before {
     font-size: 20px;
@@ -3582,6 +3593,9 @@ iframe {
   .p-event__item {
     max-width: 100%;
     margin-top: 16px;
+  }
+  .main-mobile {
+    padding-bottom: 81%;
   }
   .l-main::before {
     -webkit-transform: translate(-42%, 150%) rotate(90deg);
@@ -4171,7 +4185,7 @@ iframe {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
-    width: 80%;
+    width: 90%;
     margin-bottom: 12px;
     font-size: 16px;
     font-size: 1.6rem;
@@ -4230,6 +4244,7 @@ iframe {
   }
   .p-news__article__date {
     margin-right: 14px;
+    width: 100%;
   }
   .p-news__article__date {
     font-size: 13px;
@@ -4277,7 +4292,7 @@ iframe {
         flex-wrap: wrap;
   }
   .p-pointHistory__label__outer {
-    width: 50%;
+    width: 100%;
     margin-bottom: 10px;
   }
   .p-pointHistory__label {
@@ -4306,16 +4321,17 @@ iframe {
     -webkit-box-orient: vertical;
   }
   .p-pointHistory__item .bet-amount {
-    width: 50%;
-    margin-left: 30px;
+    width: 25%;
+    margin-left: 0px;
+    margin-top: 5px;
   }
   .p-pointHistory__item .result {
-    width: 28%;
+    width: 30%;
     margin-left: 5px;
-    margin-top: 14px;
+    margin-top: 5px;
   }
   .p-pointHistory__item .won-point {
-    width: 50%;
+    width: 20%;
   }
   .p-top__hero__text {
     display: -webkit-box;
@@ -4598,6 +4614,17 @@ iframe {
   }
   .text-confirm-email {
     font-size: 16px;
+  }
+  .p-news__article__info {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 576px) and (max-width: 768px) {
+  .p-memberEdit__form__title {
+    width: 50%;
+  }
+  .p-pointHistory__label__outer {
+    width: 45%;
   }
 }
 
