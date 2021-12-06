@@ -212,7 +212,6 @@ export default Vue.extend({
   text-decoration: none;
 }
 .l-header__nav__item a:hover {
-  color: #ff3636;
   text-decoration: none;
 }
 </style>

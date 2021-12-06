@@ -4172,7 +4172,7 @@ iframe {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
-    width: 100%;
+    width: 80%;
     margin-bottom: 12px;
     font-size: 16px;
     font-size: 1.6rem;
@@ -4201,14 +4201,14 @@ iframe {
     margin-right: 11px;
     font-size: 23px;
     justify-content: flex-end;
-    margin-top: -40px;
+    margin-top: -36px;
   }
   .icon-pw-profile-error {
     cursor: pointer;
     display: flex;
-    margin-right: 11px;
+    margin-right: 9px;
     font-size: 23px;
-    margin-top: -40px;
+    margin-top: -36px;
     position: absolute;
     right: 6%;
   }
@@ -4278,7 +4278,7 @@ iframe {
         flex-wrap: wrap;
   }
   .p-pointHistory__label__outer {
-    width: 100%;
+    width: 50%;
     margin-bottom: 10px;
   }
   .p-pointHistory__label {
@@ -4294,8 +4294,8 @@ iframe {
     width: 115px;
   }
   .p-pointHistory__point {
-    margin-left: 26px;
-    width: 50%;
+    margin-left: 40px;
+    width: 25%;
   }
   .p-pointHistory__item .title {
     margin-left: 2px;
@@ -4473,7 +4473,7 @@ iframe {
   .icon-password {
     cursor: pointer;
     display: block;
-    top: 37%;
+    top: 36.8%;
     right: 5%;
     margin-right: 11px;
     font-size: 23px;
@@ -4482,7 +4482,7 @@ iframe {
   .icon-password-login {
     cursor: pointer;
     display: block;
-    top: 33%;
+    top: 32.5%;
     right: 5%;
     margin-right: 11px;
     font-size: 23px;
