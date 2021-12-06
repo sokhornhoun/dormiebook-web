@@ -4311,6 +4311,7 @@ iframe {
   }
   .p-pointHistory__item .bet-amount {
     width: 25%;
+    margin-left: 0px;
     margin-top: 5px;
   }
   .p-pointHistory__item .result {
