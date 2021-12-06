@@ -220,6 +220,7 @@ export default {
         json: this.bet,
       })
       this.animateProcessItem()
+      this.bet.betPoint = ''
     },
     animateProcessItem() {
       const betAcnt = 0
