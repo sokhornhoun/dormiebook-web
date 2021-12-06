@@ -31,9 +31,8 @@
         </div>
         <div class="p-top__event__list1 p-top__event__list">
           <section v-if="getBooks.length > 0" class="p-event__section">
-            <common-simple-slick-open
-              :key="'slickKey' + slickKey"
-              :slick-setting="slickSetting"
+            <common-simple-slick
+              :key="`${slickKey}-${getBooks.length}`"
             >
               <article
                 v-for="(event, index) in getBooks"
@@ -74,7 +73,7 @@
                   </div>
                 </nuxt-link>
               </article>
-            </common-simple-slick-open>
+            </common-simple-slick>
           </section>
         </div>
       </section>
@@ -127,10 +126,6 @@ export default {
   data() {
     return {
       slickKey: 0,
-      slickSetting: {
-        slidesToShow: 1,
-        slidesToScroll: 1
-      },
     }
   },
   async fetch(ctx) {
@@ -164,7 +159,6 @@ export default {
     $('[data-js="hero-highlight"]').addClass('is-highlight')
     $('.p-top__hero').addClass('is-active')
     $('.p-top__hero__slider__picture').addClass('is-active')
-    window.addEventListener('orientationchange', this.handleOrientationChange)
   },
   methods: {
     showItem(id) {
@@ -209,14 +203,6 @@ export default {
           statusJapan = '投票受付中'
       }
       return statusJapan
-    },
-    handleOrientationChange() {
-      const orientation = window.screen.orientation.type
-      if (orientation === 'portrait-primary') {
-        this.slickKey += 1
-      } else if (orientation === 'landscape-primary') {
-        this.slickKey -= 1
-      }
     },
   },
 }
