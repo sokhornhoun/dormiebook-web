@@ -127,7 +127,10 @@ export default {
   data() {
     return {
       slickKey: 0,
-      slickSetting: 'unslick',
+      slickSetting: {
+        slidesToShow: 1,
+        slidesToScroll: 1
+      },
     }
   },
   async fetch(ctx) {
@@ -211,10 +214,8 @@ export default {
       const orientation = window.screen.orientation.type
       if (orientation === 'portrait-primary') {
         this.slickKey += 1
-        this.slickSetting = 'unslick'
       } else if (orientation === 'landscape-primary') {
         this.slickKey -= 1
-        this.slickSetting = 'slick'
       }
     },
   },

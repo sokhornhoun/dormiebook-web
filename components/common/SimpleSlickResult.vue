@@ -10,7 +10,7 @@ export default {
   name: 'SimpleSlickResult',
   props: {
     slickSetting: {
-      type: String,
+      type: Object | String,
       default: 'unslick',
     },
   },
@@ -31,7 +31,6 @@ export default {
           variableWidth: true,
           responsive: [
             {
-              breakpoint: 768,
               settings: this.slickSetting,
             },
           ],

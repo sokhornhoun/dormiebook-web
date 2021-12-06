@@ -162,13 +162,15 @@
 </template>
 
 <script>
-import * as $ from '@/assets/js/libraries'
 export default {
   name: 'Event',
   data() {
     return {
       slickKey: 0,
-      slickSetting: 'unslick',
+      slickSetting: {
+        slidesToShow: 1,
+        slidesToScroll: 1
+      },
     }
   },
   fetch(ctx) {
@@ -212,7 +214,6 @@ export default {
     },
   },
   mounted() {
-    this.slickRe()
     window.addEventListener('orientationchange', this.handleOrientationChange)
   },
   methods: {
@@ -265,14 +266,9 @@ export default {
       const orientation = window.screen.orientation.type
       if (orientation === 'portrait-primary') {
         this.slickKey += 1
-        this.slickSetting = 'unslick'
       } else if (orientation === 'landscape-primary') {
         this.slickKey -= 1
-        this.slickSetting = 'slick'
       }
-    },
-    slickRe() {
-      $('.p-event__list').slick('refresh')
     },
   },
 }
