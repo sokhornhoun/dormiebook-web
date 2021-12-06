@@ -2162,7 +2162,6 @@ iframe {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  flex-wrap: wrap;
   border-bottom: 1px dotted #ccc;
   -webkit-box-align: center;
       -ms-flex-align: center;
@@ -4615,6 +4614,9 @@ iframe {
   }
   .text-confirm-email {
     font-size: 16px;
+  }
+  .p-news__article__info {
+    flex-wrap: wrap;
   }
 }
 @media (min-width: 576px) and (max-width: 768px) {
