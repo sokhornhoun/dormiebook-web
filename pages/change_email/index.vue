@@ -6,36 +6,19 @@
       </div>
       <div class="c-pageContents l-container--middle change-email">
         <h1
-          v-if="showButton"
+          v-if="changeSuccess"
           style="text-align: center"
           class="text-confirm-email"
         >
-          メールアドレスを変更しますか。
-        </h1>
-        <h1
-          v-if="!changeFail && changeSuccess"
-          style="text-align: center"
-          class="text-confirm-email"
-        >
-          {{ textSuccess }}
+          正常にメールアドレスが変更されました。
         </h1>
         <h1
           v-if="changeFail"
           style="text-align: center"
           class="text-confirm-email"
         >
-          {{ textFail }}
+          認証URLが有効期限切れです。再度ご確認ください。
         </h1>
-        <div class="c-form__submit__outer">
-          <b-button
-            v-if="showButton"
-            class="c-form__submit c-button"
-            type="submit"
-            @click="onConfirm"
-          >
-            {{ $t('common.send') }}
-          </b-button>
-        </div>
         <div class="c-form__return">
           <a class="c-form__return__link" href="../">{{
             $t('common.backTop')
@@ -48,35 +31,24 @@
 
 <script lang="ts">
 import { Component, Vue } from 'nuxt-property-decorator'
+import { Context } from '~/node_modules/@nuxt/types'
 
 @Component
 export default class ChangeEmail extends Vue {
   token: any = null
-  showButton: any = true
   changeSuccess: any = false
   changeFail: any = false
-  textSuccess: any = '正常にメールアドレスが変更されました。 '
-  textFail: any = '認証URLが有効期限切れです。再度ご確認ください。'
-
-  async onConfirm() {
-    const query = this.$route.query
-    this.token = query.token
-    const resp = await this.$store.dispatch('profile/confirmEmail', {
-      data: { token: this.token },
+  async asyncData(ctx: Context) {
+    const { token } = ctx.route.query
+    const resp = await ctx.store.dispatch('profile/confirmEmail', {
+      data: { token },
     })
     if (resp) {
-      this.showButton = false
-      this.changeSuccess = true
+      return { changeSuccess: true }
     }
     if (!resp) {
-      this.changeSuccess = false
-      this.showButton = false
-      this.changeFail = true
+      return { changeFail: true }
     }
-  }
-
-  back() {
-    this.$router.push(this.localePath({ name: 'index' }))
   }
 }
 </script>
