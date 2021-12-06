@@ -5,15 +5,15 @@
     </div>
     <div class="c-pageContents l-container--middle">
       <article class="p-news__article">
-        <div class="p-news__article__top">
-          <time class="p-news__article__date" datetime="2021-01-01">
-            {{ detail.postedAt | simpleDateFormat('YYYY/MM/DD HH:mm') }}</time
-          >
-          <h2 class="p-news__article__title">
-            {{ detail.title }}
-          </h2>
-        </div>
+        <h2 class="p-news__article__title">
+          {{ detail.title }}
+        </h2>
         <div class="p-news__article__info">
+          <div>
+            <time class="p-news__article__date" datetime="2021-01-01">
+              {{ detail.postedAt | simpleDateFormat('YYYY/MM/DD HH:mm') }}</time
+            >
+          </div>
           <div class="p-news_tags">
             <div
               v-for="tags in detail.tags"

@@ -2137,6 +2137,7 @@ iframe {
   padding: 0 0 10px;
   margin-top: 15px;
   margin-bottom: 10px;
+  width: 80%;
 }
 .p-news__article__tags {
   float: left;
@@ -3348,10 +3349,12 @@ iframe {
   .p-news__article__info {
     margin-bottom: 6px;
     padding: 12px 0;
+    align-items: start;
   }
   .p-news__article__date {
     margin-right: 16px;
-    width: 25%
+    width: 100%;
+    margin-top: 17px;
   }
   .p-news__article__date::before {
     font-size: 20px;
