@@ -185,7 +185,7 @@ export default {
     })
     ctx.store.dispatch('book/bets', {
       fn: (proxy) => {
-        proxy.setParameters({ page: 1, limit: 30 })
+        proxy.setParameters({ page: 1, limit: 10 })
       },
     })
   },
