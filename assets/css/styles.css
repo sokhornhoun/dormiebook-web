@@ -4292,7 +4292,7 @@ iframe {
         flex-wrap: wrap;
   }
   .p-pointHistory__label__outer {
-    width: 50%;
+    width: 100%;
     margin-bottom: 10px;
   }
   .p-pointHistory__label {
@@ -4620,11 +4620,11 @@ iframe {
   }
 }
 @media (min-width: 576px) and (max-width: 768px) {
-  .main-mobile {
-    padding-bottom: 90%
-  }
   .p-memberEdit__form__title {
     width: 50%;
+  }
+  .p-pointHistory__label__outer {
+    width: 45%;
   }
 }
 
