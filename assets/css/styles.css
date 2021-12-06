@@ -1941,10 +1941,10 @@ iframe {
   transition: 2.2s width cubic-bezier(0.91, 0.64, 0.59, 1.33);
 }
 .custom-progress::before {
-  border-radius: 8px 0 0 8px;
+  border-radius: 8px 0 0 8px !important;
 }
 .custom-progress-betB::before {
-  border-radius: 0 8px 8px 0px;
+  border-radius: 0 8px 8px 0 !important;
 }
 .custom-progress-two::before {
   border-radius: 8px 8px 8px 8px;
