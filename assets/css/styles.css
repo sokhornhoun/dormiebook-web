@@ -3344,7 +3344,7 @@ iframe {
   }
   .p-news__article__date {
     margin-right: 16px;
-    width: 50%
+    width: 25%
   }
   .p-news__article__date::before {
     font-size: 20px;
