@@ -2134,6 +2134,7 @@ iframe {
   display: flow-root;
   padding: 0 0 10px;
   margin-top: 15px;
+  margin-bottom: 10px;
 }
 .p-news__article__tags {
   float: left;
@@ -3336,11 +3337,12 @@ iframe {
     line-height: 1.4;
   }
   .p-news__article__info {
-    margin-bottom: 16px;
+    margin-bottom: 6px;
     padding: 12px 0;
   }
   .p-news__article__date {
     margin-right: 16px;
+    width: 50%
   }
   .p-news__article__date::before {
     font-size: 20px;
@@ -4231,6 +4233,7 @@ iframe {
   }
   .p-news__article__date {
     margin-right: 14px;
+    width: 100%;
   }
   .p-news__article__date {
     font-size: 13px;
@@ -4307,16 +4310,17 @@ iframe {
     -webkit-box-orient: vertical;
   }
   .p-pointHistory__item .bet-amount {
-    width: 50%;
+    width: 25%;
     margin-left: 30px;
+    margin-top: 5px;
   }
   .p-pointHistory__item .result {
-    width: 28%;
+    width: 30%;
     margin-left: 5px;
-    margin-top: 14px;
+    margin-top: 5px;
   }
   .p-pointHistory__item .won-point {
-    width: 50%;
+    width: 20%;
   }
   .p-top__hero__text {
     display: -webkit-box;
@@ -4599,6 +4603,9 @@ iframe {
   }
   .text-confirm-email {
     font-size: 16px;
+  }
+  .p-news__article__info {
+    display: block;
   }
 }
 @media (min-width: 576px) and (max-width: 767px) {
