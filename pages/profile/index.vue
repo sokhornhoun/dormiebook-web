@@ -255,7 +255,6 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
       })
     }
     form.email = this.email
-    console.log('ddd', form)
     this.$store.dispatch('profile/update', { data: form })
     this.itemWallets = []
   }
