@@ -4641,6 +4641,9 @@ iframe {
     width: 20%;
     padding-left: 16px;
   }
+  .p-pointHistory__item .won-point {
+    margin-left: 40px;
+  }
   .p-pointHistory__label__outer {
     width: 40%;
   }
