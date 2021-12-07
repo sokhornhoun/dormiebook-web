@@ -37,6 +37,33 @@ export default {
     bet_his: 'ベット履歴',
   },
   book: {
-    point: 'BETポイント'
+    point: 'BETポイント',
+    state: {
+      draft: '下書き',
+      open: '投票受付中',
+      closed: '投票締め切り',
+      result: '結果発表',
+      canceled: '投票中止',
+    },
+  },
+  history: {
+    transaction: {
+      deposit: '購入',
+      withdrawal: '出金',
+      bet: 'ベット',
+      win_reward: '勝利報酬',
+      bonus: 'ボーナス',
+      refund: '返金',
+    },
+    status: {
+      successfully: '成功',
+      failure: '失敗',
+      processing: '処理中',
+    },
+    result: {
+      win: '当たり',
+      lose: '外れ',
+      discuss: '相談させて',
+    }
   },
 }

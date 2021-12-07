@@ -36,7 +36,7 @@
               {{ p.createdAt | simpleDateFormat('YYYY/MM/DD') }}
             </time>
             <div class="p-pointHistory__label -success">
-              {{ p.book.status | status }}
+              {{ getStatus(p.book.status) }}
             </div>
           </div>
           <a
@@ -69,9 +69,11 @@
 <script lang="ts">
 import { Component, Vue } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
+import mixinBook from '~/mixins/book'
 
 @Component({
   middleware: ['auth'],
+  mixins:[mixinBook],
 })
 export default class BetHistory extends Vue {
   page = 1
@@ -153,11 +155,11 @@ export default class BetHistory extends Vue {
 
   getResult(bet: any) {
     if (bet.betItem === bet.book.winner) {
-      return '当たり'
+      return this.$i18n.t('label.history.result.win')
     } else if (bet.betItem !== bet.book.winner) {
-      return '外れ'
+      return this.$i18n.t('label.history.result.lose')
     } else {
-      return '相談させて'
+      return this.$i18n.t('label.history.result.discuss')
     }
   }
 }

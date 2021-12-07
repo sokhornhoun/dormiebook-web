@@ -161,8 +161,10 @@
 import * as $ from '@/assets/js/libraries'
 import { notifyException } from '~/util'
 import MBTextField from '~/components/MBTextField.vue'
+import mixinBook from '~/mixins/book'
 export default {
   name: 'EventDetail',
+  mixins:[mixinBook],
   components: { MBTextField },
   async asyncData(ctx) {
     const { id } = ctx.params
@@ -268,26 +270,6 @@ export default {
       } else {
         $('.p-event__article__bet__guage').addClass('custom-progress-two')
       }
-    },
-    getStatus(status) {
-      let statusJapan = ''
-      switch (status) {
-        case 'Open':
-          statusJapan = '投票受付中'
-          break
-        case 'Closed':
-          statusJapan = '投票締め切り'
-          break
-        case 'Result':
-          statusJapan = '結果発表'
-          break
-        case 'Canceled':
-          statusJapan = '投票中止'
-          break
-        default:
-          statusJapan = '投票受付中'
-      }
-      return statusJapan
     },
   },
 }
