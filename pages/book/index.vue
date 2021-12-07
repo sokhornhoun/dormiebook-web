@@ -211,13 +211,6 @@ export default  {
       return this.$store.getters['book/betsPagination']
     },
   },
-  methods: {
-    showBookDetail() {
-      this.$router.push(
-        this.localePath({ name: 'book-id', params: { id: 'simple' } })
-      )
-    },
-  },
 }
 </script>
 <style>
