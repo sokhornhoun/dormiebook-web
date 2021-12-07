@@ -241,6 +241,7 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
 
   onUpdate() {
     const form = cloneDeep(this.detail)
+    form.password = null
     if (this.password) {
       form.password = this.password
     }
@@ -254,6 +255,7 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
       })
     }
     form.email = this.email
+    console.log('ddd', form)
     this.$store.dispatch('profile/update', { data: form })
     this.itemWallets = []
   }
