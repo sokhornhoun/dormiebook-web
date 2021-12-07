@@ -4321,7 +4321,8 @@ iframe {
     text-overflow: ellipsis;
     display: -webkit-box;
     -webkit-line-clamp: 1;
-    width: 50%;
+    width: 35%;
+    margin-right: 25px;
     overflow: hidden;
     -webkit-box-orient: vertical;
   }
@@ -4341,7 +4342,7 @@ iframe {
   }
   .p-pointHistory__item .won-point {
     width: 20%;
-    margin-left: 44px;
+    margin-left: 25px;
   }
   .p-top__hero__text {
     display: -webkit-box;
