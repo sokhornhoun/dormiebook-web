@@ -60,5 +60,10 @@ export default {
       failure: 'Failure',
       processing: 'Processing',
     },
+    result: {
+      win: 'Win',
+      lose: 'Lose',
+      discuss: 'Discuss',
+    }
   },
 }

@@ -60,5 +60,10 @@ export default {
       failure: '失敗',
       processing: '処理中',
     },
+    result: {
+      win: '当たり',
+      lose: '外れ',
+      discuss: '相談させて',
+    }
   },
 }
