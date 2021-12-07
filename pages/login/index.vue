@@ -46,7 +46,10 @@
           type="submit"
         >
           <template>
-            <pulse-loader :loading="$waiting.is('authentication.loading')" size="16px"></pulse-loader>
+            <pulse-loader
+              :loading="$waiting.is('authentication.loading')"
+              size="16px"
+            ></pulse-loader>
           </template>
           {{ $t('label.login.login') }}
         </b-button>
@@ -85,6 +88,10 @@ export default class Login extends Vue {
     identifier: '',
     password: '',
     token: '',
+  }
+
+  mounted() {
+    this.$errors.flush()
   }
 
   async authenticate() {
