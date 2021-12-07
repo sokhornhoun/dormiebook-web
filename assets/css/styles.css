@@ -4314,7 +4314,7 @@ iframe {
   }
   .p-pointHistory__point {
     margin-left: 35px;
-    width: 35%;
+    width: 45%;
   }
   .p-pointHistory__item .title {
     margin-left: 5px;
@@ -4330,7 +4330,7 @@ iframe {
     margin-left: 20px;
   }
   .p-pointHistory__item .bet-amount {
-    width: 40%;
+    width: 50%;
     margin-left: 0px;
     margin-top: 5px;
     padding-left: 15px;
@@ -4341,7 +4341,7 @@ iframe {
     margin-top: 5px;
   }
   .p-pointHistory__item .won-point {
-    width: 20%;
+    width: 45%;
     margin-left: 25px;
   }
   .p-top__hero__text {
@@ -4635,33 +4635,35 @@ iframe {
     width: 50%;
   }
   .p-pointHistory__item .title {
-    width: 25%;
+    width: 20%;
+    margin-right: 10px;
+    margin-left: 25px;
   }
   .p-pointHistory__item .bet-amount {
-    width: 20%;
+    width: 25%;
     padding-left: 16px;
   }
   .p-pointHistory__item .won-point {
     margin-left: 40px;
   }
   .p-pointHistory__label__outer {
-    width: 40%;
+    width: 45%;
   }
   .p-pointHistory__item .result {
     width: 12%;
   }
   .p-pointHistory__label.-success {
-    margin-left: 20px;
+    margin-left: 40px;
   }
   .p-pointHistory__date {
     width: 25%;
-    margin-right: 30px;
   }
   .p-pointHistory__point {
-    width: 20%
+    width: 25%;
+    margin-left: 10px;
   }
   .p-pointHistory__purchase {
-    margin-right: 5px ;
+    margin-right: -10px ;
   }
 }
 
