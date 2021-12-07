@@ -11,12 +11,12 @@
           <div class="p-pointHistory__label__outer">
             <div class="p-pointHistory__purchase">
               <div class="p-pointHistory__label -purchase">
-                {{ p.status | pointState }}
+                {{ getTransactionState(p.status) }}
               </div>
             </div>
             <div class="p-pointHistory__status">
               <div class="p-pointHistory__label -success">
-                {{ p.state | transactionState }}
+                {{ getTransactionStatus(p.state) }}
               </div>
             </div>
           </div>
@@ -51,9 +51,11 @@
 <script lang="ts">
 import { Component, Vue } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
+import mixinHistory from '~/mixins/history'
 
 @Component({
   middleware: ['auth'],
+  mixins:[mixinHistory],
 })
 export default class PointHistory extends Vue {
   async fetch(ctx: Context): Promise<void> {

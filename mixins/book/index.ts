@@ -20,25 +20,28 @@ export default {
       }
       return stateClass
     },
-    getStatus(status: string) {
-      let statusJapan = ''
+    getStatus(this: any, status: string) {
+      let statusTranslate: any
       switch (status) {
+        case 'Draft':
+          statusTranslate = this.$i18n.t('label.book.state.draft')
+          break
         case 'Open':
-          statusJapan = '投票受付中'
+          statusTranslate = this.$i18n.t('label.book.state.open')
           break
         case 'Closed':
-          statusJapan = '投票締め切り'
+          statusTranslate = this.$i18n.t('label.book.state.closed')
           break
         case 'Result':
-          statusJapan = '結果発表'
+          statusTranslate = this.$i18n.t('label.book.state.result')
           break
         case 'Canceled':
-          statusJapan = '投票中止'
+          statusTranslate = this.$i18n.t('label.book.state.canceled')
           break
         default:
-          statusJapan = '投票受付中'
+          statusTranslate = this.$i18n.t('label.book.state.draft')
       }
-      return statusJapan
+      return statusTranslate
     }
   }
 }

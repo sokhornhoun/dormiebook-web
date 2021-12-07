@@ -36,7 +36,7 @@
               {{ p.createdAt | simpleDateFormat('YYYY/MM/DD') }}
             </time>
             <div class="p-pointHistory__label -success">
-              {{ p.book.status | status }}
+              {{ getStatus(p.book.status) }}
             </div>
           </div>
           <a
@@ -69,9 +69,11 @@
 <script lang="ts">
 import { Component, Vue } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
+import mixinBook from '~/mixins/book'
 
 @Component({
   middleware: ['auth'],
+  mixins:[mixinBook],
 })
 export default class BetHistory extends Vue {
   page = 1

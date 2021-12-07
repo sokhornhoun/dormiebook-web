@@ -37,6 +37,28 @@ export default {
     bet_his: 'Bet History',
   },
   book: {
-    point: 'Point'
-  }
+    point: 'Point',
+    state: {
+      draft: 'Draft',
+      open: 'Open',
+      closed: 'Closed',
+      result: 'Result',
+      canceled: 'Canceled',
+    },
+  },
+  history: {
+    transaction: {
+      deposit: 'Deposit',
+      withdrawal: 'Withdrawal',
+      bet: 'Bet',
+      win_reward: 'Win Reward',
+      bonus: 'Bonus',
+      refund: 'Refund',
+    },
+    status: {
+      successfully: 'Successfully',
+      failure: 'Failure',
+      processing: 'Processing',
+    },
+  },
 }
