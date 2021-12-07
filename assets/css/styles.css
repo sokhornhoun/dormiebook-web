@@ -4653,7 +4653,7 @@ iframe {
     width: 12%;
   }
   .p-pointHistory__label.-success {
-    margin-left: 0px;
+    margin-left: 40px;
   }
   .p-pointHistory__date {
     width: 25%;
@@ -4663,7 +4663,7 @@ iframe {
     margin-left: 10px;
   }
   .p-pointHistory__purchase {
-    margin-right: 5px ;
+    margin-right: -10px ;
   }
 }
 
