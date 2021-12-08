@@ -45,6 +45,10 @@ export default {
       result: '結果発表',
       canceled: '投票中止',
     },
+    textStatus: {
+      canceled: 'このブックはキャンセルされました。',
+      closed: 'このブックは締め切られました。',
+    },
   },
   history: {
     transaction: {

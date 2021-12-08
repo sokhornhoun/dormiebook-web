@@ -42,6 +42,18 @@ export default {
           statusTranslate = this.$i18n.t('label.book.state.draft')
       }
       return statusTranslate
-    }
-  }
+    },
+    getTextStatus(this: any, statusText: string) {
+      let statusTranslate: any
+      switch (statusText) {
+        case 'Closed':
+          statusTranslate = this.$i18n.t('label.book.textStatus.closed')
+          break
+        case 'Canceled':
+          statusTranslate = this.$i18n.t('label.book.textStatus.canceled')
+          break
+      }
+      return statusTranslate
+    },
+  },
 }
