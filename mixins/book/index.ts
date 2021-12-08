@@ -1,3 +1,4 @@
+import currency from 'currency.js'
 export default {
   methods: {
     getState(status: string) {
@@ -54,6 +55,25 @@ export default {
           break
       }
       return statusTranslate
+    },
+    getTextResult(this: any) {
+      if (!this.$auth.loggedIn) {
+        return ''
+      }
+      const book = this.$store.getters['book/detail']
+      const user = this.$auth.user
+      const participants: any[] = book.participants
+      const usersBet = participants.filter(p => p.userId === user.id)
+      if (usersBet && usersBet.length > 0) {
+        const userBet = usersBet[0]
+        if (userBet.betItem === book.winner) {
+          const usersWin: any[] = book.bookWinners
+          const userWin = usersWin.filter(u => u.userId === user.id)
+          const winner = userWin && userWin.length > 0 ? userWin[0] : null
+          return this.$i18n.t('label.book.textResult.win', { item_name_of_winner: book.winner, won_point: new currency(winner.point, { precision: 3 }).value })
+        }
+      }
+      return this.$i18n.t('label.book.textResult.lost', { item_name_of_winner: book.winner })
     },
   },
 }

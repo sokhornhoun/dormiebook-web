@@ -49,6 +49,10 @@ export default {
       canceled: 'このブックはキャンセルされました。',
       closed: 'このブックは締め切られました。',
     },
+    textResult: {
+      win: '{item_name_of_winner}への予想が当たり、{won_point}ポイントを獲得しました。',
+      lost: '{item_name_of_winner}への予想が正解です。',
+    },
   },
   history: {
     transaction: {

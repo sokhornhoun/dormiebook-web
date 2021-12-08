@@ -74,6 +74,9 @@
           <div v-if="isDisplayText" class="p-event__article_title">
             {{ getTextStatus(detail.status) }}
           </div>
+          <div v-if="isRewardDistributed" class="p-event__article_title">
+            {{ getTextResult(detail.status) }}
+          </div>
           <form
             v-if="loggedIn && isDisplay"
             class="p-event__article__bet__form p-event__article__bet__form_bet"
@@ -197,6 +200,9 @@ export default {
         this.detail.status === 'Closed' || this.detail.status === 'Canceled'
       )
     },
+    isRewardDistributed() {
+      return this.detail.isRewarded
+    }
   },
   mounted() {
     this.animateProcessItem()
