@@ -4628,9 +4628,6 @@ iframe {
     font-size: 16px;
   }
 }
-/********************************************
-		For Tablet Device (Ipad, Galaxy Tab)
-********************************************/
 @media (min-width: 576px) and (max-width: 768px) {
   .p-memberEdit__form__title {
     width: 50%;
@@ -4667,9 +4664,7 @@ iframe {
     margin-right: -10px ;
   }
 }
-/********************************************
-		For X-Small Device (IPhone SE, Galaxy Fold)
-********************************************/
+
 @media (min-width: 200px) and (max-width: 355px) {
   .p-pointHistory__purchase {
     display: flex;
