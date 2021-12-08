@@ -1,3 +1,4 @@
+import currency from 'currency.js'
 export default {
   methods: {
     getState(status: string) {
@@ -69,7 +70,7 @@ export default {
           const usersWin: any[] = book.bookWinners
           const userWin = usersWin.filter(u => u.userId === user.id)
           const winner = userWin && userWin.length > 0 ? userWin[0] : null
-          return this.$i18n.t('label.book.textResult.win', { item_name_of_winner: book.winner, won_point: winner.point })
+          return this.$i18n.t('label.book.textResult.win', { item_name_of_winner: book.winner, won_point: new currency(winner.point, { precision: 3 }).value })
         }
       }
       return this.$i18n.t('label.book.textResult.lost', { item_name_of_winner: book.winner })
