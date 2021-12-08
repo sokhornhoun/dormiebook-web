@@ -4241,6 +4241,7 @@ iframe {
   .p-news__article__info {
     margin-bottom: 12px;
     padding: 10px 0;
+    flex-wrap: wrap;
   }
   .p-news__article__date {
     margin-right: 14px;
@@ -4626,10 +4627,10 @@ iframe {
   .text-confirm-email {
     font-size: 16px;
   }
-  .p-news__article__info {
-    flex-wrap: wrap;
-  }
 }
+/********************************************
+		For Tablet Device (Ipad, Galaxy Tab)
+********************************************/
 @media (min-width: 576px) and (max-width: 768px) {
   .p-memberEdit__form__title {
     width: 50%;
@@ -4664,6 +4665,39 @@ iframe {
   }
   .p-pointHistory__purchase {
     margin-right: -10px ;
+  }
+}
+/********************************************
+		For X-Small Device (IPhone SE, Galaxy Fold)
+********************************************/
+@media (min-width: 200px) and (max-width: 355px) {
+  .p-pointHistory__purchase {
+    display: flex;
+    margin-right: 0px;
+  }
+  .p-pointHistory__label.-success {
+    margin-left: 10px;
+  }
+  .p-pointHistory__date {
+    width: 50%;
+    font-size: 13px;
+  }
+  .p-pointHistory__point {
+    margin-left: 0px;
+    padding-left: 13px;
+    width: 45%;
+    font-size: 13px;
+  }
+  .p-pointHistory__item .title {
+    width: 40%;
+    padding-left: 10px;
+    margin-left: 0px;
+  }
+  .p-pointHistory__item .bet-amount {
+    width: 45%;
+  }
+  .p-pointHistory__item .result {
+    padding-left: 5px;
   }
 }
 
