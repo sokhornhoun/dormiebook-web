@@ -71,6 +71,9 @@
             締切日時
             {{ detail.deadline | simpleDateFormat('YYYY-MM-DD HH:mm') }}
           </div>
+          <div v-if="isDisplayText" class="p-event__article_title">
+            {{ getTextStatus(detail.status) }}
+          </div>
           <form
             v-if="loggedIn && isDisplay"
             class="p-event__article__bet__form p-event__article__bet__form_bet"
@@ -164,8 +167,8 @@ import MBTextField from '~/components/MBTextField.vue'
 import mixinBook from '~/mixins/book'
 export default {
   name: 'EventDetail',
-  mixins:[mixinBook],
   components: { MBTextField },
+  mixins: [mixinBook],
   async asyncData(ctx) {
     const { id } = ctx.params
     await ctx.store.dispatch('book/detail', id)
@@ -188,6 +191,11 @@ export default {
     },
     isDisplay() {
       return this.detail.status === 'Open'
+    },
+    isDisplayText() {
+      return (
+        this.detail.status === 'Closed' || this.detail.status === 'Canceled'
+      )
     },
   },
   mounted() {

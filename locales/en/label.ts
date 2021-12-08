@@ -45,6 +45,10 @@ export default {
       result: 'Result',
       canceled: 'Canceled',
     },
+    textStatus: {
+      canceled: 'This book has been canceled ',
+      closed: 'This book has been closed',
+    },
   },
   history: {
     transaction: {
@@ -64,6 +68,6 @@ export default {
       win: 'Win',
       lose: 'Lose',
       discuss: 'Discuss',
-    }
+    },
   },
 }
