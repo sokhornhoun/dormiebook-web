@@ -107,7 +107,11 @@
                   </select>
                 </div>
               </dd>
-              <dt v-if="$errors.first(['currency', 'wallet.currency'])" class="c-form__title c-form__title-smg" style="color: red">
+              <dt
+                v-if="$errors.first(['currency', 'wallet.currency'])"
+                class="c-form__title c-form__title-smg"
+                style="color: red"
+              >
                 {{ $errors.first(['currency', 'wallet.currency']) }}
               </dt>
             </dl>
@@ -120,9 +124,13 @@
                   type="text"
                   :placeholder="$t('label.profile.address')"
                 />
-              <div v-if="$errors.first(['address', 'wallet.address'])" class="c-form__title c-form__title-smg" style="color: red">
-                {{ $errors.first(['address', 'wallet.address']) }}
-              </div>
+                <div
+                  v-if="$errors.first(['address', 'wallet.address'])"
+                  class="c-form__title c-form__title-smg"
+                  style="color: red"
+                >
+                  {{ $errors.first(['address', 'wallet.address']) }}
+                </div>
                 <button
                   class="p-memberEdit__form__button"
                   type="button"
@@ -187,10 +195,11 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
     id: '',
     wallets: [],
   }
-  password= ''
-  email= ''
-  itemWallets= []
-  show= true
+
+  password = ''
+  email = ''
+  itemWallets = []
+  show = true
 
   wallet = {
     currency: null,
