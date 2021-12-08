@@ -3314,7 +3314,7 @@ iframe {
             align-items: flex-start;
   }
   .p-memberEdit__form__title {
-    width: 45%;
+    width: 40%;
     font-size: 18px;
     font-size: 1.8rem;
     -webkit-box-flex: 0;
@@ -3330,7 +3330,7 @@ iframe {
     margin-right: 8px;
   }
   .p-memberEdit__form__body {
-    width: 55%;
+    width: 60%;
   }
   .p-memberEdit__form__button {
     width: 240px;
@@ -3347,6 +3347,7 @@ iframe {
     font-size: 3.6rem;
     -ms-flex-item-align: center;
         align-self: center;
+    text-align: center;
   }
   .p-news__item {
     padding: 16px 0;
