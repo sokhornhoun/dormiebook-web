@@ -4058,14 +4058,62 @@ iframe {
   .p-event__item + .p-event__item {
     margin-top: 16px;
   }
-  .p-event__item:nth-child(n+4) {
-    display: none;
-  }
   .p-event__postdate {
     padding: 4px 12px;
   }
   .p-event__status__outer {
     padding: 4px 12px;
+  }
+  .p-event__list .slick-prev::before, .p-event__list .slick-next::before {
+    opacity: 1;
+    font-family: "Material Icons";
+  }
+
+  .p-event__list .slick-prev::before {
+    content: '\e5e0';
+  }
+
+  .p-event__list .slick-next::before {
+    content: '\e5e1';
+  }
+  .p-event__list .slick-prev, .p-event__list .slick-next {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    z-index: 2;
+    width: 54px;
+    height: 54px;
+    border: 1px solid #fff;
+    border-radius: 100%;
+    background-color: #ff7765;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+  }
+  .p-event__list .slick-prev::before, .p-event__list .slick-next::before {
+    font-size: 22px;
+    font-size: 2.2rem;
+  }
+  .p-event__list .slick-prev {
+    left: -27px;
+  }
+  .p-event__list .slick-prev::before {
+    width: 14px;
+  }
+  .p-event__list .slick-next {
+    right: -27px;
+  }
+  .p-event__list .slick-next::before {
+    width: 18px;
+  }
+  .p-event__item {
+    width: 315px;
+  }
+  .p-event__item + .p-event__item {
+    margin-left: 24px;
   }
   .p-event__status {
     font-size: 16px;
@@ -4162,7 +4210,7 @@ iframe {
   }
   .p-event__link {
     z-index: 1;
-    margin-left: 0;
+    margin-left: 1px;
   }
   .p-event__link img {
     max-height: 170px;
@@ -4437,9 +4485,6 @@ iframe {
   }
   .p-top__event__item + .p-top__event__item {
     margin-top: 12px;
-  }
-  .p-top__event__item:nth-child(n+4) {
-    display: none;
   }
   .p-top__event__postdate {
     padding: 4px 12px;
