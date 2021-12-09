@@ -55,7 +55,7 @@ export default {
             const usersWin: any[] = book.bookWinners
             const userWin = usersWin.filter(u => u.userId === user.id)
             const winner = userWin && userWin.length > 0 ? userWin[0] : null
-            return this.$i18n.t('label.book.status.win', { item_name_of_winner: book.winner, won_point: new currency(winner.point, { precision: 3 }).value })
+            return this.$i18n.t('label.book.status.win', { item_name_of_winner: this.getNameWinner(book), won_point: new currency(winner.point, { precision: 3 }).value })
           }
         }
       }
@@ -68,10 +68,19 @@ export default {
           statusTranslate = this.$i18n.t('label.book.status.canceled')
           break
         case 'Result':
-          statusTranslate = this.$i18n.t('label.book.status.result', { item_name_of_winner: book.winner })
+          statusTranslate = this.$i18n.t('label.book.status.result', { item_name_of_winner: this.getNameWinner(book) })
           break
       }
       return statusTranslate
     },
+
+    getNameWinner(book: any) {
+      if (book.winner === 'A') {
+        return book.itemAName
+      } else if (book.winner === 'B') {
+        return book.itemBName
+      }
+      return 'None'
+    }
   },
 }
