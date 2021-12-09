@@ -154,7 +154,7 @@ export default {
       return this.$store.getters['news/pagination']
     },
     getBooks() {
-      return this.$store.getters['book/all']
+      return this.$store.getters['book/newest']
     },
   },
   mounted() {
