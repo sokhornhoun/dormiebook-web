@@ -4765,6 +4765,17 @@ iframe {
     width: 35%;
     padding-left: 5px;
   }
+  .c-pager .pagination .page-link {
+    margin-left: 2px !important;
+    width: 31px !important;
+    height: 31px !important;
+  }
+  button {
+    font-size: 1.35rem;
+  }
+  .c-pager .mobile-prev {
+    margin-right: 6px;
+  }
 }
 
 /*# sourceMappingURL=maps/styles.css.map */
