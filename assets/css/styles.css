@@ -4773,8 +4773,23 @@ iframe {
   button {
     font-size: 1.35rem;
   }
+  body {
+    font-size: 1.35rem;
+  }
   .c-pager .mobile-prev {
     margin-right: 6px;
+  }
+  .p-event__link {
+    margin-left: 1px;
+  }
+  .p-event__item {
+    width: 248px;
+  }
+  .p-event__item + .p-event__item {
+    margin-left: 96px;
+  }
+  .img-itemA {
+    width: 240px;
   }
 }
 
