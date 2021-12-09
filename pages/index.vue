@@ -137,7 +137,7 @@ export default {
         proxy.setParameters({ page: 1, limit: 10, postedAt })
       },
     })
-    await ctx.store.dispatch('book/all', {
+    await ctx.store.dispatch('book/newest', {
       fn: (proxy) => {
         proxy.setParameters({ page: 1, limit: 30, now: postedAt })
       },
