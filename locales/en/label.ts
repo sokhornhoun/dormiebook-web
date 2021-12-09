@@ -45,13 +45,11 @@ export default {
       result: 'Result',
       canceled: 'Canceled',
     },
-    textStatus: {
+    status: {
       canceled: 'This book has been canceled ',
       closed: 'This book has been closed',
-    },
-    textResult: {
       win: '{item_name_of_winner} is the winner. You\'ve got {won_point} point at the book. ',
-      lost: '{item_name_of_winner} is the winner.',
+      result: '{item_name_of_winner} is the winner.',
     },
   },
   history: {

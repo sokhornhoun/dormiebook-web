@@ -45,13 +45,11 @@ export default {
       result: '結果発表',
       canceled: '投票中止',
     },
-    textStatus: {
+    status: {
       canceled: 'このブックはキャンセルされました。',
       closed: 'このブックは締め切られました。',
-    },
-    textResult: {
       win: '{item_name_of_winner}への予想が当たり、{won_point}ポイントを獲得しました。',
-      lost: '{item_name_of_winner}への予想が正解です。',
+      result: '{item_name_of_winner}への予想が正解です。',
     },
   },
   history: {

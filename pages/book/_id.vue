@@ -71,11 +71,8 @@
             締切日時
             {{ detail.deadline | simpleDateFormat('YYYY-MM-DD HH:mm') }}
           </div>
-          <div v-if="isDisplayText" class="p-event__article_title">
-            {{ getTextStatus(detail.status) }}
-          </div>
-          <div v-if="isRewardDistributed" class="p-event__article_title">
-            {{ getTextResult(detail.status) }}
+          <div v-if="!isDisplay" class="p-event__article_title">
+            {{ getTextResult(detail) }}
           </div>
           <form
             v-if="loggedIn && isDisplay"
@@ -195,14 +192,6 @@ export default {
     isDisplay() {
       return this.detail.status === 'Open'
     },
-    isDisplayText() {
-      return (
-        this.detail.status === 'Closed' || this.detail.status === 'Canceled'
-      )
-    },
-    isRewardDistributed() {
-      return this.detail.isRewarded
-    }
   },
   mounted() {
     this.animateProcessItem()
