@@ -4765,6 +4765,32 @@ iframe {
     width: 35%;
     padding-left: 5px;
   }
+  .c-pager .pagination .page-link {
+    margin-left: 2px !important;
+    width: 31px !important;
+    height: 31px !important;
+  }
+  button {
+    font-size: 1.35rem;
+  }
+  body {
+    font-size: 1.35rem;
+  }
+  .c-pager .mobile-prev {
+    margin-right: 6px;
+  }
+  .p-event__link {
+    margin-left: 1px;
+  }
+  .p-event__item {
+    width: 248px;
+  }
+  .p-event__item + .p-event__item {
+    margin-left: 96px;
+  }
+  .img-itemA {
+    width: 240px;
+  }
 }
 
 /*# sourceMappingURL=maps/styles.css.map */
