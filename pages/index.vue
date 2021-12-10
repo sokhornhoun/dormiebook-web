@@ -33,6 +33,7 @@
           <section v-if="getBooks.length > 0" class="p-event__section">
             <common-simple-slick
               :key="`${slickKey}-${getBooks.length}`"
+              class="p-event__list"
             >
               <article
                 v-for="(event, index) in getBooks"
@@ -124,14 +125,16 @@ import * as $ from '@/assets/js/libraries'
 import mixinBook from '~/mixins/book'
 export default {
   name: 'Index',
-  mixins:[mixinBook],
+  mixins: [mixinBook],
   data() {
     return {
       slickKey: 0,
     }
   },
   async fetch(ctx) {
-    const postedAt = new Date(ctx.$moment().format('YYYY/MM/DD HH:mm:ss Z')).toISOString()
+    const postedAt = new Date(
+      ctx.$moment().format('YYYY/MM/DD HH:mm:ss Z')
+    ).toISOString()
     await ctx.store.dispatch('news/all', {
       fn: (proxy) => {
         proxy.setParameters({ page: 1, limit: 10, postedAt })

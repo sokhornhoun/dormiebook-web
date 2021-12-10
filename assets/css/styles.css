@@ -2583,7 +2583,7 @@ iframe {
 }
 
 .p-top__event__list1 .slick-active {
-  width: 309px !important;
+  width: 309px;
 }
 .p-top__event__list1 .slick-list {
   padding: 20px 50px !important;
@@ -4525,8 +4525,11 @@ iframe {
     font-size: 24px;
     font-size: 2.4rem;
   }
-  .p-top__event__list1 .p-event__item {
-    margin-left: 0 !important;
+  .p-top__event__list1 .slick-active {
+    width: 305px;
+  }
+  .p-top__event__list1 .p-event__item + .p-event__item {
+    margin-left: 16px;
   }
   .p-top__event__list1 .slick-list {
     padding: 0 9px !important;
@@ -4790,6 +4793,12 @@ iframe {
   }
   .img-itemA {
     width: 240px;
+  }
+  .p-top__event__list1 .p-event__item + .p-event__item {
+    margin-left: 10px;
+  }
+  .p-top__event__list1 .slick-active {
+    width: 255px !important;
   }
 }
 
