@@ -2111,6 +2111,10 @@ iframe {
   font-weight: 700;
 }
 
+.p-memberEdit__wallet__form__title {
+  font-weight: 700;
+}
+
 .p-memberEdit__form__title__link {
   display: -webkit-inline-box;
   display: -ms-inline-flexbox;
@@ -3314,12 +3318,20 @@ iframe {
             align-items: flex-start;
   }
   .p-memberEdit__form__title {
-    width: 40%;
+    width: 30%;
     font-size: 18px;
     font-size: 1.8rem;
     -webkit-box-flex: 0;
         -ms-flex: 0 0 auto;
             flex: 0 0 auto;
+  }
+  .p-memberEdit__wallet__form__title {
+    width: 45%;
+    font-size: 18px;
+    font-size: 1.8rem;
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 auto;
+    flex: 0 0 auto;
   }
   .p-memberEdit__form__title__link {
     margin-top: 8px;
@@ -3343,11 +3355,12 @@ iframe {
     opacity: .7;
   }
   .p-memberEdit__point {
-    font-size: 36px;
+    font-size: 35px;
     font-size: 3.6rem;
     -ms-flex-item-align: center;
         align-self: center;
     text-align: center;
+    width: 100%;
   }
   .p-news__item {
     padding: 16px 0;
@@ -4256,6 +4269,18 @@ iframe {
         -ms-flex-pack: justify;
             justify-content: space-between;
   }
+  .p-memberEdit__wallet__form__title {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    width: 90%;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-size: 1.6rem;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+  }
   .p-memberEdit__form__title__link {
     font-size: 12px;
     font-size: 1.2rem;
@@ -4690,6 +4715,9 @@ iframe {
 }
 @media (min-width: 576px) and (max-width: 768px) {
   .p-memberEdit__form__title {
+    width: 50%;
+  }
+  .p-memberEdit__wallet__form__title {
     width: 50%;
   }
   .p-pointHistory__item .title {

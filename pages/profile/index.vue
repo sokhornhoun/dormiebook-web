@@ -86,7 +86,7 @@
           </dd>
         </dl>
         <dl class="p-memberEdit__form__item">
-          <dt class="p-memberEdit__form__title">
+          <dt class="p-memberEdit__wallet__form__title">
             {{ $t('label.profile.wallet') }}
           </dt>
           <dd class="p-memberEdit__form__body">
