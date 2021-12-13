@@ -154,6 +154,9 @@ export default class BetHistory extends Vue {
   }
 
   getResult(bet: any) {
+    if (bet.book.status != 'Result') {
+      return ''
+    }
     if (bet.betItem === bet.book.winner) {
       return this.$i18n.t('label.history.result.win')
     } else if (bet.betItem !== bet.book.winner) {
