@@ -1596,6 +1596,14 @@ iframe {
   float: left;
   margin: 3px;
   width: auto;
+  max-width: 95%;
+}
+.c-topics__label.-newdetail {
+  background-color: #ff5454;
+  display: block;
+  float: left;
+  margin: 3px;
+  width: auto;
 }
 
 .c-topics__label.-event {
@@ -4366,11 +4374,11 @@ iframe {
     max-width: 100%;
   }
   .top-news-tags {
-    max-width: 66%;
+    max-width: 75%;
     width: auto;
   }
   .news-tags {
-    max-width: 65%;
+    max-width: 80%;
     width: auto;
   }
   .p-payment__point {
@@ -4562,9 +4570,10 @@ iframe {
             flex-direction: column;
   }
   .p-top__signup__button__emphasis {
-    margin-bottom: 8px;
-    font-size: 24px;
-    font-size: 2.4rem;
+    font-size: 2.0rem;
+  }
+  .p-top__signup__button {
+    font-size: 1.4rem;
   }
   .p-top__event__list1 .slick-active {
     width: 305px;
@@ -4732,6 +4741,12 @@ iframe {
   .text-confirm-email {
     font-size: 16px;
   }
+  .news-tags {
+    max-width: 100%;
+  }
+  .c-topics__label.-new {
+    max-width: 100%;
+  }
 }
 @media (min-width: 576px) and (max-width: 768px) {
   .p-memberEdit__form__title {
@@ -4851,6 +4866,29 @@ iframe {
   }
   .p-top__event__list1 .slick-active {
     width: 233px;
+  }
+  .c-topics__label {
+    max-width: 75% !important;
+    overflow: hidden;
+  }
+  .news-tags {
+    max-width: 100%;
+  }
+  .c-topics__label.-new {
+    max-width: 100% !important;
+    text-overflow: ellipsis;
+    max-height: 24px !important;
+  }
+  .p-top__signup__button__emphasis {
+    font-size: 1.8rem;
+    width: 44%;
+    margin-bottom: 0;
+  }
+  .p-top__signup__button__text {
+    font-size: 1.0rem;
+  }
+  .top-news-tags {
+    max-width: 100%;
   }
 }
 
