@@ -4887,6 +4887,9 @@ iframe {
   .p-top__signup__button__text {
     font-size: 1.0rem;
   }
+  .top-news-tags {
+    max-width: 100%;
+  }
 }
 
 /*# sourceMappingURL=maps/styles.css.map */
