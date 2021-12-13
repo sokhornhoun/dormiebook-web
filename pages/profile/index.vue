@@ -153,6 +153,13 @@
                   <div class="p-wallet-address">
                     {{ item.address }}
                   </div>
+                  <div class="p-wallet-edit">
+                    <b-icon
+                      icon="trash"
+                      aria-hidden="true"
+                      @click="removeWallet(index)"
+                    ></b-icon>
+                  </div>
                 </article>
               </div>
             </div>
@@ -167,6 +174,13 @@
                 </div>
                 <div class="p-wallet-address">
                   {{ wallet.address }}
+                </div>
+                <div class="p-wallet-edit">
+                  <b-icon
+                    icon="trash"
+                    aria-hidden="true"
+                    @click="removeWallet(index)"
+                  ></b-icon>
                 </div>
               </article>
             </div>
@@ -278,6 +292,17 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
     })
     this.wallet.currency = null
     this.wallet.address = null
+  }
+
+  removeWallet(index: number) {
+    this.itemWallets.length > 1
+      ? this.itemWallets.splice(index, 1)
+      : (this.itemWallets = [])
+    if (this.detail.wallets) {
+      this.detail.wallets.length > 1
+        ? this.detail.wallets.splice(index, 1)
+        : (this.detail.wallets = [])
+    }
   }
 }
 </script>

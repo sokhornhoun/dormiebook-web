@@ -3274,6 +3274,18 @@ iframe {
   .p-event__article__bet__form__button__emphasis {
     margin-left: 4px;
   }
+  .p-wallet-address {
+    width: 72%;
+    float: left;
+  }
+  .p-wallet-edit {
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .p-wallet-edit .icon-edit {
+    width: 5%;
+    float: left;
+  }
   .p-memberEdit__basic {
     display: -webkit-box;
     display: -ms-flexbox;
