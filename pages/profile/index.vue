@@ -157,7 +157,7 @@
                     <b-icon
                       icon="trash"
                       aria-hidden="true"
-                      @click="removeWallet(index)"
+                      @click="removeWallet(key)"
                     ></b-icon>
                   </div>
                 </article>
@@ -179,7 +179,7 @@
                   <b-icon
                     icon="trash"
                     aria-hidden="true"
-                    @click="removeWallet(index)"
+                    @click="removeWalletDetail(index)"
                   ></b-icon>
                 </div>
               </article>
@@ -294,15 +294,18 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
     this.wallet.address = null
   }
 
-  removeWallet(index: number) {
+  removeWallet(key: any) {
     this.itemWallets.length > 1
-      ? this.itemWallets.splice(index, 1)
+      ? this.itemWallets.splice(key, 1)
       : (this.itemWallets = [])
-    if (this.detail.wallets) {
-      this.detail.wallets.length > 1
-        ? this.detail.wallets.splice(index, 1)
-        : (this.detail.wallets = [])
-    }
+  }
+
+  removeWalletDetail(index: any) {
+    const form = cloneDeep(this.detail)
+    form.wallets.length > 1
+      ? form.wallets.splice(index, 1)
+      : (form.wallets = [])
+    this.$store.commit('profile/DETAIL', form)
   }
 }
 </script>
