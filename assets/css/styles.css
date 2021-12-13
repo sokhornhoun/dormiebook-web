@@ -3290,9 +3290,9 @@ iframe {
   }
   .p-memberEdit__basic__picture img {
     border: 7px solid #fff;
-    height: 290px;
-    max-height: 299px;
-    width: 95%;
+    height: 320px;
+    max-height: 320px;
+    width: 100%;
   }
   .p-memberEdit__basic__picture__label::before {
     bottom: 8px;
