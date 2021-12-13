@@ -4572,7 +4572,7 @@ iframe {
     height: 163px;
     background-repeat: no-repeat;
     background-size: cover;
-    clip-path: polygon(0 0, 70% 0, 0% 236%, 0 109%);
+    clip-path: polygon(0 0, 65% 0, 0% 236%, 0 109%);
     z-index: -1;
   }
   .img-itemB {
@@ -4754,6 +4754,18 @@ iframe {
   }
   .p-pointHistory__purchase {
     margin-right: -10px ;
+  }
+  .p-top__event__list1 .slick-active {
+    width: 290px;
+  }
+  .p-top__event__list1 .p-event__item + .p-event__item {
+    margin-left: 16px;
+  }
+  .p-event__item + .p-event__item {
+    margin-left: 16px;
+  }
+  .p-event__item {
+    width: 300px;
   }
 }
 
