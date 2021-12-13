@@ -4139,7 +4139,7 @@ iframe {
     width: 315px;
   }
   .p-event__item + .p-event__item {
-    margin-left: 24px;
+    margin-left: 28px;
   }
   .p-event__status {
     font-size: 16px;
@@ -4234,8 +4234,11 @@ iframe {
     font-size: 18px;
     font-size: 1.8rem;
   }
-  .p-event__link {
+  .p-book-section .p-event__link {
     z-index: 1;
+    margin-left: 16px;
+  }
+  .p-top__event__list1 .p-event__link{
     margin-left: 1px;
   }
   .p-event__link img {
@@ -4573,7 +4576,7 @@ iframe {
     padding: 0 9px !important;
   }
   .book-itemA {
-    width: 212px;
+    width: auto;
   }
   .book-itemB {
     width: 205px;
@@ -4581,6 +4584,7 @@ iframe {
   }
   .img-itemA {
     position: relative;
+    width: auto;
     height: 163px;
     background-repeat: no-repeat;
     background-size: cover;
@@ -4779,6 +4783,10 @@ iframe {
   .p-event__item {
     width: 300px;
   }
+  .p-event__list {
+    width: 100%;
+    overflow: hidden;
+  }
 }
 
 @media (min-width: 200px) and (max-width: 355px) {
@@ -4835,23 +4843,14 @@ iframe {
   .c-pager .mobile-prev {
     margin-right: 6px;
   }
-  .p-event__link {
-    margin-left: 1px;
+  .p-book-section .p-event__link {
+    margin-left: 16px;
   }
   .p-event__item {
-    width: 248px;
-  }
-  .p-event__item + .p-event__item {
-    margin-left: 96px;
-  }
-  .img-itemA {
-    width: 240px;
-  }
-  .p-top__event__list1 .p-event__item + .p-event__item {
-    margin-left: 10px;
+    width: 236px;
   }
   .p-top__event__list1 .slick-active {
-    width: 255px !important;
+    width: 233px;
   }
 }
 
