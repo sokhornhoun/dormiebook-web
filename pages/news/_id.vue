@@ -18,7 +18,7 @@
             <div
               v-for="tags in detail.tags"
               :key="tags.id"
-              class="p-news__article__label c-topics__label -new"
+              class="p-news__article__label c-topics__label -newdetail"
             >
               {{ tags.name }}
             </div>
