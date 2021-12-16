@@ -1599,6 +1599,7 @@ iframe {
   max-width: 95%;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .c-topics__label.-newdetail {
   background-color: #ff5454;
