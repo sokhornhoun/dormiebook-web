@@ -4892,6 +4892,10 @@ iframe {
   .top-news-tags {
     max-width: 100%;
   }
+  .c-pager .pagination .page-link {
+    margin-right: 2px !important;
+    margin-left: 2px !important;
+  }
 }
 
 /*# sourceMappingURL=maps/styles.css.map */
