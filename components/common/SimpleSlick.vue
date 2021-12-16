@@ -17,17 +17,17 @@ export default {
       type: Array,
       default: () => [
         {
-          breakpoint: 600,
+          breakpoint: 800,
           settings: {
             infinite: true,
             arrows: true,
             dots: false,
             slidesToShow: 1,
-            slidesToScroll: 1
-          }
+            slidesToScroll: 1,
+          },
         },
       ],
-    }
+    },
   },
   mounted() {
     this.initSlick()
@@ -35,18 +35,16 @@ export default {
   },
   methods: {
     initSlick() {
-      $(`#${this.id}`)
-        .not('.slick-initialized')
-        .slick({
-          autoplay: false,
-          infinite: true,
-          arrows: true,
-          dots: false,
-          slidesToShow: 3,
-          slidesToScroll: 1,
-          variableWidth: true,
-          responsive: this.responsive,
-        })
+      $(`#${this.id}`).not('.slick-initialized').slick({
+        autoplay: false,
+        infinite: true,
+        arrows: true,
+        dots: false,
+        slidesToShow: 3,
+        slidesToScroll: 1,
+        variableWidth: true,
+        responsive: this.responsive,
+      })
     },
     handleOrientationChange() {
       const orientation = window.screen.orientation.type
