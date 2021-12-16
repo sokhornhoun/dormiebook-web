@@ -3187,7 +3187,7 @@ iframe {
     font-size: 1.4rem;
   }
   .p-event__status__outer {
-    padding: 6px 12px;
+    padding: 6px 9px;
   }
   .p-event__deadline {
     font-size: 14px;
@@ -4000,14 +4000,14 @@ iframe {
   .c-pager {
     margin-top: 16px;
   }
-  .c-pager .mobile-prev {
-    margin-right: 10px;
-  }
+  /*.c-pager .mobile-prev {*/
+  /*  margin-right: 10px;*/
+  /*}*/
   .c-pager .pagination .page-link {
     margin-left: 4px !important;
   }
   .c-pager__item {
-    width: 9.3vw;
+    width: 11.3vw;
     height: 9.3vw;
   }
   .c-pager__item + .c-pager__item {
@@ -4154,7 +4154,7 @@ iframe {
   }
   .p-event__status {
     font-size: 16px;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
   }
   .p-event__toall {
     margin: 32px 0 0;
@@ -4858,7 +4858,7 @@ iframe {
     font-size: 1.35rem;
   }
   .c-pager .mobile-prev {
-    margin-right: 6px;
+    margin-right: 1px;
   }
   .p-book-section .p-event__link {
     margin-left: 16px;
