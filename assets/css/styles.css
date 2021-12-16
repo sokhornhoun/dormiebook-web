@@ -4002,9 +4002,12 @@ iframe {
   }
   .c-pager .pagination .page-link {
     margin-left: 4px !important;
+    margin-right: 4px !important;
+    width: 38px !important;
+    height: 38px !important;
   }
   .c-pager__item {
-    width: 11.3vw;
+    width: 12.3vw;
     height: 9.3vw;
   }
   .c-pager__item + .c-pager__item {
