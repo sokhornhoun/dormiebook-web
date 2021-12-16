@@ -40,7 +40,7 @@ export default {
         infinite: true,
         arrows: true,
         dots: false,
-        slidesToShow: 2,
+        slidesToShow: 3,
         slidesToScroll: 1,
         variableWidth: true,
         responsive: this.responsive,
