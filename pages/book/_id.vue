@@ -197,7 +197,6 @@ export default {
       })
       this.bet.betPoint = ''
     },
-
     animateProcessItem() {
       const betAcnt = 0
       const betAcnt_ubound = $('[data-js="betA-counter"]').attr('data-cnt')
