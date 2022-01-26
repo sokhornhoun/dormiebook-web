@@ -122,7 +122,7 @@
 
 <script>
 import * as $ from '@/assets/js/libraries'
-import { notifyException} from '~/util'
+import { notifyException } from '~/util'
 import MBTextField from '~/components/MBTextField.vue'
 import mixinBook from '~/mixins/book'
 export default {
