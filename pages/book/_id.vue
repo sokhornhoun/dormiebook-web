@@ -122,7 +122,7 @@
 
 <script>
 import * as $ from '@/assets/js/libraries'
-import { notifyException } from '~/util'
+import { notifyException} from '~/util'
 import MBTextField from '~/components/MBTextField.vue'
 import mixinBook from '~/mixins/book'
 export default {
@@ -140,6 +140,7 @@ export default {
         selection: '',
         betPoint: '',
       },
+      success: false,
     }
   },
   computed: {
@@ -151,6 +152,16 @@ export default {
     },
     isDisplay() {
       return this.detail.status === 'Open'
+    },
+    isBetDone() {
+      return this.$waiting.is('book:bet')
+    },
+  },
+  watch: {
+    isBetDone(done) {
+      if (!done) {
+        this.animateProcessItem()
+      }
     },
   },
   mounted() {
@@ -184,17 +195,17 @@ export default {
       await this.$store.dispatch('book/betPoint', {
         json: this.bet,
       })
-      this.animateProcessItem()
       this.bet.betPoint = ''
     },
+
     animateProcessItem() {
       const betAcnt = 0
-      const betAcnt_ubound = $('[data-js="betA-counter"]').attr('data-cnt')
+      const betAcntUbound = $('[data-js="betA-counter"]').attr('data-cnt')
       $({
         count: betAcnt,
       }).animate(
         {
-          count: betAcnt + betAcnt_ubound,
+          count: betAcnt + betAcntUbound,
         },
         {
           duration: 2600,
@@ -224,10 +235,10 @@ export default {
           },
         }
       )
-      $('[data-js="betA-counter"]').css('width', betAcnt_ubound + '%')
+      $('[data-js="betA-counter"]').css('width', betAcntUbound + '%')
       $('[data-js="betB-counter"]').css('width', betBcnt_ubound + '%')
       $('.p-event__article__bet__guage').addClass('is-start')
-      if ((parseFloat(betAcnt_ubound) && parseFloat(betBcnt_ubound)) > 0) {
+      if ((parseFloat(betAcntUbound) && parseFloat(betBcnt_ubound)) > 0) {
         $('.-betA').addClass('custom-progress')
         $('.-betB').addClass('custom-progress-betB')
       } else {
