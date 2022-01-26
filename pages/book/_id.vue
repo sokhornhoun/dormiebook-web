@@ -200,12 +200,12 @@ export default {
 
     animateProcessItem() {
       const betAcnt = 0
-      const betAcntUbound = $('[data-js="betA-counter"]').attr('data-cnt')
+      const betAcnt_ubound = $('[data-js="betA-counter"]').attr('data-cnt')
       $({
         count: betAcnt,
       }).animate(
         {
-          count: betAcnt + betAcntUbound,
+          count: betAcnt + betAcnt_ubound,
         },
         {
           duration: 2600,
@@ -235,10 +235,10 @@ export default {
           },
         }
       )
-      $('[data-js="betA-counter"]').css('width', betAcntUbound + '%')
+      $('[data-js="betA-counter"]').css('width', betAcnt_ubound + '%')
       $('[data-js="betB-counter"]').css('width', betBcnt_ubound + '%')
       $('.p-event__article__bet__guage').addClass('is-start')
-      if ((parseFloat(betAcntUbound) && parseFloat(betBcnt_ubound)) > 0) {
+      if ((parseFloat(betAcnt_ubound) && parseFloat(betBcnt_ubound)) > 0) {
         $('.-betA').addClass('custom-progress')
         $('.-betB').addClass('custom-progress-betB')
       } else {
