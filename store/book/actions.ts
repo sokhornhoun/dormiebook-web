@@ -1,4 +1,3 @@
-import { ActionContext } from 'vuex'
 import { NEWEST, NEAREST_DEADLINE, BETS, BET_POINTS } from './mutation-types'
 import { BetService, BookService } from '~/services'
 import { ALL, DETAIL } from '~/util/vuex/mutation-types'
@@ -56,18 +55,16 @@ const bets = async ({ commit }: any, param: any) => {
   }
 }
 
-const betPoint = async (ctx: ActionContext<any, any>, payload: any) => {
-  const { commit, dispatch } = ctx
+const betPoint = async ({ commit }: any, payload: any) => {
   const { json } = payload
-
-  await dispatch('waiting/start', 'book:bet', { root: true })
   try {
     const { message, data } = await betService.post(json)
     commit(BET_POINTS, data)
     notifySuccess({ text: message })
-    await dispatch('waiting/end', 'book:bet', { root: true })
+    return true
   } catch (e) {
     notifyException(e)
+    return false
   }
 }
 

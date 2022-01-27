@@ -140,7 +140,6 @@ export default {
         selection: '',
         betPoint: '',
       },
-      success: false,
     }
   },
   computed: {
@@ -152,16 +151,6 @@ export default {
     },
     isDisplay() {
       return this.detail.status === 'Open'
-    },
-    isBetDone() {
-      return this.$waiting.is('book:bet')
-    },
-  },
-  watch: {
-    isBetDone(done) {
-      if (!done) {
-        this.animateProcessItem()
-      }
     },
   },
   mounted() {
@@ -191,11 +180,17 @@ export default {
       await this.actionBet()
     },
     async actionBet() {
-      this.bet.bookId = this.detail.id
-      await this.$store.dispatch('book/betPoint', {
-        json: this.bet,
-      })
-      this.bet.betPoint = ''
+      try {
+        this.bet.bookId = this.detail.id
+        const status = await this.$store.dispatch('book/betPoint', {
+          json: this.bet,
+        })
+        this.bet.betPoint = ''
+        console.log(status, 'Status:::::::::::')
+        if (status === true) {
+          await this.animateProcessItem()
+        }
+      } catch (e) {}
     },
     animateProcessItem() {
       const betAcnt = 0
