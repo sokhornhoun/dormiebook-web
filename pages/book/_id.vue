@@ -186,7 +186,6 @@ export default {
           json: this.bet,
         })
         this.bet.betPoint = ''
-        console.log(status, 'Status:::::::::::')
         if (status === true) {
           await this.animateProcessItem()
         }
