@@ -1,7 +1,7 @@
+import { NEWEST, NEAREST_DEADLINE, BETS, BET_POINTS } from './mutation-types'
 import { BetService, BookService } from '~/services'
 import { ALL, DETAIL } from '~/util/vuex/mutation-types'
 import { notifyException, notifySuccess } from '~/util'
-import { NEWEST, NEAREST_DEADLINE, BETS, BET_POINTS } from './mutation-types'
 
 const bookService = new BookService()
 const betService = new BetService()
@@ -61,8 +61,10 @@ const betPoint = async ({ commit }: any, payload: any) => {
     const { message, data } = await betService.post(json)
     commit(BET_POINTS, data)
     notifySuccess({ text: message })
+    return true
   } catch (e) {
     notifyException(e)
+    return false
   }
 }
 

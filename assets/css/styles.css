@@ -2332,9 +2332,12 @@ iframe {
 .p-pointHistory__item .title {
   cursor: pointer;
   width: 25%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .p-pointHistory__item .bet-amount {
-  width: 17%;
+  width: 22%;
 }
 .p-pointHistory__item .result {
   width: 10%;
