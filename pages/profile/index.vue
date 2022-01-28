@@ -182,7 +182,7 @@
                   <b-icon
                     icon="trash"
                     aria-hidden="true"
-                    @click="removeWalletDetail(index)"
+                    @click="onRemoveWallet(index)"
                   ></b-icon>
                 </div>
               </article>
@@ -194,6 +194,10 @@
             {{ $t('label.profile.update') }}
           </button>
         </div>
+        <CommonConfirmDialog
+          v-model="dialogConfirm"
+          @confirmOption="removeWalletDetail"
+        />
       </form>
     </div>
   </section>
@@ -213,6 +217,7 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
     wallets: [],
   }
 
+  dialogConfirm = false
   password = ''
   email = ''
   itemWallets = []
@@ -297,10 +302,19 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
     this.wallet.address = null
   }
 
-  removeWallet(key: any) {
-    this.itemWallets.length > 1
-      ? this.itemWallets.splice(key, 1)
-      : (this.itemWallets = [])
+  onRemoveWallet() {
+    this.dialogConfirm = true
+  }
+
+  removeWallet(key: any, option: any) {
+    if (option === 1) {
+      this.itemWallets.length > 1
+        ? this.itemWallets.splice(key, 1)
+        : (this.itemWallets = [])
+      this.dialogConfirm = false
+    } else if (option === 0) {
+      this.dialogConfirm = false
+    }
   }
 
   removeWalletDetail(index: any) {
