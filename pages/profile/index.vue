@@ -160,7 +160,7 @@
                     <b-icon
                       icon="trash"
                       aria-hidden="true"
-                      @click="removeWallet(key)"
+                      @click="onRemoveWallet(key)"
                     ></b-icon>
                   </div>
                 </article>
@@ -182,7 +182,7 @@
                   <b-icon
                     icon="trash"
                     aria-hidden="true"
-                    @click="onRemoveWallet(index)"
+                    @click="onRemoveWalletDetail(index)"
                   ></b-icon>
                 </div>
               </article>
@@ -194,10 +194,6 @@
             {{ $t('label.profile.update') }}
           </button>
         </div>
-        <CommonConfirmDialog
-          v-model="dialogConfirm"
-          @confirmOption="removeWalletDetail"
-        />
       </form>
     </div>
   </section>
@@ -208,6 +204,7 @@ import { Component, mixins } from 'nuxt-property-decorator'
 import { cloneDeep } from 'lodash'
 import { Context } from '@nuxt/types'
 import ValidatorJs from '~/classable/validator-js'
+import { notifySuccess } from '~/util'
 
 @Component
 export default class ProfileDetail extends mixins(ValidatorJs) {
@@ -217,7 +214,9 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
     wallets: [],
   }
 
-  dialogConfirm = false
+  showDialog = false
+  confirmOption1 = ''
+  confirmOption2 = ''
   password = ''
   email = ''
   itemWallets = []
@@ -302,19 +301,55 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
     this.wallet.address = null
   }
 
-  onRemoveWallet() {
-    this.dialogConfirm = true
+  onRemoveWalletDetail(index: any) {
+    this.confirmOption1 = ''
+    this.$bvModal
+      .msgBoxConfirm('このウォレットアドレスを削除しますが、よろしいですか。', {
+        size: 'sm',
+        buttonSize: 'sm',
+        okVariant: 'danger',
+        okTitle: 'はい',
+        cancelTitle: 'いいえ',
+        footerClass: 'p-2',
+        hideHeaderClose: false,
+        centered: true,
+      })
+      .then((value) => {
+        this.confirmOption1 = value
+        if (value === true) {
+          this.removeWalletDetail(index)
+        }
+      })
+      .catch()
   }
 
-  removeWallet(key: any, option: any) {
-    if (option === 1) {
-      this.itemWallets.length > 1
-        ? this.itemWallets.splice(key, 1)
-        : (this.itemWallets = [])
-      this.dialogConfirm = false
-    } else if (option === 0) {
-      this.dialogConfirm = false
-    }
+  onRemoveWallet(key: any) {
+    this.confirmOption2 = ''
+    this.$bvModal
+      .msgBoxConfirm('このウォレットアドレスを削除しますが、よろしいですか。', {
+        size: 'sm',
+        buttonSize: 'sm',
+        okVariant: 'danger',
+        okTitle: 'はい',
+        cancelTitle: 'いいえ',
+        footerClass: 'p-2',
+        hideHeaderClose: false,
+        centered: true,
+      })
+      .then((value) => {
+        this.confirmOption1 = value
+        if (value === true) {
+          this.removeWallet(key)
+        }
+      })
+      .catch()
+  }
+
+  removeWallet(key: any) {
+    this.itemWallets.length > 1
+      ? this.itemWallets.splice(key, 1)
+      : (this.itemWallets = [])
+    notifySuccess({ text: '正常に削除しました。' })
   }
 
   removeWalletDetail(index: any) {
@@ -323,6 +358,7 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
       ? form.wallets.splice(index, 1)
       : (form.wallets = [])
     this.$store.commit('profile/DETAIL', form)
+    notifySuccess({ text: '正常に削除しました。' })
   }
 }
 </script>
