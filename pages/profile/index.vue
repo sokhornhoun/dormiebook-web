@@ -82,8 +82,7 @@
           </dt>
           <dd class="p-memberEdit__form__body p-memberEdit__point">
             {{
-              Math.round(detail.points * 1000) / 1000 +
-              Math.round(detail.freePoints * 1000) / 1000
+            (detail.points + detail.freePoints) | simpleFormatCurrency
             }}
             {{ $t('label.profile.pt') }}
           </dd>
