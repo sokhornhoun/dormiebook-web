@@ -3661,12 +3661,12 @@ iframe {
     text-align: center;
     margin: 10px;
   }
-  .btn-secondary {
+  .modal-content .btn-secondary {
     margin: 10px;
     color: #ff5252;
     background-color: #fff;
   }
-  .btn-secondary:hover {
+  .modal-content .btn-secondary:hover {
     background-color: #FFD0D0;
   }
   .btn-danger {
