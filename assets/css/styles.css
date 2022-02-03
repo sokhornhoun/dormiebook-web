@@ -2620,6 +2620,71 @@ iframe {
 .p-top__event__list1 .slick-slide {
   margin-left: -51px;
 }
+.modal {
+  position: fixed;
+  z-index: 1;
+  padding-top: 65%;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Modal Content */
+
+.modal-dialog {
+  min-height: 20%;
+}
+.modal-content {
+  background-color: #fefefe;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+}
+
+.modal-body {
+  text-align: center;
+}
+.modal-footer {
+  text-align: center;
+  margin: 10px;
+}
+.modal-content .btn-secondary {
+  margin: 10px;
+  color: #ff5252;
+  background-color: #fff;
+}
+.modal-content .btn-secondary:hover {
+  background-color: #FFD0D0;
+}
+.btn-danger {
+  margin: 10px;
+  color: #1976d2;
+  background-color: #fff;
+}
+.btn-danger:hover {
+  background-color: #D2E6FA;
+}
+
+/* The Close Button */
+
+.close {
+  color: black;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
 
 @media screen and (min-width: 769px) {
   body {
@@ -3676,22 +3741,6 @@ iframe {
   }
   .btn-danger:hover {
     background-color: #D2E6FA;
-  }
-
-  /* The Close Button */
-
-  .close {
-    color: black;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
-  }
-
-  .close:hover,
-  .close:focus {
-    color: #000;
-    text-decoration: none;
-    cursor: pointer;
   }
 }
 
@@ -4880,6 +4929,52 @@ iframe {
   .p-event__list {
     width: 100%;
   }
+  .modal {
+    position: fixed;
+    z-index: 1;
+    padding-top: 20%;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+  /* Modal Content */
+  .modal-dialog {
+    min-height: 20%;
+  }
+  .modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 35%;
+  }
+
+  .modal-body {
+    text-align: center;
+  }
+  .modal-footer {
+    text-align: center;
+    margin: 10px;
+  }
+  .modal-content .btn-secondary {
+    margin: 10px;
+    color: #ff5252;
+    background-color: #fff;
+  }
+  .modal-content .btn-secondary:hover {
+    background-color: #FFD0D0;
+  }
+  .btn-danger {
+    margin: 10px;
+    color: #1976d2;
+    background-color: #fff;
+  }
+  .btn-danger:hover {
+    background-color: #D2E6FA;
+  }
 }
 
 @media (min-width: 200px) and (max-width: 355px) {
@@ -4971,6 +5066,54 @@ iframe {
   .c-pager .pagination .page-link {
     margin-right: 2px !important;
     margin-left: 2px !important;
+  }
+  .modal {
+    position: fixed;
+    z-index: 1;
+    padding-top: 85%;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+
+  /* Modal Content */
+
+  .modal-dialog {
+    min-height: 20%;
+  }
+  .modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 85%;
+  }
+
+  .modal-body {
+    text-align: center;
+  }
+  .modal-footer {
+    text-align: center;
+    margin: 10px;
+  }
+  .modal-content .btn-secondary {
+    margin: 10px;
+    color: #ff5252;
+    background-color: #fff;
+  }
+  .modal-content .btn-secondary:hover {
+    background-color: #FFD0D0;
+  }
+  .btn-danger {
+    margin: 10px;
+    color: #1976d2;
+    background-color: #fff;
+  }
+  .btn-danger:hover {
+    background-color: #D2E6FA;
   }
 }
 
