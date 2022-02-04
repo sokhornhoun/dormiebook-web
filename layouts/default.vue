@@ -11,3 +11,12 @@
     <navigation-app-footer />
   </div>
 </template>
+<script>
+import sse from '~/mixins/sse'
+export default  {
+  mixins: [sse],
+  moment() {
+    this.forceLogout()
+  }
+}
+</script>

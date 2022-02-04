@@ -31,6 +31,8 @@ export default {
     recaptcha: {
       siteKey: process.env.RECAPTCHA_SITE_KEY,
     },
+    sse: process.env.SSE || 'false',
+    apiUrl: process.env.PROXY === 'true' ? '/api' : process.env.API_URL,
   },
   privateRuntimeConfig: {
     apiKey: process.env.API_KEY,
