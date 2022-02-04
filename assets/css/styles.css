@@ -2620,6 +2620,10 @@ iframe {
 .p-top__event__list1 .slick-slide {
   margin-left: -51px;
 }
+.p-wallet-address {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .modal {
   position: fixed;
   z-index: 1;
