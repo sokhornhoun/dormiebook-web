@@ -32,7 +32,7 @@ export default {
       siteKey: process.env.RECAPTCHA_SITE_KEY,
     },
     sse: process.env.SSE || 'false',
-    appUrl: process.env.APP_SITE,
+    apiUrl: process.env.PROXY === 'true' ? '/api' : process.env.API_URL,
   },
   privateRuntimeConfig: {
     apiKey: process.env.API_KEY,
