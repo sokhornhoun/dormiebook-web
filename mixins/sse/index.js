@@ -1,10 +1,12 @@
 export default {
   mounted() {
-    this.forceLogout()
+    if (this.$config.sse) {
+      this.forceLogout()
+    }
   },
   methods: {
     forceLogout() {
-      const es = new EventSource(`http://localhost:8000/blacklist/notification`)
+      const es = new EventSource(`${this.$config.apiUrl}/blacklist/notification`)
       es.onmessage = async ({ data }) => {
         if (this.$auth.loggedIn) {
           const user = this.$auth.user

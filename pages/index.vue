@@ -123,7 +123,6 @@
 <script>
 import * as $ from '@/assets/js/libraries'
 import mixinBook from '~/mixins/book'
-
 export default {
   name: 'Index',
   mixins: [mixinBook],
