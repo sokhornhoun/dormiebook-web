@@ -123,7 +123,7 @@
 <script>
 import * as $ from '@/assets/js/libraries'
 import mixinBook from '~/mixins/book'
-// import sse from '~/mixins/sse'
+
 export default {
   name: 'Index',
   mixins: [mixinBook],
@@ -165,7 +165,6 @@ export default {
     $('[data-js="hero-highlight"]').addClass('is-highlight')
     $('.p-top__hero').addClass('is-active')
     $('.p-top__hero__slider__picture').addClass('is-active')
-    // this.forceLogout()
   },
   methods: {
     showItem(id) {
