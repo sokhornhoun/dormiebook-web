@@ -6,7 +6,6 @@ export default {
     forceLogout() {
       const es = new EventSource(`http://localhost:8000/blacklist/notification`)
       es.onmessage = async ({ data }) => {
-        console.log('UserId:', data);
         if (this.$auth.loggedIn) {
           const user = this.$auth.user
           if (user.id === data) {
