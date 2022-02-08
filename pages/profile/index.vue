@@ -44,6 +44,7 @@
               <MBTextField
                 v-model="password"
                 :label="$t('label.profile.password')"
+                :disabled="$waiting.is('update.loading')"
                 placeholder="************"
                 :error-messages="$errors.first('password')"
                 :type="show ? 'password' : 'text'"
@@ -81,9 +82,7 @@
             >
           </dt>
           <dd class="p-memberEdit__form__body p-memberEdit__point">
-            {{
-            (detail.points + detail.freePoints) | simpleFormatCurrency
-            }}
+            {{ (detail.points + detail.freePoints) | simpleFormatCurrency }}
             {{ $t('label.profile.pt') }}
           </dd>
         </dl>
@@ -125,6 +124,7 @@
                   class="c-form-input"
                   type="text"
                   :placeholder="$t('label.profile.address')"
+                  :disabled="$waiting.is('update.loading')"
                 />
                 <div
                   v-if="$errors.first(['address', 'wallet.address'])"
@@ -133,13 +133,14 @@
                 >
                   {{ $errors.first(['address', 'wallet.address']) }}
                 </div>
-                <button
+                <b-button
                   class="p-memberEdit__form__button"
                   type="button"
+                  :disabled="$waiting.is('update.loading')"
                   @click="addWallet"
                 >
                   {{ $t('label.profile.add_wallet') }}
-                </button>
+                </b-button>
               </dd>
             </dl>
           </dd>
@@ -189,9 +190,20 @@
           </div>
         </div>
         <div class="c-button__outer">
-          <button class="c-mypage__submit c-button" type="submit">
+          <b-button
+            class="c-mypage__submit c-button"
+            type="submit"
+            :disabled="$waiting.is('create.loading')"
+          >
             {{ $t('label.profile.update') }}
-          </button>
+            <template>
+              <pulse-loader
+                :loading="$waiting.is('create.loading')"
+                size="16px"
+                style="margin-left: 15px"
+              ></pulse-loader>
+            </template>
+          </b-button>
         </div>
       </form>
     </div>
@@ -269,23 +281,25 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
   }
 
   onUpdate() {
-    const form = cloneDeep(this.detail)
-    form.password = null
-    if (this.password) {
-      form.password = this.password
-    }
-    if (this.itemWallets) {
-      form.wallets.push(...this.itemWallets)
-    }
-    if (this.email !== form.email || !this.email) {
-      const id = this.$auth.user ? this.$auth.user.id : null
-      this.$store.dispatch('profile/changeEmail', {
-        data: { email: this.email, id },
-      })
-    }
-    form.email = this.email
-    this.$store.dispatch('profile/update', { data: form })
-    this.itemWallets = []
+    try {
+      const form = cloneDeep(this.detail)
+      form.password = null
+      if (this.password) {
+        form.password = this.password
+      }
+      if (this.itemWallets) {
+        form.wallets.push(...this.itemWallets)
+      }
+      if (this.email !== form.email || !this.email) {
+        const id = this.$auth.user ? this.$auth.user.id : null
+        this.$store.dispatch('profile/changeEmail', {
+          data: { email: this.email, id },
+        })
+      }
+      form.email = this.email
+      this.$store.dispatch('profile/update', { data: form })
+      this.itemWallets = []
+    } catch (e) {}
   }
 
   addWallet() {

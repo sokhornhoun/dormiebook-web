@@ -116,4 +116,5 @@ export default {
     babel: { compact: true },
     publicPath: '/Boomar',
   },
+  loading: 'components/pages/Loading.vue',
 }

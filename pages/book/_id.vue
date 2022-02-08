@@ -79,16 +79,21 @@
             class="p-event__article__bet__form p-event__article__bet__form_bet"
           >
             <div class="p-event__article__bet__form__button__outer">
-              <button
+              <b-button
                 class="p-event__article__bet__form__button -betA"
                 type="button"
-                :disabled="!loggedIn"
+                :disabled="!loggedIn && $waiting.is('create.loading')"
                 @click="actionBetA"
               >
                 BET<span class="p-event__article__bet__form__button__emphasis"
                   >A</span
-                >
-              </button>
+                ><template>
+                  <pulse-loader
+                    :loading="$waiting.is('create.loading')"
+                    size="16px"
+                  ></pulse-loader>
+                </template>
+              </b-button>
             </div>
             <div>
               <MBTextField
@@ -97,21 +102,27 @@
                 type="number"
                 :placeholder="$t('label.book.point')"
                 :error-messages="$errors.first('betPoint')"
-                :disabled="!loggedIn"
+                :disabled="!loggedIn || $waiting.is('create.loading')"
                 class="p-event-text"
               />
             </div>
             <div class="p-event__article__bet__form__button__outer">
-              <button
+              <b-button
                 class="p-event__article__bet__form__button -betB"
                 type="button"
-                :disabled="!loggedIn"
+                :disabled="!loggedIn && $waiting.is('create.loading')"
                 @click="actionBetB"
               >
                 BET<span class="p-event__article__bet__form__button__emphasis"
                   >B</span
                 >
-              </button>
+                <template>
+                  <pulse-loader
+                    :loading="$waiting.is('create.loading')"
+                    size="16px"
+                  ></pulse-loader>
+                </template>
+              </b-button>
             </div>
           </form>
         </div>

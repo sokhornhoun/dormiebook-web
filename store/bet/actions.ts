@@ -4,16 +4,23 @@ import { ALL } from '~/util/vuex/mutation-types'
 
 const betService = new BetService()
 
-const all = async ({ commit }: any, param: any) => {
-  const { fn } = param
+const all = async ({ commit, dispatch }: any, param: any) => {
+  const { waitType = 'loading', fn } = param
   if (typeof fn === 'function') {
     fn(betService)
   }
   try {
+    await dispatch('waiting/start', `create.${waitType}`, {
+      root: true,
+    })
     const resp = await betService.getBetHistory()
     commit(ALL, { items: resp.data.items, pagination: resp.data.pagination })
   } catch (e) {
     notifyException(e)
+  } finally {
+    await dispatch('waiting/end', `create.${waitType}`, {
+      root: true,
+    })
   }
 }
 
