@@ -278,25 +278,23 @@ export default class ProfileDetail extends mixins(ValidatorJs) {
   }
 
   onUpdate() {
-    try {
-      const form = cloneDeep(this.detail)
-      form.password = null
-      if (this.password) {
-        form.password = this.password
-      }
-      if (this.itemWallets) {
-        form.wallets.push(...this.itemWallets)
-      }
-      if (this.email !== form.email || !this.email) {
-        const id = this.$auth.user ? this.$auth.user.id : null
-        this.$store.dispatch('profile/changeEmail', {
-          data: { email: this.email, id },
-        })
-      }
-      form.email = this.email
-      this.$store.dispatch('profile/update', { data: form })
-      this.itemWallets = []
-    } catch (e) {}
+    const form = cloneDeep(this.detail)
+    form.password = null
+    if (this.password) {
+      form.password = this.password
+    }
+    if (this.itemWallets) {
+      form.wallets.push(...this.itemWallets)
+    }
+    if (this.email !== form.email || !this.email) {
+      const id = this.$auth.user ? this.$auth.user.id : null
+      this.$store.dispatch('profile/changeEmail', {
+        data: { email: this.email, id },
+      })
+    }
+    form.email = this.email
+    this.$store.dispatch('profile/update', { data: form })
+    this.itemWallets = []
   }
 
   addWallet() {
