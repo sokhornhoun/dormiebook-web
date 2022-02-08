@@ -18,34 +18,3 @@ export default {
   },
 }
 </script>
-<style scoped>
-.loading-page {
-  position: fixed;
-  top: 40%;
-  right: 40%;
-  left: auto;
-  bottom: auto;
-  z-index: 1000;
-  text-align: center;
-  font-size: 3rem;
-  font-family: sans-serif;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.loading {
-  display: inline-block;
-  width: 16rem;
-  height: 16rem;
-  border: 16px solid rgba(255, 54, 54, 0.705);
-  border-radius: 50%;
-  border-top-color: #ff7765;
-  animation: spin 1s ease-in-out infinite;
-}
-@keyframes spin {
-  to {
-    -webkit-transform: rotate(360deg);
-  }
-}
-</style>
