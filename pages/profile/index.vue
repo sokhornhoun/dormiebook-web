@@ -44,7 +44,6 @@
               <MBTextField
                 v-model="password"
                 :label="$t('label.profile.password')"
-                :disabled="$waiting.is('update.loading')"
                 placeholder="************"
                 :error-messages="$errors.first('password')"
                 :type="show ? 'password' : 'text'"
@@ -124,7 +123,6 @@
                   class="c-form-input"
                   type="text"
                   :placeholder="$t('label.profile.address')"
-                  :disabled="$waiting.is('update.loading')"
                 />
                 <div
                   v-if="$errors.first(['address', 'wallet.address'])"
@@ -136,7 +134,6 @@
                 <b-button
                   class="p-memberEdit__form__button"
                   type="button"
-                  :disabled="$waiting.is('update.loading')"
                   @click="addWallet"
                 >
                   {{ $t('label.profile.add_wallet') }}
