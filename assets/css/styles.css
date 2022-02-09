@@ -2690,6 +2690,34 @@ iframe {
   cursor: pointer;
 }
 
+.loading-page {
+  position: fixed;
+  padding-top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  text-align: center;
+  font-size: 3rem;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.loading {
+  display: inline-block;
+  width: 16rem;
+  height: 16rem;
+  border: 16px solid rgba(255, 54, 54, 0.705);
+  border-radius: 50%;
+  border-top-color: #ff7765;
+  animation: spin 1s ease-in-out infinite;
+}
+@keyframes spin {
+  to {
+    -webkit-transform: rotate(360deg);
+  }
+}
 
 @media screen and (min-width: 769px) {
   body {
@@ -4883,6 +4911,9 @@ iframe {
   .c-topics__label.-new {
     max-width: 100%;
   }
+  .loading-page {
+    padding-top: 60%;
+  }
 }
 @media (min-width: 576px) and (max-width: 768px) {
   .p-memberEdit__form__title {
@@ -4982,6 +5013,9 @@ iframe {
   }
   .btn-danger:hover {
     background-color: #D2E6FA;
+  }
+  .loading-page {
+    padding-top: 40%;
   }
 }
 
@@ -5122,6 +5156,9 @@ iframe {
   }
   .btn-danger:hover {
     background-color: #D2E6FA;
+  }
+  .loading-page {
+    padding-top: 70%;
   }
 }
 

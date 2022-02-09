@@ -81,9 +81,7 @@
             >
           </dt>
           <dd class="p-memberEdit__form__body p-memberEdit__point">
-            {{
-            (detail.points + detail.freePoints) | simpleFormatCurrency
-            }}
+            {{ (detail.points + detail.freePoints) | simpleFormatCurrency }}
             {{ $t('label.profile.pt') }}
           </dd>
         </dl>
@@ -133,13 +131,13 @@
                 >
                   {{ $errors.first(['address', 'wallet.address']) }}
                 </div>
-                <button
+                <b-button
                   class="p-memberEdit__form__button"
                   type="button"
                   @click="addWallet"
                 >
                   {{ $t('label.profile.add_wallet') }}
-                </button>
+                </b-button>
               </dd>
             </dl>
           </dd>
@@ -189,9 +187,20 @@
           </div>
         </div>
         <div class="c-button__outer">
-          <button class="c-mypage__submit c-button" type="submit">
+          <b-button
+            class="c-mypage__submit c-button"
+            type="submit"
+            :disabled="$waiting.is('create.loading')"
+          >
             {{ $t('label.profile.update') }}
-          </button>
+            <template>
+              <pulse-loader
+                :loading="$waiting.is('create.loading')"
+                size="16px"
+                style="margin-left: 15px"
+              ></pulse-loader>
+            </template>
+          </b-button>
         </div>
       </form>
     </div>
