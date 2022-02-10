@@ -17,9 +17,20 @@
             label="対象日時 (TO)"
           />
         </div>
-        <button type="submit" class="bet-btn-search" @click="betSearch">
+        <b-button
+          type="submit"
+          class="bet-btn-search"
+          :disabled="$waiting.is('create.loading')"
+          @click="betSearch"
+        >
           検索
-        </button>
+          <template>
+            <pulse-loader
+              :loading="$waiting.is('create.loading')"
+              size="16px"
+            ></pulse-loader>
+          </template>
+        </b-button>
       </div>
       <ul class="p-pointHistory__list">
         <li
@@ -73,7 +84,7 @@ import mixinBook from '~/mixins/book'
 
 @Component({
   middleware: ['auth'],
-  mixins:[mixinBook],
+  mixins: [mixinBook],
 })
 export default class BetHistory extends Vue {
   page = 1
