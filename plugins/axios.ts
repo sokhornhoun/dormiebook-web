@@ -25,8 +25,10 @@ export default function (ctx: Context) {
   $axios.onError((error: AxiosError) => {
     const code = error.response && error.response.status
     const status = [400, 422]
-    if (error.response?.status === 429) {
-      notify({ type: NotifyType.ERROR, text: error })
+    if (!error.response) {
+      notify({ type: NotifyType.ERROR, text: 'Please check your internet connection.' })
+    } else if (error.response?.status === 429) {
+      notify({ type: NotifyType.ERROR, text: error.response.data })
     } else if (status.filter((s) => s === code).length === 0) {
       notifyException(error)
     }
