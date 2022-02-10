@@ -69,7 +69,11 @@ export default class NewsList extends Vue {
         proxy.setParameters({ page, limit: 10, postedAt })
       },
     })
-    window.scrollTo(0, 0)
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'smooth'
+    });
   }
 
   showItem(id: string) {
