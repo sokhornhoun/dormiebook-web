@@ -13,7 +13,7 @@ export interface NotificationInterface {
   text?: any
 }
 
-function notify(data: any): void {
+export function notify(data: any): void {
   const { type, title, text } = data
 
   Vue.notify({
@@ -45,7 +45,7 @@ export function notifyException(
     }
   }
 
-  if (error.request.status !== 422) {
+  if (error.request.status === 400) {
     notify({
       type: NotifyType.ERROR,
       text,

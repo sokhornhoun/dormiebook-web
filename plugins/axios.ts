@@ -1,8 +1,8 @@
 import Vue from 'vue'
 import { AxiosRequestConfig, AxiosError } from 'axios'
-import { isUndefined, get } from 'lodash'
+import { isUndefined } from 'lodash'
 import { Context } from '@nuxt/types'
-import { notifyException } from '~/util'
+import { notify, NotifyType, notifyException } from '~/util'
 
 export default function (ctx: Context) {
   Object.assign(ctx, {
@@ -25,7 +25,9 @@ export default function (ctx: Context) {
   $axios.onError((error: AxiosError) => {
     const code = error.response && error.response.status
     const status = [400, 422]
-    if (status.filter((s) => s === code).length === 0) {
+    if (error.response?.status === 429) {
+      notify({ type: NotifyType.ERROR, text: error })
+    } else if (status.filter((s) => s === code).length === 0) {
       notifyException(error)
     }
   })
