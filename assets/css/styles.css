@@ -1615,6 +1615,7 @@ iframe {
   float: left;
   margin: 3px;
   width: auto;
+  word-break: break-word;
 }
 
 .c-topics__label.-event {
@@ -1624,6 +1625,7 @@ iframe {
 .c-topics__title {
   width: 60%;
   font-weight: 700;
+  word-break: break-word;
 }
 
 .c-topics-card {
@@ -1747,6 +1749,7 @@ iframe {
 }
 .p-news-content {
   white-space: pre-line;
+  word-break: break-word;
 }
 
 .p-news-content p {
@@ -2167,6 +2170,7 @@ iframe {
 
 .p-news__article__title {
   font-weight: 700;
+  word-break: break-word;
 }
 
 .p-news_tags {
@@ -3183,6 +3187,7 @@ iframe {
   .c-topics__title {
     -webkit-transition: .3s color;
     transition: .3s color;
+    word-break: break-word;
   }
   .c-topics__link:hover .c-topics__title {
     color: #ff3636;
@@ -4193,10 +4198,12 @@ iframe {
     max-width: 80%;
     text-overflow: ellipsis;
     overflow: hidden;
+    word-break: normal !important;
   }
   .c-topics__title {
     width: 100%;
     margin-top: 4px;
+    word-break: break-word;
   }
   .c-topics-card__item {
     width: 48%;
