@@ -28,7 +28,7 @@ export default function (ctx: Context) {
     if (!error.response) {
       notify({ type: NotifyType.ERROR, text: 'Please check your internet connection.' })
     } else if (error.response?.status === 429) {
-      notify({ type: NotifyType.ERROR, text: error.response.data })
+      notify({ type: NotifyType.ERROR, text: error.response.data.message })
     } else if (status.filter((s) => s === code).length === 0) {
       notifyException(error)
     }
