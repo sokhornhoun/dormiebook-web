@@ -1864,6 +1864,7 @@ iframe {
 
 .p-event__article__title {
   font-weight: 700;
+  word-break: break-word;
 }
 
 .p-event__article__info {
@@ -1896,6 +1897,7 @@ iframe {
 
 .p-event__article__body p {
   line-height: 1.7;
+  word-break: break-word;
 }
 
 .p-event__article__bet__item {
@@ -3327,6 +3329,7 @@ iframe {
   }
   .p-event__article__body p {
     margin: 16px 0;
+    word-break: break-word;
   }
   .p-event__article__bet {
     margin-top: 24px;
@@ -4324,6 +4327,7 @@ iframe {
     font-size: 18px;
     font-size: 1.8rem;
     line-height: 1.5;
+    word-break: break-word;
   }
   .p-event__article__info {
     margin-bottom: 12px;
