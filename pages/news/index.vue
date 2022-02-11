@@ -72,8 +72,8 @@ export default class NewsList extends Vue {
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: 'smooth'
-    });
+      behavior: 'smooth',
+    })
   }
 
   showItem(id: string) {

@@ -55,7 +55,7 @@ import mixinHistory from '~/mixins/history'
 
 @Component({
   middleware: ['auth'],
-  mixins:[mixinHistory],
+  mixins: [mixinHistory],
 })
 export default class PointHistory extends Vue {
   async fetch(ctx: Context): Promise<void> {
@@ -82,7 +82,11 @@ export default class PointHistory extends Vue {
         proxy.setParameters({ page, limit: 10, userId: user.id })
       },
     })
-    window.scrollTo(0, 0)
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'smooth',
+    })
   }
 }
 </script>
