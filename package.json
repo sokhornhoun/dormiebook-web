@@ -18,12 +18,6 @@
     "*.{js,vue}": "eslint",
     "*.{css,vue}": "stylelint"
   },
-  "husky": {
-    "hooks": {
-      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS",
-      "pre-commit": "lint-staged"
-    }
-  },
   "dependencies": {
     "@aceforth/nuxt-optimized-images": "^1.4.0",
     "@chantouchsek/validatorjs": "^0.0.7",
