@@ -2023,6 +2023,7 @@ iframe {
   -ms-flex-pack: center;
   justify-content: center;
   font-size: 17px;
+  word-break: break-word;
 }
 .p-event__article__bet__period {
   display: -webkit-box;
