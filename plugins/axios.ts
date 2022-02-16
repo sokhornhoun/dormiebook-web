@@ -35,7 +35,9 @@ export default function (ctx: Context) {
     } else if (status.filter((s) => s === code).length === 0) {
       notifyException(error)
     } else if (code === 404) {
-      window.$nuxt.$router.push(window.$nuxt.localePath({ name: '404' }))
+      ctx.error({ statusCode: 404, message: 'Page not found'})
+    } else if (code === 500) {
+      ctx.error({ statusCode: 500, message: 'Page not found'})
     }
   })
 }
