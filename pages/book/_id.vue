@@ -131,28 +131,33 @@
   </section>
 </template>
 
-<script>
+<script lang="ts">
+import { Component, Vue } from 'nuxt-property-decorator'
+import { Context } from '@nuxt/types'
 import MBTextField from '~/components/MBTextField.vue'
 import mixinBook from '~/mixins/book'
 import mixinBet from '~/mixins/bet'
-export default {
-  name: 'EventDetail',
+
+@Component({
   components: { MBTextField },
-  mixins: [mixinBook, mixinBet],
-  async asyncData(ctx) {
+  mixins: [mixinBook, mixinBet]
+})
+export default class BookDetail extends Vue {
+  async fetch(ctx: Context) {
     const { id } = ctx.params
     await ctx.store.dispatch('book/detail', id)
-  },
-  computed: {
-    loggedIn() {
-      return this.$auth.loggedIn
-    },
-    detail() {
-      return this.$store.getters['book/detail']
-    },
-    isDisplay() {
-      return this.detail.status === 'Open'
-    },
-  },
+  }
+
+  get detail() {
+    return this.$store.getters['book/detail']
+  }
+
+  isDisplay() {
+    return this.detail.status === 'Open'
+  }
+
+  loggedIn() {
+    return this.$auth.loggedIn
+  }
 }
 </script>

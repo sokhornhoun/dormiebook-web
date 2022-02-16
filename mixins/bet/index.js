@@ -12,12 +12,6 @@ export default {
   },
   mounted() {
     this.animateProcessItem()
-    if (this.isDisabled) {
-      document.getElementsByClassName('not-allowA')[0].style.cursor =
-        'not-allowed'
-      document.getElementsByClassName('not-allowB')[0].style.cursor =
-        'not-allowed'
-    }
   },
   methods: {
     async actionBetA() {
