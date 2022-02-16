@@ -161,55 +161,54 @@
   </section>
 </template>
 
-<script>
+<script lang="ts">
+import { Component, Vue } from 'nuxt-property-decorator'
+import { Context } from '~/node_modules/@nuxt/types'
 import mixinBook from '~/mixins/book'
-export default  {
-  name: 'Event',
-  mixins:[mixinBook],
+
+@Component({
+  mixins:[mixinBook]
+})
+export default class Book extends Vue {
   data() {
     return {
       slickKey: 0,
     }
-  },
-  fetch(ctx) {
+  }
+
+  fetch(ctx: Context) {
+    const page = 1
+    const limit = 30
     const now = new Date(
       ctx.$moment().format('YYYY/MM/DD HH:mm:ss Z')
     ).toISOString()
     ctx.store.dispatch('book/newest', {
-      fn: (proxy) => {
-        proxy.setParameters({ page: 1, limit: 30, now })
+      fn: (proxy: any) => {
+        proxy.setParameters({ page, limit })
       },
     })
     ctx.store.dispatch('book/nearestDeadline', {
-      fn: (proxy) => {
-        proxy.setParameters({ page: 1, limit: 30, now })
+      fn: (proxy: any) => {
+        proxy.setParameters({ page, limit, now })
       },
     })
     ctx.store.dispatch('book/bets', {
-      fn: (proxy) => {
-        proxy.setParameters({ page: 1, limit: 10, now })
+      fn: (proxy: any) => {
+        proxy.setParameters({ page, limit, now })
       },
     })
-  },
-  computed: {
-    newest() {
-      return this.$store.getters['book/newest']
-    },
-    newestPagination() {
-      return this.$store.getters['book/newestPagination']
-    },
-    nearestDeadline() {
-      return this.$store.getters['book/nearestDeadline']
-    },
-    nearestDeadlinePagination() {
-      return this.$store.getters['book/nearestDeadlinePagination']
-    },
-    bets() {
-      return this.$store.getters['book/bets']
-    },
-    betsPagination() {
-      return this.$store.getters['book/betsPagination']
-    },
-  },
+  }
+
+  get newest() {
+    return this.$store.getters['book/newest']
+  }
+
+  get nearestDeadline() {
+    return this.$store.getters['book/nearestDeadline']
+  }
+
+  get bets() {
+    return this.$store.getters['book/bets']
+  }
 }
 </script>
