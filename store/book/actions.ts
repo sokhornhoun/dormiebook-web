@@ -67,12 +67,12 @@ const betPoint = async ({ commit, dispatch }: any, payload: any) => {
     return true
   } catch (e) {
     notifyException(e)
-    return false
   } finally {
     await dispatch('waiting/end', `create.${waitType}`, {
       root: true,
     })
   }
+  return false
 }
 
 const detail = async ({ commit }: any, id: string) => {

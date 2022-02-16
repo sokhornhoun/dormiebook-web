@@ -133,7 +133,7 @@
 
 <script>
 import * as $ from '@/assets/js/libraries'
-import { notifyException } from '~/util'
+import { notify, NotifyType } from '~/util'
 import MBTextField from '~/components/MBTextField.vue'
 import mixinBook from '~/mixins/book'
 export default {
@@ -176,7 +176,7 @@ export default {
   methods: {
     async actionBetA() {
       if (!this.loggedIn) {
-        notifyException('Login is required')
+        notify({ type: NotifyType.ERROR, text: 'Login is required' })
         return
       }
       this.bet.selection = 'A'
@@ -184,7 +184,7 @@ export default {
     },
     async actionBetB() {
       if (!this.loggedIn) {
-        notifyException('Login is required')
+        notify({ type: NotifyType.ERROR, text: 'Login is required' })
         return
       }
       this.bet.selection = 'B'
