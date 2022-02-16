@@ -13,10 +13,10 @@
 </template>
 <script>
 import sse from '~/mixins/sse'
-export default  {
+export default {
   mixins: [sse],
   moment() {
     this.forceLogout()
-  }
+  },
 }
 </script>
