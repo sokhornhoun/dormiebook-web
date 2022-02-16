@@ -1,39 +1,21 @@
 <template>
-  <v-card
-    v-if="error.statusCode === 404"
-    class="text-center w-full error-page pa-3"
-  >
-    <div class="display-2 mt-10">How did you get here?</div>
-    <div class="mt-3 mb-6">
-      Sorry we can't seem to find the page you're looking for.
+  <section class="p-page">
+    <div class="c-pageTitle"></div>
+    <div class="c-pageContents l-container--middle">
+      <h1 class="heading-notFound">404</h1>
+      <p class="heading-notFound">
+        Not Found !<br />
+        お探しのページが見つかりませんでした。<br />
+        申し訳ありません、お探しのページが見つかりませんでした。<br />
+        お手数ですが、TOPページから再度検索をお願いします。<br />
+      </p>
+      <nuxt-link :to="localePath({ name: '/' })" class="notFound__nav__link"
+        >トップページに戻る</nuxt-link
+      >
     </div>
-    <v-btn :to="localePath('/')" block large color="primary"
-      >Send me Back</v-btn
-    >
-  </v-card>
-  <v-card v-else class="text-center w-full error-page pa-3">
-    <div class="display-2 mt-10">OOPS! Something went wrong here</div>
-    <div class="mt-3 mb-10">Our experts are working to fix the issue.</div>
-    <v-btn :to="localePath('/')" block large color="primary"
-      >Send me back</v-btn
-    >
-  </v-card>
+  </section>
 </template>
 
 <script>
-export default {
-  layout: 'simple',
-  props: {
-    error: {
-      type: Object,
-      default: () => {},
-    },
-  },
-}
+export default {}
 </script>
-
-<style scoped lang="scss">
-.error-page {
-  max-width: 500px;
-}
-</style>

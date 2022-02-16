@@ -24,13 +24,18 @@ export default function (ctx: Context) {
   })
   $axios.onError((error: AxiosError) => {
     const code = error.response && error.response.status
-    const status = [400, 422]
+    const status = [400, 422, 404]
     if (!error.response) {
-      notify({ type: NotifyType.ERROR, text: 'Please check your internet connection.' })
+      notify({
+        type: NotifyType.ERROR,
+        text: 'Please check your internet connection.',
+      })
     } else if (error.response?.status === 429) {
       notify({ type: NotifyType.ERROR, text: error.response.data.message })
     } else if (status.filter((s) => s === code).length === 0) {
       notifyException(error)
+    } else if (code === 404) {
+      window.$nuxt.$router.push(window.$nuxt.localePath({ name: '404' }))
     }
   })
 }

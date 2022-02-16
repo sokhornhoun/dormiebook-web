@@ -2720,6 +2720,18 @@ iframe {
   border-top-color: #ff7765;
   animation: spin 1s ease-in-out infinite;
 }
+.heading-notFound {
+  text-align: center;
+}
+.notFound__nav__link {
+  display: block;
+  border-radius: 100vw;
+  background-color: rgba(255, 255, 255, .8);
+  color: #ff3636;
+  line-height: 1.1;
+  text-align: center;
+  padding: 10px;
+}
 @keyframes spin {
   to {
     -webkit-transform: rotate(360deg);

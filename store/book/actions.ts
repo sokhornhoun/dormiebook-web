@@ -77,6 +77,7 @@ const betPoint = async ({ commit, dispatch }: any, payload: any) => {
 
 const detail = async ({ commit }: any, id: string) => {
   try {
+    bookService.removeParameters(['page', 'limit', 'now'])
     const { data } = await bookService.find(id)
     commit(DETAIL, data)
     return data
