@@ -120,55 +120,58 @@
     </div>
   </div>
 </template>
-<script>
-import * as $ from '@/assets/js/libraries'
+<script lang="ts">
+import { Component, Vue } from 'nuxt-property-decorator'
+import { Context } from '@nuxt/types'
 import mixinBook from '~/mixins/book'
-export default {
-  name: 'Index',
-  mixins: [mixinBook],
+import mixinTop from '~/mixins/top'
+
+@Component({
+  mixins: [mixinBook, mixinTop],
+})
+export default class Top extends Vue {
   data() {
     return {
       slickKey: 0,
     }
-  },
-  async fetch(ctx) {
+  }
+  async fetch(ctx: Context) {
+    const page = 1
+    let limit = 10
     const postedAt = new Date(
       ctx.$moment().format('YYYY/MM/DD HH:mm:ss Z')
     ).toISOString()
     await ctx.store.dispatch('news/all', {
-      fn: (proxy) => {
-        proxy.setParameters({ page: 1, limit: 10, postedAt })
+      fn: (proxy: any) => {
+        proxy.setParameters({ page, limit, postedAt })
       },
     })
+    limit = 30
     await ctx.store.dispatch('book/newest', {
-      fn: (proxy) => {
-        proxy.setParameters({ page: 1, limit: 30, now: postedAt })
+      fn: (proxy: any) => {
+        proxy.setParameters({ page, limit })
       },
     })
-  },
-  computed: {
-    loggedIn() {
-      return this.$auth.loggedIn
-    },
-    getNews() {
-      return this.$store.getters['news/all']
-    },
-    pagination() {
-      return this.$store.getters['news/pagination']
-    },
-    getBooks() {
-      return this.$store.getters['book/newest']
-    },
-  },
-  mounted() {
-    $('[data-js="hero-highlight"]').addClass('is-highlight')
-    $('.p-top__hero').addClass('is-active')
-    $('.p-top__hero__slider__picture').addClass('is-active')
-  },
-  methods: {
-    showItem(id) {
-      this.$router.push(this.localePath({ name: 'news-id', params: { id } }))
-    },
-  },
+  }
+
+  loggedIn() {
+    return this.$auth.loggedIn
+  }
+
+  get getNews() {
+    return this.$store.getters['news/all']
+  }
+
+  get pagination() {
+    return this.$store.getters['news/pagination']
+  }
+
+  get getBooks() {
+    return this.$store.getters['book/newest']
+  }
+
+  showItem(id: string) {
+    this.$router.push(this.localePath({ name: 'news-id', params: { id } }))
+  }
 }
 </script>
