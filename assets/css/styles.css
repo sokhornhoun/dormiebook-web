@@ -2629,8 +2629,7 @@ iframe {
   margin-left: -51px;
 }
 .p-wallet-address {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  word-wrap: break-word
 }
 .modal {
   position: fixed;
