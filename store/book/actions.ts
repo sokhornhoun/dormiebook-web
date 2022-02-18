@@ -56,9 +56,9 @@ const bets = async ({ commit }: any, param: any) => {
 }
 
 const betPoint = async ({ commit, dispatch }: any, payload: any) => {
-  const { waitType = 'loading', json } = payload
+  const { json } = payload
   try {
-    await dispatch('waiting/start', `create.${waitType}`, {
+    await dispatch('waiting/start', `create.${json.selection}`, {
       root: true,
     })
     const { message, data } = await betService.post(json)
@@ -68,7 +68,7 @@ const betPoint = async ({ commit, dispatch }: any, payload: any) => {
   } catch (e) {
     notifyException(e)
   } finally {
-    await dispatch('waiting/end', `create.${waitType}`, {
+    await dispatch('waiting/end', `create.${json.selection}`, {
       root: true,
     })
   }
