@@ -3336,9 +3336,13 @@ iframe {
     margin-bottom: 16px;
     padding: 12px 0;
   }
+  .book-date {
+    width: auto;
+  }
   .p-event__article__date {
-    margin-right: 16px;
+    margin-right: 30px;
     padding-bottom: 7px;
+    width: 100%;
   }
   .p-event__article__date::before {
     font-size: 20px;
@@ -4363,6 +4367,8 @@ iframe {
   .p-event__article__date {
     font-size: 13px;
     font-size: 1.3rem;
+    width: 100%;
+    margin-right: 45px;
   }
   .p-event__article__date::before {
     font-size: 16px;
