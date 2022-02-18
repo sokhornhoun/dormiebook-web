@@ -3404,6 +3404,8 @@ iframe {
     font-size: 1.8rem;
     -webkit-transition: .3s opacity;
     transition: .3s opacity;
+    display: flex;
+    justify-content: center;
   }
   .p-event__article__bet__form_bet {
     width: 90%;
@@ -3413,6 +3415,9 @@ iframe {
   }
   .p-event__article__bet__form__button__emphasis {
     margin-left: 4px;
+  }
+  .v-loading {
+    margin-right: 5px;
   }
   .p-wallet-address {
     width: 72%;

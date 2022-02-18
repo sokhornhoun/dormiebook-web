@@ -82,17 +82,19 @@
               <b-button
                 class="p-event__article__bet__form__button -betA"
                 type="button"
-                :disabled="!loggedIn && $waiting.is('create.loading')"
+                :disabled="!loggedIn && $waiting.is('create.A')"
                 @click="actionBetA"
               >
-                BET<span class="p-event__article__bet__form__button__emphasis"
-                  >A</span
-                ><template>
+                <template>
                   <pulse-loader
-                    :loading="$waiting.is('create.loading')"
+                    :loading="$waiting.is('create.A')"
                     size="16px"
+                    class="v-loading"
                   ></pulse-loader>
                 </template>
+                BET<span class="p-event__article__bet__form__button__emphasis"
+                  >A</span
+                >
               </b-button>
             </div>
             <div>
@@ -102,7 +104,11 @@
                 type="number"
                 :placeholder="$t('label.book.point')"
                 :error-messages="$errors.first('betPoint')"
-                :disabled="!loggedIn || $waiting.is('create.loading')"
+                :disabled="
+                  !loggedIn ||
+                  $waiting.is('create.A') ||
+                  $waiting.is('create.B')
+                "
                 class="p-event-text"
               />
             </div>
@@ -110,18 +116,19 @@
               <b-button
                 class="p-event__article__bet__form__button -betB"
                 type="button"
-                :disabled="!loggedIn && $waiting.is('create.loading')"
+                :disabled="!loggedIn && $waiting.is('create.B')"
                 @click="actionBetB"
               >
+                <template>
+                  <pulse-loader
+                    :loading="$waiting.is('create.B')"
+                    size="16px"
+                    class="v-loading"
+                  ></pulse-loader>
+                </template>
                 BET<span class="p-event__article__bet__form__button__emphasis"
                   >B</span
                 >
-                <template>
-                  <pulse-loader
-                    :loading="$waiting.is('create.loading')"
-                    size="16px"
-                  ></pulse-loader>
-                </template>
               </b-button>
             </div>
           </form>
@@ -140,7 +147,7 @@ import mixinBet from '~/mixins/bet'
 
 @Component({
   components: { MBTextField },
-  mixins: [mixinBook, mixinBet]
+  mixins: [mixinBook, mixinBet],
 })
 export default class BookDetail extends Vue {
   async fetch(ctx: Context) {
