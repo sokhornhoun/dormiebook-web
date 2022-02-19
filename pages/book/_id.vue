@@ -73,11 +73,11 @@
             締切日時
             {{ detail.deadline | simpleDateFormat('YYYY-MM-DD HH:mm') }}
           </div>
-          <div v-if="!isDisplay" class="p-event__article_title">
+          <div v-if="!isDisplay()" class="p-event__article_title">
             {{ getTextResult(detail) }}
           </div>
           <form
-            v-if="isDisplay"
+            v-if="isDisplay()"
             class="p-event__article__bet__form p-event__article__bet__form_bet"
           >
             <div class="p-event__article__bet__form__button__outer">
