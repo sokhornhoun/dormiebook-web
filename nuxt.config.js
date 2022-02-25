@@ -62,12 +62,9 @@ export default {
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
   plugins: [
-    // { src: '~/plugins/composition-api'},
     { src: '~/plugins/components', mode: 'client' },
     { src: '~/plugins/axios' },
     { src: '~/plugins/filters' },
-    { src: '~/plugins/directives' },
-    { src: '~/plugins/injects' },
     { src: '~/plugins/notification' },
   ],
 
@@ -80,7 +77,6 @@ export default {
     '@nuxt/typescript-build',
     // https://go.nuxtjs.dev/stylelint
     '@nuxtjs/stylelint-module',
-    '@nuxtjs/date-fns',
     '@nuxtjs/google-fonts',
     '@aceforth/nuxt-optimized-images',
     '@nuxtjs/moment',
@@ -88,7 +84,6 @@ export default {
 
   // Modules: https://go.nuxtjs.dev/config-modules
   modules: [
-    // 'laravel-vue-form-validator/nuxt',
     'vue-api-queries/nuxt',
     // https://go.nuxtjs.dev/axios
     '@nuxtjs/axios',
@@ -96,7 +91,6 @@ export default {
     '@nuxtjs/universal-storage',
     'vue-waiting/nuxt',
     '@nuxtjs/recaptcha',
-    // 'bootstrap-vue/nuxt',
     '@nuxtjs/i18n',
   ],
   i18n,

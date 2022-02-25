@@ -10,7 +10,7 @@ import {
   cloneDeep,
   isUndefined,
 } from 'lodash'
-import { BaseProxy as HttpProxy } from 'laravel-vue-form-validator'
+import { BaseProxy as HttpProxy } from 'vue-api-queries'
 
 export interface UpdatedPayload {
   id: string | number
