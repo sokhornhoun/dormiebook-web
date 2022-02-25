@@ -24,8 +24,7 @@
       "@nuxtjs/recaptcha",
       "@nuxtjs/i18n",
       "@nuxtjs/moment",
-      "vue-api-queries",
-      "@nuxt/image"
+      "vue-api-queries"
     ]
   },
   "exclude": ["node_modules", ".nuxt", "dist"]

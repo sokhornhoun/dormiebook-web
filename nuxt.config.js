@@ -78,7 +78,6 @@ export default {
     // https://go.nuxtjs.dev/stylelint
     '@nuxtjs/stylelint-module',
     '@nuxtjs/google-fonts',
-    '@nuxt/image',
     '@nuxtjs/moment',
   ],
 
