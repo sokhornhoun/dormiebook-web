@@ -1,5 +1,4 @@
 import { notifyException,  isValidJson, parseLodash } from '~/util'
-import { Validator } from 'laravel-vue-form-validator'
 
 const auth = async ({ dispatch }: any, payload: any) => {
   const { waitType = 'loading', data } = payload

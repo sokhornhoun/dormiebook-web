@@ -1,10 +1,8 @@
 import maps from './maps'
-import time from './time'
 import icons from './icons'
 import theme from './theme'
 import toolbar from './toolbar'
 import analytics from './analytics'
-import currencies from './currencies'
 import navigation from './navigation'
 import axios from './axios'
 import proxy from './proxy'
@@ -25,9 +23,6 @@ export default {
   // google maps
   maps,
 
-  // time configs
-  time,
-
   // icon libraries
   icons,
 
@@ -39,9 +34,6 @@ export default {
 
   // analytics configs
   analytics,
-
-  // currencies configs
-  currencies,
 
   // navigation configs
   navigation,
