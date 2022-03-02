@@ -32,9 +32,6 @@ export default function (ctx: Context) {
       })
     } else if (error.response?.status === 429) {
       notify({ type: NotifyType.ERROR, text: error.response.data.message })
-    } else if (code === 401) {
-      app.$auth.reset()
-      app.localePath({ name: 'login' })
     } else if (code === 404) {
       ctx.error({ statusCode: 404, message: 'Page not found'})
     } else if (code === 500) {
