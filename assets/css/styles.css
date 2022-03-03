@@ -3414,6 +3414,9 @@ iframe {
   .p-event__article__bet__form_bet {
     width: 90%;
   }
+  .p-event__article__bet__form_bet .c-form__title-smg{
+    position: absolute;
+  }
   .p-event__article__bet__form__button:hover {
     opacity: .7;
   }
