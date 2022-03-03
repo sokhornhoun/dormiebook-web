@@ -27,9 +27,6 @@
         <div class="p-news__article__body">
           <img :src="detail.icon" class="p-news-img" alt="" />
           <div class="p-news-content" v-html="detail.content"></div>
-          <div class="p-news__article__picture">
-            <img :src="detail.icon" alt="" />
-          </div>
         </div>
         <div class="p-news__article__return">
           <nuxt-link
