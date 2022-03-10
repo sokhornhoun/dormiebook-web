@@ -1,0 +1,11 @@
+import { BaseProxy } from 'vue-api-queries'
+
+export class CoinService extends BaseProxy {
+  constructor(props = {}) {
+    super('coins', props)
+  }
+
+  async exchange(payload: Record<string, any>) {
+    return await this.submit('post', `/exchange`, payload)
+  }
+}

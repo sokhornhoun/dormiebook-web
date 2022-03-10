@@ -70,7 +70,7 @@
             <nuxt-link
               :to="localePath({ name: 'deposit' })"
               class="l-header__nav__link"
-              >{{ $t('menu.navbar.deposit') }}</nuxt-link
+              >{{ $t(coin) }}</nuxt-link
             >
           </li>
           <li v-if="loggedIn" class="l-header__nav__item is-sp">

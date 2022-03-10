@@ -6,7 +6,7 @@
         <dt class="p-deposit__point__title">所持ポイント</dt>
         <dd class="p-deposit__point__display">000,000,000 pt</dd>
       </dl>
-      <form class="c-mypage__form" action="">
+      <form class="c-mypage__form" @submit.prevent="onDeposit">
         <div class="c-mypage__form__inner">
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">購入通貨種別選択</dt>
@@ -14,10 +14,15 @@
               <div
                 class="c-mypage__form__select__pulldown c-form-pulldown__outer"
               >
-                <select class="c-form-pulldown" name="select_currency">
-                  <option value="1">BTC</option>
-                  <option value="2">ETH</option>
-                  <option value="3">USDT</option>
+                <select
+                  v-model="change.from"
+                  class="c-form-pulldown"
+                  name="select_currency"
+                  @change="onChangeSelectCurrencies"
+                >
+                  <option value="BTC">BTC</option>
+                  <option value="ETH">ETH</option>
+                  <option value="USDT">USDT</option>
                 </select>
               </div>
             </dd>
@@ -25,13 +30,14 @@
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">通貨レート</dt>
             <dd class="c-mypage__form__select__body">
-              <span class="c-mypage__rate">$34,924.30</span>
+              <span class="c-mypage__rate">${{ total }}</span>
             </dd>
           </dl>
         </div>
         <div class="p-deposit__select">
           <label class="p-deposit__select__point">
             <input
+              v-model="change.amount"
               class="p-deposit__select__point__radio"
               type="radio"
               name="point"
@@ -42,6 +48,7 @@
           </label>
           <label class="p-deposit__select__point">
             <input
+              v-model="change.amount"
               class="p-deposit__select__point__radio"
               type="radio"
               name="point"
@@ -52,6 +59,7 @@
           </label>
           <label class="p-deposit__select__point">
             <input
+              v-model="change.amount"
               class="p-deposit__select__point__radio"
               type="radio"
               name="point"
@@ -62,6 +70,7 @@
           </label>
           <label class="p-deposit__select__point">
             <input
+              v-model="change.amount"
               class="p-deposit__select__point__radio"
               type="radio"
               name="point"
@@ -72,6 +81,7 @@
           </label>
           <label class="p-deposit__select__point">
             <input
+              v-model="change.amount"
               class="p-deposit__select__point__radio"
               type="radio"
               name="point"
@@ -82,6 +92,7 @@
           </label>
           <label class="p-deposit__select__point">
             <input
+              v-model="change.amount"
               class="p-deposit__select__point__radio"
               type="radio"
               name="point"
@@ -120,5 +131,24 @@
 import { Component, Vue } from 'nuxt-property-decorator'
 
 @Component
-export default class Deposit extends Vue {}
+export default class Deposit extends Vue {
+  total = ''
+  change = {
+    from: 'BTC',
+    amount: '',
+    to: 'LTCT',
+    type: 'deposit',
+  }
+
+  onDeposit() {
+    console.log('deposit')
+  }
+
+  async onChangeSelectCurrencies() {
+    const resp = await this.$store.dispatch('coins/exchange', {
+      data: this.change,
+    })
+    this.total = resp.data.total
+  }
+}
 </script>
