@@ -7,10 +7,10 @@ export default class extends Vue {
     let transactionTranslate: any
     switch (state) {
       case 'Deposit':
-        transactionTranslate = this.$i18n.t('label.history.transaction.coins')
+        transactionTranslate = this.$i18n.t('label.history.transaction.deposit')
         break
       case 'Withdrawal':
-        transactionTranslate = this.$i18n.t('label.history.transaction.coins')
+        transactionTranslate = this.$i18n.t('label.history.transaction.deposit')
         break
       case 'Bet':
         transactionTranslate = this.$i18n.t('label.history.transaction.bet')
