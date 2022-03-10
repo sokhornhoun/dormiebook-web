@@ -35,71 +35,20 @@
           </dl>
         </div>
         <div class="p-deposit__select">
-          <label class="p-deposit__select__point">
+          <label
+            v-for="amount in amounts"
+            :key="amount.value"
+            class="p-deposit__select__point"
+          >
             <input
               v-model="change.amount"
               class="p-deposit__select__point__radio"
               type="radio"
               name="point"
-              value="1000"
+              :value="amount.value"
             />
-            <img src="http://placehold.jp/ccc/554x356.png" />
-            1,000 pt
-          </label>
-          <label class="p-deposit__select__point">
-            <input
-              v-model="change.amount"
-              class="p-deposit__select__point__radio"
-              type="radio"
-              name="point"
-              value="5000"
-            />
-            <img src="http://placehold.jp/bbb/bbb/554x356.png" />
-            5,000 pt
-          </label>
-          <label class="p-deposit__select__point">
-            <input
-              v-model="change.amount"
-              class="p-deposit__select__point__radio"
-              type="radio"
-              name="point"
-              value="10000"
-            />
-            <img src="http://placehold.jp/ccc/554x356.png" />
-            10,000 pt
-          </label>
-          <label class="p-deposit__select__point">
-            <input
-              v-model="change.amount"
-              class="p-deposit__select__point__radio"
-              type="radio"
-              name="point"
-              value="20000"
-            />
-            <img src="http://placehold.jp/ddd/ddd/554x356.png" />
-            20,000 pt
-          </label>
-          <label class="p-deposit__select__point">
-            <input
-              v-model="change.amount"
-              class="p-deposit__select__point__radio"
-              type="radio"
-              name="point"
-              value="50000"
-            />
-            <img src="http://placehold.jp/ccc/554x356.png" />
-            50,000 pt
-          </label>
-          <label class="p-deposit__select__point">
-            <input
-              v-model="change.amount"
-              class="p-deposit__select__point__radio"
-              type="radio"
-              name="point"
-              value="100000"
-            />
-            <img src="http://placehold.jp/ddd/ddd/554x356.png" />
-            100,000 pt
+            <img :src="amount.img" :alt="amount.img" />
+            {{ amount.text }}
           </label>
         </div>
         <div class="c-mypage__form__inner">
@@ -140,6 +89,39 @@ export default class Deposit extends Vue {
     type: 'deposit',
   }
 
+  amounts = [
+    {
+      value: 1000,
+      text: '1,000 pt',
+      img: 'http://placehold.jp/ddd/ddd/554x356.png',
+    },
+    {
+      value: 5000,
+      text: '5,000 pt',
+      img: 'http://placehold.jp/ddd/ddd/554x356.png',
+    },
+    {
+      value: 10000,
+      text: '10,000 pt',
+      img: 'http://placehold.jp/ddd/ddd/554x356.png',
+    },
+    {
+      value: 20000,
+      text: '20,000 pt',
+      img: 'http://placehold.jp/ddd/ddd/554x356.png',
+    },
+    {
+      value: 50000,
+      text: '50,000 pt',
+      img: 'http://placehold.jp/ddd/ddd/554x356.png',
+    },
+    {
+      value: 100000,
+      text: '100,000 pt',
+      img: 'http://placehold.jp/ddd/ddd/554x356.png',
+    },
+  ]
+
   onDeposit() {
     console.log('deposit')
   }
@@ -148,7 +130,9 @@ export default class Deposit extends Vue {
     const resp = await this.$store.dispatch('coins/exchange', {
       data: this.change,
     })
-    this.total = resp.data.total
+    if (resp && resp.data) {
+      this.total = resp.data.total
+    }
   }
 }
 </script>
