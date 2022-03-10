@@ -4,7 +4,7 @@
       <h1 class="c-mypage__heading">入金</h1>
       <dl class="p-deposit__point">
         <dt class="p-deposit__point__title">所持ポイント</dt>
-        <dd class="p-deposit__point__display">000,000,000 pt</dd>
+        <dd class="p-deposit__point__display">{{ walletAddress.points }} pt</dd>
       </dl>
       <form class="c-mypage__form" @submit.prevent="onDeposit">
         <div class="c-mypage__form__inner">
@@ -60,9 +60,13 @@
               <div
                 class="c-mypage__form__select__pulldown c-form-pulldown__outer"
               >
-                <select class="c-form-pulldown" name="walletaddress">
-                  <option value="1">ウォレットアドレス1</option>
-                  <option value="2">ウォレットアドレス2</option>
+                <select v-model="selectWalletAddress" class="c-form-pulldown">
+                  <option
+                    v-for="wallet in walletAddress.wallets"
+                    :key="wallet.id"
+                  >
+                    {{ wallet.currency }} {{ wallet.address }}
+                  </option>
                 </select>
               </div>
             </dd>
@@ -78,10 +82,13 @@
 
 <script lang="ts">
 import { Component, Vue } from 'nuxt-property-decorator'
+import { Context } from '@nuxt/types'
+import { cloneDeep } from 'lodash'
 
 @Component
 export default class Deposit extends Vue {
   total = ''
+  selectWalletAddress = ''
   change = {
     from: 'BTC',
     amount: '',
@@ -121,6 +128,14 @@ export default class Deposit extends Vue {
       img: 'http://placehold.jp/ddd/ddd/554x356.png',
     },
   ]
+
+  async fetch(ctx: Context) {
+    await ctx.store.dispatch('profile/detail')
+  }
+
+  get walletAddress() {
+    return cloneDeep(this.$store.getters['profile/detail'])
+  }
 
   onDeposit() {
     console.log('deposit')
