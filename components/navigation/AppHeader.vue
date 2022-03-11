@@ -87,6 +87,16 @@
           </button>
         </div>
       </nav>
+      <div class="media-body d-lg-block">
+        <b-button
+          class="mx-1 text-white"
+          variant="success"
+          size="sm"
+          v-b-modal.translate-modal
+        >
+          Button
+        </b-button>
+      </div>
       <div v-if="loggedIn" class="l-header__button">
         <input
           id="header-member-check"

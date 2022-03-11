@@ -38,6 +38,7 @@
     "vue-api-queries": "^1.2.1",
     "vue-ctk-date-time-picker": "^2.5.0",
     "vue-datepicker": "^1.3.0",
+    "vue-google-translate": "^0.0.13",
     "vue-notification": "^1.3.20",
     "vue-slick-carousel": "^1.0.6",
     "vue-spinner": "^1.0.4",
