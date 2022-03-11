@@ -65,11 +65,11 @@
           </dl>
         </div>
         <div class="c-mypage__form__inner">
-          <dl class="c-mypage__form__select">
-            <dt class="c-mypage__form__select__title">
+          <div class="c-mypage__form__select">
+            <div class="c-mypage__form__select__title">
               ウォレットアドレス選択
-            </dt>
-            <dd class="c-mypage__form__select__body">
+            </div>
+            <div class="c-mypage__form__select__body">
               <div
                 class="c-mypage__form__select__pulldown c-form-pulldown__outer"
               >
@@ -79,8 +79,15 @@
                   </option>
                 </select>
               </div>
-            </dd>
-          </dl>
+              <div
+                v-if="$errors.first('wallet')"
+                class="c-form__title c-form__title-smg"
+                style="color: red"
+              >
+                {{ $errors.first('wallet') }}
+              </div>
+            </div>
+          </div>
         </div>
         <div class="c-button__outer">
           <button class="c-mypage__submit c-button" type="submit">出金</button>
@@ -97,7 +104,7 @@ import { cloneDeep } from 'lodash'
 
 @Component
 export default class Withdrawal extends Vue {
-  totalPoint = ''
+  totalPoint = 0
   wallet = ''
   wallets = []
   selectCurrency = {
