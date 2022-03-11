@@ -1,0 +1,37 @@
+import { EXCHANGE, DEPOSIT } from './mutation-types'
+import { CoinService } from '~/services'
+import { notifyException, notifySuccess } from '~/util'
+
+const coinService = new CoinService()
+
+export const exchange = async ({ commit }: any, payload: any) => {
+  const { data } = payload
+  try {
+    const resp = await coinService.exchange(data)
+    if (resp.success) {
+      commit(EXCHANGE, resp.data)
+      return resp
+    }
+  } catch (e) {
+    notifyException(e)
+  }
+}
+
+export const deposit = async ({ commit }: any, payload: any) => {
+  const { data } = payload
+  try {
+    const resp = await coinService.deposit(data)
+    if (resp.success) {
+      notifySuccess({ text: resp.message })
+    }
+    commit(DEPOSIT, resp.data)
+    return resp
+  } catch (e) {
+    notifyException(e)
+  }
+}
+
+export default {
+  exchange,
+  deposit,
+}
