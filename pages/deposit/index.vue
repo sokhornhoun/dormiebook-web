@@ -52,13 +52,6 @@
             />
             <img :src="amount.img" :alt="amount.img" />
             {{ amount.text }}
-            <div
-              v-if="$errors.first('amount')"
-              class="c-form__title c-form__title-smg"
-              style="color: red"
-            >
-              {{ $errors.first('amount') }}
-            </div>
           </label>
         </div>
         <div class="c-mypage__form__inner">
@@ -72,7 +65,7 @@
               >
                 <select v-model="wallet" class="c-form-pulldown">
                   <option
-                    v-for="wallet in walletAddress.wallets"
+                    v-for="wallet in wallets"
                     :key="wallet.id"
                   >
                     {{ wallet.address }}
@@ -102,32 +95,23 @@
 </template>
 
 <script lang="ts">
-import { Component, mixins } from 'nuxt-property-decorator'
+import { Component, Vue } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
 import { cloneDeep } from 'lodash'
-import ValidatorJs from '~/classable/validator-js'
 
 @Component
-export default class Deposit extends mixins(ValidatorJs) {
+export default class Deposit extends Vue {
   purchaseStatus = false
   purchase = {}
 
   total = ''
   wallet = ''
+  wallets = []
   change = {
     from: 'USDT',
-    amount: '',
+    amount: 0,
     to: 'LTCT',
     type: 'deposit',
-  }
-
-  validator = {
-    rules: {
-      wallet: {
-        currency: 'required',
-        address: 'required',
-      },
-    },
   }
 
   amounts = [
@@ -171,6 +155,12 @@ export default class Deposit extends mixins(ValidatorJs) {
     return cloneDeep(this.$store.getters['profile/detail'])
   }
 
+  mounted() {
+    this.change.amount = this.amounts[0].value
+    this.onChangeAmount()
+    this.getWalletsByCurrency()
+  }
+
   async onDeposit() {
     const resp = await this.$store.dispatch('coins/exchange', {
       data: this.change,
@@ -204,6 +194,11 @@ export default class Deposit extends mixins(ValidatorJs) {
     if (resp && resp.data) {
       this.total = resp.data.total
     }
+    this.getWalletsByCurrency()
+  }
+
+  getWalletsByCurrency() {
+    this.wallets = this.walletAddress.wallets.filter((wallet: any) => wallet.currency === this.change.to)
   }
 }
 </script>
