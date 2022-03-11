@@ -103,7 +103,7 @@
                   >
                     <option value="ETH">ETH</option>
                     <option value="BTC">BTC</option>
-                    <option value="USDT">USDT</option>
+                    <option value="LTCT">LTCT</option>
                   </select>
                 </div>
               </dd>
