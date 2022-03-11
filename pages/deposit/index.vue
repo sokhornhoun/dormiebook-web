@@ -72,11 +72,11 @@
                   </option>
                 </select>
                 <div
-                  v-if="$errors.first(['address', 'wallet.address'])"
+                  v-if="getWalletMessage('address')"
                   class="c-form__title c-form__title-smg"
                   style="color: red"
                 >
-                  {{ $errors.first(['address', 'wallet.address']) }}
+                  {{ getWalletMessage('address') }}
                 </div>
               </div>
             </dd>
@@ -155,6 +155,10 @@ export default class Deposit extends Vue {
     return cloneDeep(this.$store.getters['profile/detail'])
   }
 
+  get errors(): any {
+    return this.$errors.all()
+  }
+
   mounted() {
     this.change.amount = this.amounts[0].value
     this.onChangeAmount()
@@ -166,7 +170,6 @@ export default class Deposit extends Vue {
       data: this.change,
     })
     if (resp && resp.data) {
-      // if (this.checkValidate() !== null) return
       const json = await this.$store.dispatch('coins/deposit', {
         data: {
           paymentCurrency: this.change.to,
@@ -199,6 +202,22 @@ export default class Deposit extends Vue {
 
   getWalletsByCurrency() {
     this.wallets = this.walletAddress.wallets.filter((wallet: any) => wallet.currency === this.change.to)
+  }
+
+  getWalletMessage(key: string) {
+    if (!this.errors.wallet) {
+      return null
+    }
+    if (!this.errors.wallet.length) {
+      return null
+    }
+    if (!this.errors.wallet[0]) {
+      return null
+    }
+    if (!this.errors.wallet[0][key]) {
+      return null
+    }
+    return this.errors.wallet[0][key]
   }
 }
 </script>
