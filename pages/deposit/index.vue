@@ -52,6 +52,13 @@
             />
             <img :src="amount.img" :alt="amount.img" />
             {{ amount.text }}
+            <div
+              v-if="$errors.first('amount')"
+              class="c-form__title c-form__title-smg"
+              style="color: red"
+            >
+              {{ $errors.first('amount') }}
+            </div>
           </label>
         </div>
         <div class="c-mypage__form__inner">
@@ -71,6 +78,13 @@
                     {{ wallet.address }}
                   </option>
                 </select>
+                <div
+                  v-if="$errors.first(['address', 'wallet.address'])"
+                  class="c-form__title c-form__title-smg"
+                  style="color: red"
+                >
+                  {{ $errors.first(['address', 'wallet.address']) }}
+                </div>
               </div>
             </dd>
           </dl>
@@ -88,12 +102,13 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue } from 'nuxt-property-decorator'
+import { Component, mixins } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
 import { cloneDeep } from 'lodash'
+import ValidatorJs from '~/classable/validator-js'
 
 @Component
-export default class Deposit extends Vue {
+export default class Deposit extends mixins(ValidatorJs) {
   purchaseStatus = false
   purchase = {}
 
@@ -104,6 +119,15 @@ export default class Deposit extends Vue {
     amount: '',
     to: 'LTCT',
     type: 'deposit',
+  }
+
+  validator = {
+    rules: {
+      wallet: {
+        currency: 'required',
+        address: 'required',
+      },
+    },
   }
 
   amounts = [
@@ -152,6 +176,7 @@ export default class Deposit extends Vue {
       data: this.change,
     })
     if (resp && resp.data) {
+      if (this.checkValidate() !== null) return
       const json = await this.$store.dispatch('coins/deposit', {
         data: {
           paymentCurrency: this.change.to,
