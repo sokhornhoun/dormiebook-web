@@ -68,7 +68,7 @@
                     v-for="wallet in wallets"
                     :key="wallet.id"
                   >
-                    {{ wallet.address }}
+                    {{ getTruncate(wallet.address) }}
                   </option>
                 </select>
                 <div
@@ -218,6 +218,11 @@ export default class Deposit extends Vue {
       return null
     }
     return this.errors.wallet[0][key]
+  }
+
+  getTruncate(value: any) {
+    const length = 25
+    return value.length > length ? value.substring(0, length) + '...' : value
   }
 }
 </script>
