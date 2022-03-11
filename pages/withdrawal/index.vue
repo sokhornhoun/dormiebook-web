@@ -74,8 +74,8 @@
                 class="c-mypage__form__select__pulldown c-form-pulldown__outer"
               >
                 <select v-model="wallet" class="c-form-pulldown">
-                  <option v-for="wallet in detailUser.wallets" :key="wallet.id">
-                    {{ wallet.address }}
+                  <option v-for="wallet in wallets" :key="wallet.id">
+                    {{ getTruncate(wallet.address) }}
                   </option>
                 </select>
               </div>
@@ -99,11 +99,16 @@ import { cloneDeep } from 'lodash'
 export default class Withdrawal extends Vue {
   totalPoint = ''
   wallet = ''
+  wallets = []
   selectCurrency = {
     from: 'USDT',
-    amount: '',
+    amount: 0,
     to: 'LTCT',
     type: 'withdraw',
+  }
+
+  mounted() {
+    this.getWalletsByCurrency()
   }
 
   @Watch('selectCurrency.amount', { immediate: true, deep: true })
@@ -133,6 +138,13 @@ export default class Withdrawal extends Vue {
     if (resp && resp.data) {
       this.totalPoint = resp.data.total
     }
+    this.getWalletsByCurrency()
+  }
+
+  getWalletsByCurrency() {
+    this.wallets = this.detailUser.wallets.filter(
+      (wallet: any) => wallet.currency === this.selectCurrency.to
+    )
   }
 
   async onWithdrawal() {
@@ -150,6 +162,11 @@ export default class Withdrawal extends Vue {
         },
       })
     }
+  }
+
+  getTruncate(value: any) {
+    const length = 25
+    return value.length > length ? value.substring(0, length) + '...' : value
   }
 }
 </script>
