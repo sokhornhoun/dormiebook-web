@@ -176,7 +176,7 @@ export default class Deposit extends mixins(ValidatorJs) {
       data: this.change,
     })
     if (resp && resp.data) {
-      if (this.checkValidate() !== null) return
+      // if (this.checkValidate() !== null) return
       const json = await this.$store.dispatch('coins/deposit', {
         data: {
           paymentCurrency: this.change.to,
