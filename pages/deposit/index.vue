@@ -52,13 +52,6 @@
             />
             <img :src="amount.img" :alt="amount.img" />
             {{ amount.text }}
-            <div
-              v-if="$errors.first('amount')"
-              class="c-form__title c-form__title-smg"
-              style="color: red"
-            >
-              {{ $errors.first('amount') }}
-            </div>
           </label>
         </div>
         <div class="c-mypage__form__inner">
@@ -72,18 +65,18 @@
               >
                 <select v-model="wallet" class="c-form-pulldown">
                   <option
-                    v-for="wallet in walletAddress.wallets"
+                    v-for="wallet in wallets"
                     :key="wallet.id"
                   >
                     {{ wallet.address }}
                   </option>
                 </select>
                 <div
-                  v-if="$errors.first(['address', 'wallet.address'])"
+                  v-if="getWalletMessage('address')"
                   class="c-form__title c-form__title-smg"
                   style="color: red"
                 >
-                  {{ $errors.first(['address', 'wallet.address']) }}
+                  {{ getWalletMessage('address') }}
                 </div>
               </div>
             </dd>
@@ -102,32 +95,23 @@
 </template>
 
 <script lang="ts">
-import { Component, mixins } from 'nuxt-property-decorator'
+import { Component, Vue } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
 import { cloneDeep } from 'lodash'
-import ValidatorJs from '~/classable/validator-js'
 
 @Component
-export default class Deposit extends mixins(ValidatorJs) {
+export default class Deposit extends Vue {
   purchaseStatus = false
   purchase = {}
 
   total = ''
   wallet = ''
+  wallets = []
   change = {
     from: 'USDT',
-    amount: '',
+    amount: 0,
     to: 'LTCT',
     type: 'deposit',
-  }
-
-  validator = {
-    rules: {
-      wallet: {
-        currency: 'required',
-        address: 'required',
-      },
-    },
   }
 
   amounts = [
@@ -171,12 +155,21 @@ export default class Deposit extends mixins(ValidatorJs) {
     return cloneDeep(this.$store.getters['profile/detail'])
   }
 
+  get errors(): any {
+    return this.$errors.all()
+  }
+
+  mounted() {
+    this.change.amount = this.amounts[0].value
+    this.onChangeAmount()
+    this.getWalletsByCurrency()
+  }
+
   async onDeposit() {
     const resp = await this.$store.dispatch('coins/exchange', {
       data: this.change,
     })
     if (resp && resp.data) {
-      if (this.checkValidate() !== null) return
       const json = await this.$store.dispatch('coins/deposit', {
         data: {
           paymentCurrency: this.change.to,
@@ -204,6 +197,27 @@ export default class Deposit extends mixins(ValidatorJs) {
     if (resp && resp.data) {
       this.total = resp.data.total
     }
+    this.getWalletsByCurrency()
+  }
+
+  getWalletsByCurrency() {
+    this.wallets = this.walletAddress.wallets.filter((wallet: any) => wallet.currency === this.change.to)
+  }
+
+  getWalletMessage(key: string) {
+    if (!this.errors.wallet) {
+      return null
+    }
+    if (!this.errors.wallet.length) {
+      return null
+    }
+    if (!this.errors.wallet[0]) {
+      return null
+    }
+    if (!this.errors.wallet[0][key]) {
+      return null
+    }
+    return this.errors.wallet[0][key]
   }
 }
 </script>
