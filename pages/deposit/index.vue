@@ -191,11 +191,13 @@ export default class Deposit extends Vue {
   }
 
   async onChangeSelectCurrencies() {
-    const resp = await this.$store.dispatch('coins/exchange', {
-      data: this.change,
-    })
-    if (resp && resp.data) {
-      this.total = resp.data.total
+    if (this.change.amount) {
+      const resp = await this.$store.dispatch('coins/exchange', {
+        data: this.change,
+      })
+      if (resp && resp.data) {
+        this.total = resp.data.total
+      }
     }
     this.getWalletsByCurrency()
   }
