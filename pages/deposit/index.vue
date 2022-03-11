@@ -75,7 +75,7 @@
                     v-for="wallet in walletAddress.wallets"
                     :key="wallet.id"
                   >
-                    {{ wallet.address }}
+                    {{ getTruncate(wallet.address) }}
                   </option>
                 </select>
                 <div
@@ -204,6 +204,11 @@ export default class Deposit extends mixins(ValidatorJs) {
     if (resp && resp.data) {
       this.total = resp.data.total
     }
+  }
+
+  getTruncate(value: any) {
+    const length = 25
+    return value.length > length ? value.substring(0, length) + '...' : value
   }
 }
 </script>
