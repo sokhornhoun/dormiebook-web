@@ -8,4 +8,8 @@ export class CoinService extends BaseProxy {
   async exchange(payload: Record<string, any>) {
     return await this.submit('post', `/exchange`, payload)
   }
+
+  async deposit(payload: Record<string, any>) {
+    return await this.submit('post', `/deposits`, payload)
+  }
 }

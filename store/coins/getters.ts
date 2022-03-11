@@ -1,3 +1,4 @@
 export default {
   exchange: (state: { exchange: any }) => state.exchange,
+  deposit: (state: { deposit: any }) => state.deposit,
 }

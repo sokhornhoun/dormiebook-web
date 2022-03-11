@@ -4,7 +4,9 @@
       <h1 class="c-mypage__heading">入金</h1>
       <dl class="p-deposit__point">
         <dt class="p-deposit__point__title">所持ポイント</dt>
-        <dd class="p-deposit__point__display">{{ walletAddress.points }} pt</dd>
+        <dd class="p-deposit__point__display">
+          {{ walletAddress.freePoints + walletAddress.points }} pt
+        </dd>
       </dl>
       <form class="c-mypage__form" @submit.prevent="onDeposit">
         <div class="c-mypage__form__inner">
@@ -15,14 +17,14 @@
                 class="c-mypage__form__select__pulldown c-form-pulldown__outer"
               >
                 <select
-                  v-model="change.from"
+                  v-model="change.to"
                   class="c-form-pulldown"
                   name="select_currency"
                   @change="onChangeSelectCurrencies"
                 >
                   <option value="BTC">BTC</option>
                   <option value="ETH">ETH</option>
-                  <option value="USDT">USDT</option>
+                  <option value="LTCT">LTCT</option>
                 </select>
               </div>
             </dd>
@@ -30,7 +32,7 @@
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">通貨レート</dt>
             <dd class="c-mypage__form__select__body">
-              <span class="c-mypage__rate">${{ total }}</span>
+              <span class="c-mypage__rate">{{ total }}</span>
             </dd>
           </dl>
         </div>
@@ -46,6 +48,7 @@
               type="radio"
               name="point"
               :value="amount.value"
+              @change="onChangeAmount"
             />
             <img :src="amount.img" :alt="amount.img" />
             {{ amount.text }}
@@ -60,12 +63,12 @@
               <div
                 class="c-mypage__form__select__pulldown c-form-pulldown__outer"
               >
-                <select v-model="selectWalletAddress" class="c-form-pulldown">
+                <select v-model="wallet" class="c-form-pulldown">
                   <option
                     v-for="wallet in walletAddress.wallets"
                     :key="wallet.id"
                   >
-                    {{ wallet.currency }} {{ wallet.address }}
+                    {{ wallet.address }}
                   </option>
                 </select>
               </div>
@@ -76,6 +79,10 @@
           <button class="c-mypage__submit c-button" type="submit">購入</button>
         </div>
       </form>
+      <pages-deposit-deposti-form-info
+        :show="purchaseStatus"
+        :purchase="purchase"
+      />
     </div>
   </section>
 </template>
@@ -87,10 +94,13 @@ import { cloneDeep } from 'lodash'
 
 @Component
 export default class Deposit extends Vue {
+  purchaseStatus = false
+  purchase = {}
+
   total = ''
-  selectWalletAddress = ''
+  wallet = ''
   change = {
-    from: 'BTC',
+    from: 'USDT',
     amount: '',
     to: 'LTCT',
     type: 'deposit',
@@ -137,8 +147,29 @@ export default class Deposit extends Vue {
     return cloneDeep(this.$store.getters['profile/detail'])
   }
 
-  onDeposit() {
-    console.log('deposit')
+  async onDeposit() {
+    const resp = await this.$store.dispatch('coins/exchange', {
+      data: this.change,
+    })
+    if (resp && resp.data) {
+      const json = await this.$store.dispatch('coins/deposit', {
+        data: {
+          paymentCurrency: this.change.to,
+          purchasedPoints: resp.data.amount,
+          paymentFee: resp.data.transactionFee,
+          paymentAmount: resp.data.total,
+          wallet: this.wallet,
+        },
+      })
+      if (json && json.data) {
+        this.purchase = json.data
+        this.purchaseStatus = true
+      }
+    }
+  }
+
+  async onChangeAmount() {
+    await this.onChangeSelectCurrencies()
   }
 
   async onChangeSelectCurrencies() {
