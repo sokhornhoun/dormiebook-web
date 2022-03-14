@@ -5,7 +5,11 @@
       <dl class="p-deposit__point">
         <dt class="p-deposit__point__title">所持ポイント</dt>
         <dd class="p-deposit__point__display">
-          {{ walletAddress.freePoints + walletAddress.points }} pt
+          {{
+            (walletAddress.freePoints + walletAddress.points)
+              | simpleFormatCurrency
+          }}
+          pt
         </dd>
       </dl>
       <form class="c-mypage__form" @submit.prevent="onDeposit">
@@ -64,10 +68,7 @@
                 class="c-mypage__form__select__pulldown c-form-pulldown__outer"
               >
                 <select v-model="wallet" class="c-form-pulldown">
-                  <option
-                    v-for="wallet in wallets"
-                    :key="wallet.id"
-                  >
+                  <option v-for="wallet in wallets" :key="wallet.id">
                     {{ getTruncate(wallet.address) }}
                   </option>
                 </select>
@@ -203,7 +204,9 @@ export default class Deposit extends Vue {
   }
 
   getWalletsByCurrency() {
-    this.wallets = this.walletAddress.wallets.filter((wallet: any) => wallet.currency === this.change.to)
+    this.wallets = this.walletAddress.wallets.filter(
+      (wallet: any) => wallet.currency === this.change.to
+    )
   }
 
   getWalletMessage(key: string) {
