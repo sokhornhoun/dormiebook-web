@@ -46,9 +46,9 @@ export const withdrawal = async ({ commit }: any, payload: any) => {
   }
 }
 
-const rate = async ({ commit }: any, value: any) => {
+const rate = async ({ commit }: any, payload: any) => {
   try {
-    const resp = await coinService.rate(value)
+    const resp = await coinService.rate(payload)
     commit(ALL, resp.data)
     return resp
   } catch (e) {
