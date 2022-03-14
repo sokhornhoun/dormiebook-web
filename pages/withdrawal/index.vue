@@ -11,10 +11,12 @@
         </dl>
         <dl class="p-payment__point__item">
           <dt class="p-payment__point__title">所持ポイント</dt>
-          <dd class="p-payment__point__display">000,000,000 pt</dd>
+          <dd class="p-payment__point__display">
+            {{ detailUser.points | simpleFormatCurrency }} pt
+          </dd>
         </dl>
       </div>
-      <form class="c-mypage__form" action="">
+      <form class="c-mypage__form" @submit.prevent="onWithdrawal">
         <div class="c-mypage__form__inner">
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">出金通貨種別選択</dt>
@@ -22,11 +24,14 @@
               <div
                 class="c-mypage__form__select__pulldown c-form-pulldown__outer"
               >
-                <select class="c-form-pulldown" name="select_currency">
-                  <option></option>
-                  <option value="1">BTC</option>
-                  <option value="2">ETH</option>
-                  <option value="3">USDT</option>
+                <select
+                  v-model="selectCurrency.to"
+                  class="c-form-pulldown"
+                  @change="onChangeSelectCurrencies"
+                >
+                  <option value="BTC">BTC</option>
+                  <option value="ETH">ETH</option>
+                  <option value="LTCT">LTCT</option>
                 </select>
               </div>
             </dd>
@@ -34,7 +39,7 @@
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">通貨レート</dt>
             <dd class="c-mypage__form__select__body">
-              <span class="c-mypage__rate">$34,924.30</span>
+              <span class="c-mypage__rate">{{ rateCurrency }}</span>
             </dd>
           </dl>
         </div>
@@ -44,8 +49,10 @@
             <dd class="c-mypage__form__select__body">
               <div class="c-mypage__form__select__input">
                 <input
+                  id="amount"
+                  v-model.number="selectCurrency.amount"
                   class="c-form-input"
-                  type="text"
+                  type="number"
                   placeholder="000,000,000"
                 />
               </div>
@@ -54,27 +61,38 @@
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">換金金額</dt>
             <dd class="c-mypage__form__select__body">
-              <span class="p-payment__exchange">$100,000,000</span>
+              <span class="p-payment__exchange">{{ totalPoint }}</span>
             </dd>
           </dl>
         </div>
         <div class="c-mypage__form__inner">
-          <dl class="c-mypage__form__select">
-            <dt class="c-mypage__form__select__title">
+          <div class="c-mypage__form__select">
+            <div class="c-mypage__form__select__title">
               ウォレットアドレス選択
-            </dt>
-            <dd class="c-mypage__form__select__body">
+            </div>
+            <div class="c-mypage__form__select__body">
               <div
                 class="c-mypage__form__select__pulldown c-form-pulldown__outer"
               >
-                <select class="c-form-pulldown" name="walletaddress">
-                  <option></option>
-                  <option value="1">ウォレットアドレス1</option>
-                  <option value="2">ウォレットアドレス2</option>
+                <select v-model="wallet" class="c-form-pulldown">
+                  <option
+                    v-for="wallet in wallets"
+                    :key="wallet.id"
+                    :value="wallet.address"
+                  >
+                    {{ getTruncate(wallet.address) }}
+                  </option>
                 </select>
               </div>
-            </dd>
-          </dl>
+              <div
+                v-if="$errors.first('wallet')"
+                class="c-form__title c-form__title-smg"
+                style="color: red"
+              >
+                {{ $errors.first('wallet') }}
+              </div>
+            </div>
+          </div>
         </div>
         <div class="c-button__outer">
           <button class="c-mypage__submit c-button" type="submit">出金</button>
@@ -85,8 +103,89 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue } from 'nuxt-property-decorator'
+import { Component, Vue, Watch } from 'nuxt-property-decorator'
+import { Context } from '@nuxt/types'
+import { cloneDeep } from 'lodash'
 
 @Component
-export default class Withdrawal extends Vue {}
+export default class Withdrawal extends Vue {
+  rateCurrency = 0
+  totalPoint = 0
+  wallet = ''
+  wallets = []
+  selectCurrency = {
+    from: 'USDT',
+    amount: 0,
+    to: 'LTCT',
+    type: 'withdraw',
+  }
+
+  mounted() {
+    this.getCurrencyRate(this.selectCurrency.to)
+    this.getWalletsByCurrency()
+  }
+
+  @Watch('selectCurrency.amount', { immediate: true, deep: true })
+  async onExChange(val: any) {
+    if (this.selectCurrency.to && val) {
+      const resp = await this.$store.dispatch('coins/exchange', {
+        data: this.selectCurrency,
+      })
+      if (resp && resp.data) {
+        this.totalPoint = resp.data.total
+      }
+    }
+  }
+
+  async fetch(ctx: Context) {
+    await ctx.store.dispatch('profile/detail')
+  }
+
+  get detailUser() {
+    return cloneDeep(this.$store.getters['profile/detail'])
+  }
+
+  async onChangeSelectCurrencies() {
+    const resp = await this.$store.dispatch('coins/exchange', {
+      data: this.selectCurrency,
+    })
+    if (resp && resp.data) {
+      this.totalPoint = resp.data.total
+    }
+    this.getWalletsByCurrency()
+  }
+
+  getWalletsByCurrency() {
+    this.wallets = this.detailUser.wallets.filter(
+      (wallet: any) => wallet.currency === this.selectCurrency.to
+    )
+  }
+
+  async getCurrencyRate(value: any) {
+    const resp = await this.$store.dispatch('coins/rate', value)
+    this.rateCurrency = resp.data.rateBtc
+  }
+
+  async onWithdrawal() {
+    const resp = await this.$store.dispatch('coins/exchange', {
+      data: this.selectCurrency,
+    })
+    if (resp && resp.data) {
+      await this.$store.dispatch('coins/withdrawal', {
+        data: {
+          withdrawAmount: this.selectCurrency.amount,
+          withdrawCurrency: this.selectCurrency.to,
+          withdrawFee: resp.data.withdrawFee,
+          exchangedPoints: resp.data.total,
+          wallet: this.wallet,
+        },
+      })
+    }
+  }
+
+  getTruncate(value: any) {
+    const length = 25
+    return value.length > length ? value.substring(0, length) + '...' : value
+  }
+}
 </script>
