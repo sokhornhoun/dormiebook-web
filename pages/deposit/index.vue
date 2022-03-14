@@ -67,6 +67,7 @@
                   <option
                     v-for="wallet in wallets"
                     :key="wallet.id"
+                    :value="wallet.address"
                   >
                     {{ getTruncate(wallet.address) }}
                   </option>
@@ -83,7 +84,20 @@
           </dl>
         </div>
         <div class="c-button__outer">
-          <button class="c-mypage__submit c-button" type="submit">購入</button>
+          <button
+            class="c-mypage__submit c-button"
+            type="submit"
+            :disabled="$waiting.is('deposit.loading')"
+          >
+            <template>
+              <pulse-loader
+                :loading="$waiting.is('deposit.loading')"
+                size="16px"
+                class="v-loading"
+              ></pulse-loader>
+            </template>
+            購入
+          </button>
         </div>
       </form>
       <pages-deposit-deposti-form-info
@@ -203,7 +217,9 @@ export default class Deposit extends Vue {
   }
 
   getWalletsByCurrency() {
-    this.wallets = this.walletAddress.wallets.filter((wallet: any) => wallet.currency === this.change.to)
+    this.wallets = this.walletAddress.wallets.filter(
+      (wallet: any) => wallet.currency === this.change.to
+    )
   }
 
   getWalletMessage(key: string) {
