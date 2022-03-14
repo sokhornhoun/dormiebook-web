@@ -68,7 +68,7 @@
                     v-for="wallet in wallets"
                     :key="wallet.id"
                   >
-                    {{ wallet.address }}
+                    {{ getTruncate(wallet.address) }}
                   </option>
                 </select>
                 <div
@@ -191,11 +191,13 @@ export default class Deposit extends Vue {
   }
 
   async onChangeSelectCurrencies() {
-    const resp = await this.$store.dispatch('coins/exchange', {
-      data: this.change,
-    })
-    if (resp && resp.data) {
-      this.total = resp.data.total
+    if (this.change.amount) {
+      const resp = await this.$store.dispatch('coins/exchange', {
+        data: this.change,
+      })
+      if (resp && resp.data) {
+        this.total = resp.data.total
+      }
     }
     this.getWalletsByCurrency()
   }
@@ -218,6 +220,11 @@ export default class Deposit extends Vue {
       return null
     }
     return this.errors.wallet[0][key]
+  }
+
+  getTruncate(value: any) {
+    const length = 25
+    return value.length > length ? value.substring(0, length) + '...' : value
   }
 }
 </script>
