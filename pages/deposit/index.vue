@@ -26,9 +26,13 @@
                   name="select_currency"
                   @change="onChangeSelectCurrencies"
                 >
-                  <option value="BTC">BTC</option>
-                  <option value="ETH">ETH</option>
-                  <option value="LTCT">LTCT</option>
+                  <option
+                    v-for="currency in currencies"
+                    :key="currency.value"
+                    :value="currency.value"
+                  >
+                    {{ currency.text }}
+                  </option>
                 </select>
               </div>
             </dd>
@@ -91,7 +95,9 @@
           <button
             class="c-mypage__submit c-button"
             type="submit"
-            :disabled="$waiting.is('deposit.loading')"
+            :disabled="
+              configuration[0].value === '1' || $waiting.is('deposit.loading')
+            "
           >
             <template>
               <pulse-loader
@@ -132,6 +138,21 @@ export default class Deposit extends Vue {
     type: 'deposit',
   }
 
+  currencies = [
+    {
+      value: 'BTC',
+      text: 'BTC',
+    },
+    {
+      value: 'ETH',
+      text: 'ETH',
+    },
+    {
+      value: 'LTCT',
+      text: 'LTCT',
+    },
+  ]
+
   amounts = [
     {
       value: 1000,
@@ -167,10 +188,18 @@ export default class Deposit extends Vue {
 
   async fetch(ctx: Context) {
     await ctx.store.dispatch('profile/detail')
+    await ctx.store.dispatch(
+      'configuration/getConfiguration',
+      'enable_LTCT_currency,enable_deposit'
+    )
   }
 
   get walletAddress() {
     return cloneDeep(this.$store.getters['profile/detail'])
+  }
+
+  get configuration() {
+    return this.$store.getters['configuration/getConfiguration']
   }
 
   get errors(): any {
