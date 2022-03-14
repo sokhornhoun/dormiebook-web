@@ -5,7 +5,11 @@
       <dl class="p-deposit__point">
         <dt class="p-deposit__point__title">所持ポイント</dt>
         <dd class="p-deposit__point__display">
-          {{ walletAddress.freePoints + walletAddress.points }} pt
+          {{
+            (walletAddress.freePoints + walletAddress.points)
+              | simpleFormatCurrency
+          }}
+          pt
         </dd>
       </dl>
       <form class="c-mypage__form" @submit.prevent="onDeposit">
