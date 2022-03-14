@@ -52,7 +52,8 @@
                   id="amount"
                   v-model.number="exchange.amount"
                   class="c-form-input"
-                  type="number"
+                  type="text"
+                  @keypress="isNumber($event)"
                   placeholder="出金ポイント"
                 />
               </div>

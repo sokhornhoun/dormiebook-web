@@ -57,4 +57,18 @@ export default class extends Vue {
     const length = 25
     return value.length > length ? value.substring(0, length) + '...' : value
   }
+
+  isNumber(evt: any) {
+    evt = evt || window.event
+    const charCode = evt.which ? evt.which : evt.keyCode
+    if (
+      charCode > 31 &&
+      (charCode < 48 || charCode > 57)
+      // && charCode !== 46
+    ) {
+      evt.preventDefault()
+    } else {
+      return true
+    }
+  }
 }
