@@ -53,7 +53,7 @@
                   v-model.number="selectCurrency.amount"
                   class="c-form-input"
                   type="number"
-                  placeholder="000,000,000"
+                  placeholder="出金ポイント"
                 />
               </div>
             </dd>
@@ -128,7 +128,7 @@ export default class Withdrawal extends Vue {
   wallets = []
   selectCurrency = {
     from: 'USDT',
-    amount: 0,
+    amount: '',
     to: 'LTCT',
     type: 'withdraw',
   }
