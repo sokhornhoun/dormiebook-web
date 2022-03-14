@@ -6,7 +6,7 @@
         <dt class="p-deposit__point__title">所持ポイント</dt>
         <dd class="p-deposit__point__display">
           {{
-            (walletAddress.freePoints + walletAddress.points)
+            (detailUser.freePoints + detailUser.points)
               | simpleFormatCurrency
           }}
           pt
@@ -21,7 +21,7 @@
                 class="c-mypage__form__select__pulldown c-form-pulldown__outer"
               >
                 <select
-                  v-model="change.to"
+                  v-model="exchange.to"
                   class="c-form-pulldown"
                   name="select_currency"
                   @change="onChangeSelectCurrencies"
@@ -36,7 +36,7 @@
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">通貨レート</dt>
             <dd class="c-mypage__form__select__body">
-              <span class="c-mypage__rate">{{ total }}</span>
+              <span class="c-mypage__rate">{{ exchanged.total }}</span>
             </dd>
           </dl>
         </div>
@@ -47,12 +47,11 @@
             class="p-deposit__select__point"
           >
             <input
-              v-model="change.amount"
+              v-model.number="exchange.amount"
               class="p-deposit__select__point__radio"
               type="radio"
               name="point"
               :value="amount.value"
-              @change="onChangeAmount"
             />
             <img :src="amount.img" :alt="amount.img" />
             {{ amount.text }}
@@ -73,7 +72,7 @@
                     :key="wallet.id"
                     :value="wallet.address"
                   >
-                    {{ getTruncate(wallet.address) }}
+                    {{ getWalletTruncate(wallet.address) }}
                   </option>
                 </select>
                 <div
@@ -113,21 +112,18 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue } from 'nuxt-property-decorator'
+import { Component, mixins } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
-import { cloneDeep } from 'lodash'
+import mixinExchange from '~/mixins/exchange'
 
 @Component
-export default class Deposit extends Vue {
+export default class Deposit extends mixins(mixinExchange) {
   purchaseStatus = false
   purchase = {}
 
-  total = ''
-  wallet = ''
-  wallets = []
-  change = {
+  exchange = {
     from: 'USDT',
-    amount: 0,
+    amount: '0',
     to: 'LTCT',
     type: 'deposit',
   }
@@ -169,63 +165,33 @@ export default class Deposit extends Vue {
     await ctx.store.dispatch('profile/detail')
   }
 
-  get walletAddress() {
-    return cloneDeep(this.$store.getters['profile/detail'])
-  }
-
   get errors(): any {
     return this.$errors.all()
   }
 
   mounted() {
-    this.change.amount = this.amounts[0].value
-    this.onChangeAmount()
-    this.getWalletsByCurrency()
+    this.exchange.amount = String(this.amounts[0].value)
   }
 
   async onDeposit() {
-    const resp = await this.$store.dispatch('coins/exchange', {
-      data: this.change,
+    const json = await this.$store.dispatch('coins/deposit', {
+      data: {
+        paymentCurrency: this.exchange.to,
+        purchasedPoints: this.exchanged.amount,
+        paymentFee: this.exchanged.transactionFee,
+        paymentAmount: this.exchanged.total,
+        wallet: this.wallet,
+      },
     })
-    if (resp && resp.data) {
-      const json = await this.$store.dispatch('coins/deposit', {
-        data: {
-          paymentCurrency: this.change.to,
-          purchasedPoints: resp.data.amount,
-          paymentFee: resp.data.transactionFee,
-          paymentAmount: resp.data.total,
-          wallet: this.wallet,
-        },
-      })
-      if (json && json.data) {
-        this.purchase = json.data
-        this.purchaseStatus = true
-      }
+    if (json && json.data) {
+      this.purchase = json.data
+      this.purchaseStatus = true
     }
-  }
-
-  async onChangeAmount() {
-    await this.onChangeSelectCurrencies()
   }
 
   async onChangeSelectCurrencies() {
-    if (this.change.amount) {
-      const resp = await this.$store.dispatch('coins/exchange', {
-        data: this.change,
-      })
-      if (resp && resp.data) {
-        this.total = resp.data.total
-      }
-    }
-    this.getWalletsByCurrency()
+    await this.onExchange()
   }
-
-  getWalletsByCurrency() {
-    this.wallets = this.walletAddress.wallets.filter(
-      (wallet: any) => wallet.currency === this.change.to
-    )
-  }
-
   getWalletMessage(key: string) {
     if (!this.errors.wallet) {
       return null
@@ -240,11 +206,6 @@ export default class Deposit extends Vue {
       return null
     }
     return this.errors.wallet[0][key]
-  }
-
-  getTruncate(value: any) {
-    const length = 25
-    return value.length > length ? value.substring(0, length) + '...' : value
   }
 }
 </script>
