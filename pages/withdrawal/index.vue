@@ -50,7 +50,7 @@
               <div class="c-mypage__form__select__input">
                 <input
                   id="amount"
-                  v-model="selectCurrency.amount"
+                  v-model.number="selectCurrency.amount"
                   class="c-form-input"
                   type="number"
                   placeholder="000,000,000"
@@ -173,7 +173,7 @@ export default class Withdrawal extends Vue {
     if (resp && resp.data) {
       await this.$store.dispatch('coins/withdrawal', {
         data: {
-          withdrawAmount: parseFloat(resp.data.amount),
+          withdrawAmount: this.selectCurrency.amount,
           withdrawCurrency: this.selectCurrency.to,
           withdrawFee: resp.data.withdrawFee,
           exchangedPoints: resp.data.total,
