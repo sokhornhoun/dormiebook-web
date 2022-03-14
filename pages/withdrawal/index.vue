@@ -95,7 +95,20 @@
           </div>
         </div>
         <div class="c-button__outer">
-          <button class="c-mypage__submit c-button" type="submit">出金</button>
+          <button
+            class="c-mypage__submit c-button"
+            type="submit"
+            :disabled="$waiting.is('withdraw.loading')"
+          >
+            <template>
+              <pulse-loader
+                :loading="$waiting.is('withdraw.loading')"
+                size="16px"
+                class="v-loading"
+              ></pulse-loader>
+            </template>
+            出金
+          </button>
         </div>
       </form>
     </div>
