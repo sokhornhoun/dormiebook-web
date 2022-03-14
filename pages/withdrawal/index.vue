@@ -134,6 +134,11 @@ export default class Withdrawal extends mixins(mixinExchange) {
     await ctx.store.dispatch('profile/detail')
   }
 
+  async mounted() {
+    await this.getRateByCurrency(this.exchange.to)
+    await this.onExchange()
+  }
+
   async onChangeSelectCurrencies() {
     await this.onExchange()
   }

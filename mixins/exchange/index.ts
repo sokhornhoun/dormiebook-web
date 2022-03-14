@@ -13,17 +13,15 @@ export default class extends Vue {
     type: 'withdraw',
   }
   exchanged = {
-    total: 0,
+    amount: 0,
+    pointValue: 0,
     withdrawFee: 0,
+    transactionFee: 0,
+    total: 0,
   }
 
   get detailUser() {
     return cloneDeep(this.$store.getters['profile/detail'])
-  }
-
-  async mounted() {
-    await this.getRateByCurrency(this.exchange.to)
-    await this.onExchange()
   }
 
   @Watch('exchange.amount', { immediate: true, deep: true })
@@ -39,8 +37,7 @@ export default class extends Vue {
       data: this.exchange,
     })
     if (resp && resp.data) {
-      this.exchanged.total = resp.data.total
-      this.exchanged.withdrawFee = resp.data.withdrawFee
+      this.exchanged = resp.data
     }
     this.getWalletsByCurrency()
   }
