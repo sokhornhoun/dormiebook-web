@@ -68,7 +68,11 @@
                 class="c-mypage__form__select__pulldown c-form-pulldown__outer"
               >
                 <select v-model="wallet" class="c-form-pulldown">
-                  <option v-for="wallet in wallets" :key="wallet.id">
+                  <option
+                    v-for="wallet in wallets"
+                    :key="wallet.id"
+                    :value="wallet.address"
+                  >
                     {{ getTruncate(wallet.address) }}
                   </option>
                 </select>
@@ -84,7 +88,20 @@
           </dl>
         </div>
         <div class="c-button__outer">
-          <button class="c-mypage__submit c-button" type="submit">購入</button>
+          <button
+            class="c-mypage__submit c-button"
+            type="submit"
+            :disabled="$waiting.is('deposit.loading')"
+          >
+            <template>
+              <pulse-loader
+                :loading="$waiting.is('deposit.loading')"
+                size="16px"
+                class="v-loading"
+              ></pulse-loader>
+            </template>
+            購入
+          </button>
         </div>
       </form>
       <pages-deposit-deposti-form-info

@@ -75,9 +75,9 @@
           </li>
           <li v-if="loggedIn" class="l-header__nav__item is-sp">
             <nuxt-link
-              :to="localePath({ name: 'payment' })"
+              :to="localePath({ name: 'withdrawal' })"
               class="l-header__nav__link"
-              >{{ $t('menu.navbar.payment') }}</nuxt-link
+              >{{ $t('menu.navbar.withdrawal') }}</nuxt-link
             >
           </li>
         </ul>
@@ -127,9 +127,9 @@
           </li>
           <li class="l-header__member__menu__item">
             <nuxt-link
-              :to="localePath({ name: 'payment' })"
+              :to="localePath({ name: 'withdrawal' })"
               class="l-header__member__menu__link"
-              >{{ $t('menu.navbar.payment') }}</nuxt-link
+              >{{ $t('menu.navbar.withdrawal') }}</nuxt-link
             >
           </li>
           <li class="l-header__member__menu__item">
