@@ -12,7 +12,7 @@
         <dl class="p-payment__point__item">
           <dt class="p-payment__point__title">所持ポイント</dt>
           <dd class="p-payment__point__display">
-            {{ detailUser.freePoints + detailUser.points }} pt
+            {{ detailUser.points | simpleFormatCurrency }} pt
           </dd>
         </dl>
       </div>
@@ -39,7 +39,7 @@
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">通貨レート</dt>
             <dd class="c-mypage__form__select__body">
-              <span class="c-mypage__rate">$34,924.30</span>
+              <span class="c-mypage__rate">{{ rateCurrency }}</span>
             </dd>
           </dl>
         </div>
@@ -49,9 +49,10 @@
             <dd class="c-mypage__form__select__body">
               <div class="c-mypage__form__select__input">
                 <input
+                  id="amount"
                   v-model="selectCurrency.amount"
                   class="c-form-input"
-                  type="text"
+                  type="number"
                   placeholder="000,000,000"
                 />
               </div>
@@ -74,7 +75,11 @@
                 class="c-mypage__form__select__pulldown c-form-pulldown__outer"
               >
                 <select v-model="wallet" class="c-form-pulldown">
-                  <option v-for="wallet in wallets" :key="wallet.id">
+                  <option
+                    v-for="wallet in wallets"
+                    :key="wallet.id"
+                    :value="wallet.address"
+                  >
                     {{ getTruncate(wallet.address) }}
                   </option>
                 </select>
@@ -104,6 +109,7 @@ import { cloneDeep } from 'lodash'
 
 @Component
 export default class Withdrawal extends Vue {
+  rateCurrency = 0
   totalPoint = 0
   wallet = ''
   wallets = []
@@ -115,6 +121,7 @@ export default class Withdrawal extends Vue {
   }
 
   mounted() {
+    this.getCurrencyRate(this.selectCurrency.to)
     this.getWalletsByCurrency()
   }
 
@@ -154,6 +161,11 @@ export default class Withdrawal extends Vue {
     )
   }
 
+  async getCurrencyRate(value: any) {
+    const resp = await this.$store.dispatch('coins/rate', value)
+    this.rateCurrency = resp.data.rateBtc
+  }
+
   async onWithdrawal() {
     const resp = await this.$store.dispatch('coins/exchange', {
       data: this.selectCurrency,
@@ -161,10 +173,10 @@ export default class Withdrawal extends Vue {
     if (resp && resp.data) {
       await this.$store.dispatch('coins/withdrawal', {
         data: {
-          withdrawAmount: resp.data.amount,
+          withdrawAmount: parseFloat(resp.data.amount),
           withdrawCurrency: this.selectCurrency.to,
-          withdrawFee: resp.data.transactionFee,
-          exchangedPoints: resp.data.amount,
+          withdrawFee: resp.data.withdrawFee,
+          exchangedPoints: resp.data.total,
           wallet: this.wallet,
         },
       })

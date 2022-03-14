@@ -1,5 +1,7 @@
 import { EXCHANGE, DEPOSIT, WITHDRAWAL } from './mutation-types'
+import { ALL } from '~/util/vuex/mutations'
 export default {
+  ALL,
   [EXCHANGE](state: any, payload: any) {
     state.exchange = payload
   },

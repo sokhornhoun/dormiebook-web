@@ -1,6 +1,7 @@
 import { EXCHANGE, DEPOSIT, WITHDRAWAL } from './mutation-types'
 import { CoinService } from '~/services'
 import { notifyException, notifySuccess } from '~/util'
+import { ALL } from '~/util/vuex/mutation-types'
 
 const coinService = new CoinService()
 
@@ -45,8 +46,19 @@ export const withdrawal = async ({ commit }: any, payload: any) => {
   }
 }
 
+const rate = async ({ commit }: any, value: any) => {
+  try {
+    const resp = await coinService.rate(value)
+    commit(ALL, resp.data)
+    return resp
+  } catch (e) {
+    return null
+  }
+}
+
 export default {
   exchange,
   deposit,
-  withdrawal
+  withdrawal,
+  rate,
 }
