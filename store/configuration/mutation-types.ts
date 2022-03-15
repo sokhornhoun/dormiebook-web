@@ -1,0 +1,4 @@
+export const KEY_CONFIGURATION = 'KEY_CONFIGURATION'
+export default {
+  KEY_CONFIGURATION,
+}

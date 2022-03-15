@@ -12,7 +12,10 @@
         <dl class="p-payment__point__item">
           <dt class="p-payment__point__title">所持ポイント</dt>
           <dd class="p-payment__point__display">
-            {{ (detailUser.points + detailUser.freePoints) | simpleFormatCurrency }} pt
+            {{
+              (detailUser.points + detailUser.freePoints) | simpleFormatCurrency
+            }}
+            pt
           </dd>
         </dl>
       </div>
@@ -29,9 +32,13 @@
                   class="c-form-pulldown"
                   @change="onChangeSelectCurrencies"
                 >
-                  <option value="BTC">BTC</option>
-                  <option value="ETH">ETH</option>
-                  <option value="LTCT">LTCT</option>
+                  <option
+                    v-for="currency in getCurrencies()"
+                    :key="currency.value"
+                    :value="currency.value"
+                  >
+                    {{ currency.text }}
+                  </option>
                 </select>
               </div>
             </dd>
@@ -53,8 +60,8 @@
                   v-model.number="exchange.amount"
                   class="c-form-input"
                   type="text"
-                  @keypress="isNumber($event)"
                   placeholder="出金ポイント"
+                  @keypress="isNumber($event)"
                 />
               </div>
               <div
@@ -103,10 +110,10 @@
           </div>
         </div>
         <div class="c-button__outer">
-          <button
+          <b-button
             class="c-mypage__submit c-button"
             type="submit"
-            :disabled="$waiting.is('withdraw.loading')"
+            :disabled="!enableWithdraw() || $waiting.is('withdraw.loading')"
           >
             <template>
               <pulse-loader
@@ -116,7 +123,7 @@
               ></pulse-loader>
             </template>
             出金
-          </button>
+          </b-button>
         </div>
       </form>
     </div>
@@ -124,24 +131,48 @@
 </template>
 
 <script lang="ts">
-import { Component, mixins } from 'nuxt-property-decorator'
+import { Component, mixins, Watch } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
 import mixinExchange from '~/mixins/exchange'
 
 @Component
 export default class Withdrawal extends mixins(mixinExchange) {
-
   async fetch(ctx: Context) {
     await ctx.store.dispatch('profile/detail')
+    await ctx.store.dispatch(
+      'configuration/getConfiguration',
+      'enable_LTCT_currency,enable_withdrawal,enable_deposit'
+    )
+  }
+
+  @Watch('exchange.to', { immediate: true, deep: true })
+  async onChangeRate(_val: number) {
+    if (_val) {
+      await this.getRateByCurrency(this.exchange.to)
+    }
   }
 
   async mounted() {
-    await this.getRateByCurrency(this.exchange.to)
-    await this.onExchange()
+    if (this.exchange.amount) {
+      await this.onExchange()
+    }
+  }
+
+  get configuration() {
+    return this.$store.getters['configuration/configuration']
+  }
+
+  enableWithdraw() {
+    const enableWithdrawal = this.configuration.filter(
+      (config: any) => config.key === 'enable_withdrawal'
+    )[0]
+    return enableWithdrawal.value === '1'
   }
 
   async onChangeSelectCurrencies() {
-    await this.onExchange()
+    if (this.exchange.amount) {
+      await this.onExchange()
+    }
   }
 
   async onWithdrawal() {
