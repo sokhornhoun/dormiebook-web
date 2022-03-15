@@ -114,23 +114,3 @@ export default {
   },
 }
 </script>
-<style>
-.modal-title {
-  font-size: 20px;
-}
-.flex-form {
-  width: 100%;
-  display: flex;
-}
-.label-text {
-  width: 30%;
-  display: block;
-  float: left;
-  text-align: right;
-  margin-right: 10px;
-}
-.flex-form span{
-  width: 60%;
-  display: block;
-}
-</style>
