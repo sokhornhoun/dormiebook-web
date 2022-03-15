@@ -6,13 +6,16 @@
         <dl class="p-payment__point__item">
           <dt class="p-payment__point__title">出金可能ポイント</dt>
           <dd class="p-payment__point__display -withdrawable">
-            000,000,000 pt
+            {{ detailUser.points | simpleFormatCurrency }} pt
           </dd>
         </dl>
         <dl class="p-payment__point__item">
           <dt class="p-payment__point__title">所持ポイント</dt>
           <dd class="p-payment__point__display">
-            {{ detailUser.points | simpleFormatCurrency }} pt
+            {{
+              (detailUser.points + detailUser.freePoints) | simpleFormatCurrency
+            }}
+            pt
           </dd>
         </dl>
       </div>
@@ -25,13 +28,17 @@
                 class="c-mypage__form__select__pulldown c-form-pulldown__outer"
               >
                 <select
-                  v-model="selectCurrency.to"
+                  v-model="exchange.to"
                   class="c-form-pulldown"
                   @change="onChangeSelectCurrencies"
                 >
-                  <option value="BTC">BTC</option>
-                  <option value="ETH">ETH</option>
-                  <option value="LTCT">LTCT</option>
+                  <option
+                    v-for="currency in getCurrencies()"
+                    :key="currency.value"
+                    :value="currency.value"
+                  >
+                    {{ currency.text }}
+                  </option>
                 </select>
               </div>
             </dd>
@@ -50,18 +57,26 @@
               <div class="c-mypage__form__select__input">
                 <input
                   id="amount"
-                  v-model.number="selectCurrency.amount"
+                  v-model.number="exchange.amount"
                   class="c-form-input"
-                  type="number"
-                  placeholder="000,000,000"
+                  type="text"
+                  placeholder="出金ポイント"
+                  @keypress="isNumber($event)"
                 />
+              </div>
+              <div
+                v-if="$errors.first('withdrawAmount')"
+                class="c-form__title c-form__title-smg"
+                style="color: red"
+              >
+                {{ $errors.first('withdrawAmount') }}
               </div>
             </dd>
           </dl>
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">換金金額</dt>
             <dd class="c-mypage__form__select__body">
-              <span class="p-payment__exchange">{{ totalPoint }}</span>
+              <span class="p-payment__exchange">{{ exchanged.total }}</span>
             </dd>
           </dl>
         </div>
@@ -80,7 +95,7 @@
                     :key="wallet.id"
                     :value="wallet.address"
                   >
-                    {{ getTruncate(wallet.address) }}
+                    {{ getWalletTruncate(wallet.address) }}
                   </option>
                 </select>
               </div>
@@ -116,89 +131,69 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue, Watch } from 'nuxt-property-decorator'
+import { Component, mixins, Watch } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
-import { cloneDeep } from 'lodash'
+import mixinExchange from '~/mixins/exchange'
 
 @Component
-export default class Withdrawal extends Vue {
-  rateCurrency = 0
-  totalPoint = 0
-  wallet = ''
-  wallets = []
-  selectCurrency = {
-    from: 'USDT',
-    amount: 0,
-    to: 'LTCT',
-    type: 'withdraw',
-  }
-
-  mounted() {
-    this.getCurrencyRate(this.selectCurrency.to)
-    this.getWalletsByCurrency()
-  }
-
-  @Watch('selectCurrency.amount', { immediate: true, deep: true })
-  async onExChange(val: any) {
-    if (this.selectCurrency.to && val) {
-      const resp = await this.$store.dispatch('coins/exchange', {
-        data: this.selectCurrency,
-      })
-      if (resp && resp.data) {
-        this.totalPoint = resp.data.total
-      }
-    }
-  }
-
+export default class Withdrawal extends mixins(mixinExchange) {
   async fetch(ctx: Context) {
     await ctx.store.dispatch('profile/detail')
-  }
-
-  get detailUser() {
-    return cloneDeep(this.$store.getters['profile/detail'])
-  }
-
-  async onChangeSelectCurrencies() {
-    const resp = await this.$store.dispatch('coins/exchange', {
-      data: this.selectCurrency,
-    })
-    if (resp && resp.data) {
-      this.totalPoint = resp.data.total
-    }
-    this.getWalletsByCurrency()
-  }
-
-  getWalletsByCurrency() {
-    this.wallets = this.detailUser.wallets.filter(
-      (wallet: any) => wallet.currency === this.selectCurrency.to
+    await ctx.store.dispatch(
+      'configuration/getConfiguration',
+      'enable_LTCT_currency'
     )
   }
 
-  async getCurrencyRate(value: any) {
-    const resp = await this.$store.dispatch('coins/rate', value)
-    this.rateCurrency = resp.data.rateBtc
-  }
-
-  async onWithdrawal() {
-    const resp = await this.$store.dispatch('coins/exchange', {
-      data: this.selectCurrency,
-    })
-    if (resp && resp.data) {
-      await this.$store.dispatch('coins/withdrawal', {
-        data: {
-          withdrawAmount: this.selectCurrency.amount,
-          withdrawCurrency: this.selectCurrency.to,
-          withdrawFee: resp.data.withdrawFee,
-          exchangedPoints: resp.data.total,
-          wallet: this.wallet,
-        },
-      })
+  @Watch('exchange.to', { immediate: true, deep: true })
+  async onChangeRate(_val: number) {
+    if (_val) {
+      await this.getRateByCurrency(this.exchange.to)
     }
   }
 
-  getTruncate(value: any) {
-    const length = 25
-    return value.length > length ? value.substring(0, length) + '...' : value
+  async mounted() {
+    if (this.exchange.amount) {
+      await this.onExchange()
+    }
+  }
+
+  get configuration() {
+    return this.$store.getters['configuration/configuration']
+  }
+
+  getCurrencies() {
+    const enableLTCT = this.configuration.filter(
+      (config: any) => config.key === 'enable_LTCT_currency'
+    )[0]
+    return enableLTCT.value === '1'
+      ? [
+          { value: 'ETH', text: 'ETH' },
+          { value: 'BTC', text: 'BTC' },
+        ]
+      : [
+          { value: 'LTCT', text: 'LTCT' },
+          { value: 'ETH', text: 'ETH' },
+          { value: 'BTC', text: 'BTC' },
+        ]
+  }
+
+  async onChangeSelectCurrencies() {
+    if (this.exchange.amount) {
+      await this.onExchange()
+    }
+  }
+
+  async onWithdrawal() {
+    await this.$store.dispatch('coins/withdrawal', {
+      data: {
+        withdrawAmount: this.exchange.amount,
+        withdrawCurrency: this.exchange.to,
+        withdrawFee: this.exchanged.withdrawFee,
+        exchangedPoints: this.exchanged.total,
+        wallet: this.wallet,
+      },
+    })
   }
 }
 </script>

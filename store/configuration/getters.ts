@@ -1,4 +1,3 @@
 export default {
-  getConfiguration: (state: { getConfiguration: any }) =>
-    state.getConfiguration,
+  configuration: (state: { configuration: any }) => state.configuration,
 }

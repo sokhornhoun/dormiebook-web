@@ -3139,6 +3139,11 @@ iframe {
     padding-top: 18px;
     padding-bottom: 18px;
   }
+  .btn-secondary.disabled, .btn-secondary:disabled {
+    color: #fff;
+    cursor: not-allowed;
+    background-image: linear-gradient(90deg, #6c757d, #6c757d);
+  }
   .c-pageContents {
     margin-top: -80px;
     padding: 60px 6.6%;
