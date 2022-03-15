@@ -55,6 +55,25 @@ export default {
       {
         src: '/js/libraries.js',
       },
+      {
+        type: 'text/javascript',
+        src:
+          'https://cdn.jsdelivr.net/gh/lewis-kori/vue-google-translate@main/src/utils/translatorRegex.js',
+      },
+      {
+        type: 'text/javascript',
+        src:
+          'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit',
+      },
+      {
+        type: 'text/javascript',
+        innerHTML: `function googleTranslateElementInit() {
+           new google.translate.TranslateElement(
+          { pageLanguage: "ja", autoDisplay: false },
+          "app"
+          );
+        }`,
+      },
     ],
   },
 

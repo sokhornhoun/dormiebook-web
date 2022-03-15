@@ -88,13 +88,8 @@
         </div>
       </nav>
       <div class="l-header__button">
-        <b-button
-          v-b-modal="'translate-modal'"
-          class="c-button"
-          type="button"
-          @click="showModal()"
-        >
-          Translate
+        <b-button v-b-modal.translate-modal class="c-button" type="button">
+          Language Select
         </b-button>
       </div>
       <div v-if="loggedIn" class="l-header__button">
@@ -169,12 +164,17 @@
         </div>
       </div>
     </div>
+    <translate-modal />
   </header>
 </template>
 <script lang="ts">
 import Vue from 'vue'
+import TranslateModal from '~/components/common/TranslateModal.vue'
 export default Vue.extend({
   name: 'AppHeader',
+  components: {
+    TranslateModal,
+  },
   computed: {
     loggedIn() {
       return this.$auth.loggedIn
@@ -211,9 +211,6 @@ export default Vue.extend({
       if (closeId !== null) {
         closeId.checked = false
       }
-    },
-    showModal() {
-      this.$bvModal.show('translate-modal')
     },
   },
 })
