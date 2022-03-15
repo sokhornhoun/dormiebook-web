@@ -35,6 +35,26 @@
             <img :src="purchase.qrCodeUrl" :alt="purchase.qrCodeUrl" />
           </div>
         </form>
+        <form
+          action="https://www.coinpayments.net/index.php"
+          method="post"
+          target="_top"
+        >
+          <input type="hidden" name="cmd" value="_pay_simple" />
+          <input type="hidden" name="reset" value="1" />
+          <input v-model="getMerchant" type="hidden" name="merchant" />
+          <input v-model="purchase.paymentCurrency" type="hidden" name="currency" />
+          <input v-model="purchase.paymentAmount" type="hidden" name="amountf" />
+          <input v-model="getItemName" type="hidden" name="item_name" />
+          <input v-model="getItemDescription" type="hidden" name="item_desc" />
+          <input
+            ref="paynow"
+            type="image"
+            src="https://www.coinpayments.net/images/pub/buynow-grey.png"
+            alt="Pay Now"
+            style="display: none"
+          />
+        </form>
       </div>
     </b-modal>
   </div>
@@ -54,6 +74,15 @@ export default {
     },
   },
   computed: {
+    getItemName() {
+      return `Buy ${this.purchase.paymentCurrency}`
+    },
+    getItemDescription() {
+      return `Description Buy ${this.purchase.paymentCurrency}`
+    },
+    getMerchant() {
+      return this.$config.merchantId
+    },
     popModal: {
       get() {
         return this.show
@@ -65,6 +94,8 @@ export default {
   },
   methods: {
     actionOk() {
+      const pay = this.$refs.paynow
+      pay.click()
       this.$emit('actionOk')
     },
     actionClose() {

@@ -3139,6 +3139,11 @@ iframe {
     padding-top: 18px;
     padding-bottom: 18px;
   }
+  .btn-secondary.disabled, .btn-secondary:disabled {
+    color: #fff;
+    cursor: not-allowed;
+    background-image: linear-gradient(90deg, #6c757d, #6c757d);
+  }
   .c-pageContents {
     margin-top: -80px;
     padding: 60px 6.6%;
@@ -4950,6 +4955,23 @@ iframe {
   }
   .loading-page {
     padding-top: 60%;
+  }
+  .label-text {
+    width: 30% !important;
+    display: block;
+    float: left;
+    text-align: right;
+    margin-right: 10px;
+  }
+  .flex-form span {
+    width: 70%;
+    display: block;
+    float: left;
+    word-break: break-word;
+    text-align: left;
+  }
+  .flex-form img {
+    width: 70%;
   }
 }
 @media (min-width: 576px) and (max-width: 768px) {

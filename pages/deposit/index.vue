@@ -6,8 +6,7 @@
         <dt class="p-deposit__point__title">所持ポイント</dt>
         <dd class="p-deposit__point__display">
           {{
-            (detailUser.freePoints + detailUser.points)
-              | simpleFormatCurrency
+            (detailUser.freePoints + detailUser.points) | simpleFormatCurrency
           }}
           pt
         </dd>
@@ -26,9 +25,13 @@
                   name="select_currency"
                   @change="onChangeSelectCurrencies"
                 >
-                  <option value="BTC">BTC</option>
-                  <option value="ETH">ETH</option>
-                  <option value="LTCT">LTCT</option>
+                  <option
+                    v-for="currency in getCurrencies()"
+                    :key="currency.value"
+                    :value="currency.value"
+                  >
+                    {{ currency.text }}
+                  </option>
                 </select>
               </div>
             </dd>
@@ -87,10 +90,10 @@
           </dl>
         </div>
         <div class="c-button__outer">
-          <button
+          <b-button
             class="c-mypage__submit c-button"
             type="submit"
-            :disabled="$waiting.is('deposit.loading')"
+            :disabled="!enableDeposit() || $waiting.is('deposit.loading')"
           >
             <template>
               <pulse-loader
@@ -100,7 +103,7 @@
               ></pulse-loader>
             </template>
             購入
-          </button>
+          </b-button>
         </div>
       </form>
       <pages-deposit-deposti-form-info
@@ -124,7 +127,7 @@ export default class Deposit extends mixins(mixinExchange) {
   exchange = {
     from: 'USDT',
     amount: '0',
-    to: 'LTCT',
+    to: '',
     type: 'deposit',
   }
 
@@ -163,6 +166,21 @@ export default class Deposit extends mixins(mixinExchange) {
 
   async fetch(ctx: Context) {
     await ctx.store.dispatch('profile/detail')
+    await ctx.store.dispatch(
+      'configuration/getConfiguration',
+      'enable_LTCT_currency,enable_withdrawal,enable_deposit'
+    )
+  }
+
+  get configuration() {
+    return this.$store.getters['configuration/configuration']
+  }
+
+  enableDeposit() {
+    const enableDeposit = this.configuration.filter(
+      (config: any) => config.key === 'enable_deposit'
+    )[0]
+    return enableDeposit.value === '1'
   }
 
   get errors(): any {
@@ -192,6 +210,7 @@ export default class Deposit extends mixins(mixinExchange) {
   async onChangeSelectCurrencies() {
     await this.onExchange()
   }
+
   getWalletMessage(key: string) {
     if (!this.errors.wallet) {
       return null

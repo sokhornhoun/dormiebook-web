@@ -10,9 +10,10 @@ export default class extends Vue {
   exchange = {
     from: 'USDT',
     amount: '',
-    to: 'LTCT',
+    to: '',
     type: 'withdraw',
   }
+
   exchanged = {
     amount: 0,
     pointValue: 0,
@@ -25,6 +26,10 @@ export default class extends Vue {
     return cloneDeep(this.$store.getters['profile/detail'])
   }
 
+  get configuration() {
+    return this.$store.getters['configuration/configuration']
+  }
+
   @Watch('exchange.amount', { immediate: true, deep: true })
   async onAmountChanged(val: number) {
     if (!val) {
@@ -35,7 +40,10 @@ export default class extends Vue {
   }
 
   async onExchange() {
-    if (isNaN(parseInt(this.exchange.amount, 10)) || parseInt(this.exchange.amount, 10) <= 0) {
+    if (
+      isNaN(parseInt(this.exchange.amount, 10)) ||
+      parseInt(this.exchange.amount, 10) <= 0
+    ) {
       this.exchanged.total = 0
       this.totalLabel = ''
       return
@@ -78,5 +86,21 @@ export default class extends Vue {
     } else {
       return true
     }
+  }
+
+  getCurrencies() {
+    const enableLTCT = this.configuration.filter(
+      (config: any) => config.key === 'enable_LTCT_currency'
+    )[0]
+    return enableLTCT.value === '1'
+      ? [
+          { value: 'LTCT', text: 'LTCT' },
+          { value: 'ETH', text: 'ETH' },
+          { value: 'BTC', text: 'BTC' },
+        ]
+      : [
+          { value: 'ETH', text: 'ETH' },
+          { value: 'BTC', text: 'BTC' },
+        ]
   }
 }
