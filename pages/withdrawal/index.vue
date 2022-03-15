@@ -170,6 +170,7 @@ export default class Withdrawal extends mixins(mixinExchange) {
   }
 
   async onChangeSelectCurrencies() {
+    this.getWalletsByCurrency()
     if (this.exchange.amount) {
       await this.onExchange()
     }

@@ -3,11 +3,11 @@
     <b-modal
       v-model="popModal"
       size="lg"
-      title="Purchase Point Info"
+      title="入金ポイント情報"
       button-size="sm"
       no-close-on-backdrop
-      ok-title="Pay Now"
-      cancel-title="Close"
+      ok-title="今すぐ支払う"
+      cancel-title="閉じる"
       @ok="actionOk"
       @close="actionClose"
       @cancel="actionClose"
@@ -15,23 +15,25 @@
       <div class="container">
         <form>
           <div class="flex-form">
-            <label class="label-text">CURRENCY:</label>
+            <label class="label-text">通貨</label>
             <span>{{ purchase.paymentCurrency }}</span>
           </div>
           <div class="flex-form">
-            <label class="label-text">ADDRESS:</label>
+            <label class="label-text">ウォレットアドレス</label>
             <span>{{ purchase.wallet }}</span>
           </div>
           <div class="flex-form">
-            <label class="label-text">Amount to transfer:</label>
+            <label class="label-text">金額</label>
             <span>{{ purchase.paymentAmount }}</span>
           </div>
           <div class="flex-form">
-            <label class="label-text">DUE DATE:</label>
-            <span>{{ purchase.createdAt }}</span>
+            <label class="label-text">期日</label>
+            <span>{{
+              purchase.createdAt | simpleDateFormat('YYYY/MM/DD HH:mm:ss ')
+            }}</span>
           </div>
           <div class="flex-form">
-            <label class="label-text">QR CODE:</label>
+            <label class="label-text">QRコード</label>
             <img :src="purchase.qrCodeUrl" :alt="purchase.qrCodeUrl" />
           </div>
         </form>
