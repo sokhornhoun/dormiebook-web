@@ -4951,6 +4951,23 @@ iframe {
   .loading-page {
     padding-top: 60%;
   }
+  .label-text {
+    width: 30% !important;
+    display: block;
+    float: left;
+    text-align: right;
+    margin-right: 10px;
+  }
+  .flex-form span {
+    width: 70%;
+    display: block;
+    float: left;
+    word-break: break-word;
+    text-align: left;
+  }
+  .flex-form img {
+    width: 70%;
+  }
 }
 @media (min-width: 576px) and (max-width: 768px) {
   .p-memberEdit__form__title {
