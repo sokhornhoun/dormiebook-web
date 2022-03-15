@@ -33,6 +33,7 @@ export default {
     },
     sse: process.env.SSE || 'false',
     apiUrl: process.env.PROXY === 'true' ? '/api' : process.env.API_URL,
+    merchantId: process.env.COIN_PAYMENTS_IPN_MERCHANT_ID
   },
   privateRuntimeConfig: {
     apiKey: process.env.API_KEY,
