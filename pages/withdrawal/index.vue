@@ -113,7 +113,7 @@
           <b-button
             class="c-mypage__submit c-button"
             type="submit"
-            :disabled="enableWithdraw() || $waiting.is('withdraw.loading')"
+            :disabled="!enableWithdraw() || $waiting.is('withdraw.loading')"
           >
             <template>
               <pulse-loader

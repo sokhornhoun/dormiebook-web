@@ -94,11 +94,11 @@ export default class extends Vue {
     )[0]
     return enableLTCT.value === '1'
       ? [
+          { value: 'LTCT', text: 'LTCT' },
           { value: 'ETH', text: 'ETH' },
           { value: 'BTC', text: 'BTC' },
         ]
       : [
-          { value: 'LTCT', text: 'LTCT' },
           { value: 'ETH', text: 'ETH' },
           { value: 'BTC', text: 'BTC' },
         ]

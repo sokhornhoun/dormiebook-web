@@ -93,7 +93,7 @@
           <b-button
             class="c-mypage__submit c-button"
             type="submit"
-            :disabled="enableDeposit() || $waiting.is('deposit.loading')"
+            :disabled="!enableDeposit() || $waiting.is('deposit.loading')"
           >
             <template>
               <pulse-loader
