@@ -20,7 +20,7 @@
           </div>
           <div class="flex-form">
             <label class="label-text">ウォレットアドレス</label>
-            <span>{{ purchase.wallet }}</span>
+            <span class="form-wallet">{{ purchase.wallet }}</span>
           </div>
           <div class="flex-form">
             <label class="label-text">金額</label>
@@ -45,8 +45,16 @@
           <input type="hidden" name="cmd" value="_pay_simple" />
           <input type="hidden" name="reset" value="1" />
           <input v-model="getMerchant" type="hidden" name="merchant" />
-          <input v-model="purchase.paymentCurrency" type="hidden" name="currency" />
-          <input v-model="purchase.paymentAmount" type="hidden" name="amountf" />
+          <input
+            v-model="purchase.paymentCurrency"
+            type="hidden"
+            name="currency"
+          />
+          <input
+            v-model="purchase.paymentAmount"
+            type="hidden"
+            name="amountf"
+          />
           <input v-model="getItemName" type="hidden" name="item_name" />
           <input v-model="getItemDescription" type="hidden" name="item_desc" />
           <input
@@ -115,10 +123,14 @@ export default {
   display: flex;
 }
 .label-text {
-  width: 25%;
+  width: 30%;
   display: block;
   float: left;
   text-align: right;
   margin-right: 10px;
+}
+.flex-form span{
+  width: 60%;
+  display: block;
 }
 </style>

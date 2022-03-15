@@ -2634,7 +2634,7 @@ iframe {
 .modal {
   position: fixed;
   z-index: 1;
-  padding-top: 65%;
+  padding-top: 30%;
   left: 0;
   top: 0;
   width: 100%;
@@ -2653,7 +2653,7 @@ iframe {
   margin: auto;
   padding: 20px;
   border: 1px solid #888;
-  width: 80%;
+  width: 90%;
 }
 
 .modal-body {
@@ -3767,7 +3767,7 @@ iframe {
     display: none;
     position: fixed;
     z-index: 1;
-    padding-top: 20%;
+    padding-top: 10%;
     left: 0;
     top: 0;
     width: 100%;
@@ -3786,7 +3786,7 @@ iframe {
     margin: auto;
     padding: 20px;
     border: 1px solid #888;
-    width: 35%;
+    width: 40%;
   }
 
   .modal-body {
@@ -4957,21 +4957,28 @@ iframe {
     padding-top: 60%;
   }
   .label-text {
-    width: 30% !important;
+    width: 42% !important;
     display: block;
     float: left;
     text-align: right;
     margin-right: 10px;
   }
   .flex-form span {
-    width: 70%;
+    width: 50% !important;
     display: block;
     float: left;
     word-break: break-word;
     text-align: left;
   }
   .flex-form img {
-    width: 70%;
+    width: 50%;
+  }
+  .form-wallet {
+    width: 50% !important;
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
   }
 }
 @media (min-width: 576px) and (max-width: 768px) {
@@ -5047,7 +5054,7 @@ iframe {
     margin: auto;
     padding: 20px;
     border: 1px solid #888;
-    width: 35%;
+    width: 40%;
   }
 
   .modal-body {
