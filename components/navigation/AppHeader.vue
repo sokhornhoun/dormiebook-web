@@ -87,14 +87,14 @@
           </button>
         </div>
       </nav>
-      <div class="media-body d-lg-block">
+      <div class="l-header__button">
         <b-button
-          class="mx-1 text-white"
-          variant="success"
-          size="sm"
-          v-b-modal.translate-modal
+          v-b-modal="'translate-modal'"
+          class="c-button"
+          type="button"
+          @click="showModal()"
         >
-          Button
+          Translate
         </b-button>
       </div>
       <div v-if="loggedIn" class="l-header__button">
@@ -171,7 +171,6 @@
     </div>
   </header>
 </template>
-
 <script lang="ts">
 import Vue from 'vue'
 export default Vue.extend({
@@ -212,6 +211,9 @@ export default Vue.extend({
       if (closeId !== null) {
         closeId.checked = false
       }
+    },
+    showModal() {
+      this.$bvModal.show('translate-modal')
     },
   },
 })

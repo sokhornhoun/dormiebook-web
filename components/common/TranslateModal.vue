@@ -1,10 +1,5 @@
 <template>
-  <b-modal
-    id="translate-modal"
-    size="xl"
-    title="Translate site"
-    hide-backdrop
-    scrollable
+  <b-modal id="translate-modal" size="xl" hide-backdrop scrollable
     ><Translator :countries="countries" @on-country-click="hideModal"
   /></b-modal>
 </template>
