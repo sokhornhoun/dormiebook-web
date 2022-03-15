@@ -28,7 +28,9 @@
           </div>
           <div class="flex-form">
             <label class="label-text">DUE DATE:</label>
-            <span>{{ purchase.createdAt }}</span>
+            <span>{{
+              purchase.createdAt | simpleDateFormat('YYYY/MM/DD hh:mm:ss ')
+            }}</span>
           </div>
           <div class="flex-form">
             <label class="label-text">QR CODE:</label>
