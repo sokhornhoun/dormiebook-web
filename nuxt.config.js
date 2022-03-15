@@ -33,7 +33,7 @@ export default {
     },
     sse: process.env.SSE || 'false',
     apiUrl: process.env.PROXY === 'true' ? '/api' : process.env.API_URL,
-    merchantId: process.env.COIN_PAYMENTS_IPN_MERCHANT_ID
+    merchantId: process.env.COIN_PAYMENTS_IPN_MERCHANT_ID,
   },
   privateRuntimeConfig: {
     apiKey: process.env.API_KEY,
@@ -56,23 +56,15 @@ export default {
         src: '/js/libraries.js',
       },
       {
-        type: 'text/javascript',
         src:
           'https://cdn.jsdelivr.net/gh/lewis-kori/vue-google-translate@main/src/utils/translatorRegex.js',
       },
       {
-        type: 'text/javascript',
         src:
           'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit',
       },
       {
-        type: 'text/javascript',
-        innerHTML: `function googleTranslateElementInit() {
-           new google.translate.TranslateElement(
-          { pageLanguage: "ja", autoDisplay: false },
-          "App"
-          );
-        }`,
+        src: '/js/trans.js',
       },
     ],
   },

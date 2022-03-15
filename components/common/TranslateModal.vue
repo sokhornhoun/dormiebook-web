@@ -1,6 +1,7 @@
 <template>
   <b-modal id="translate-modal" size="xl" hide-backdrop scrollable
-    ><Translator :countries="countries" @on-country-click="hideModal"
+    ><div id="google_translate_element" style="display: block"></div>
+    <Translator :countries="countries" @on-country-click="hideModal"
   /></b-modal>
 </template>
 
@@ -31,6 +32,7 @@ export default {
   },
   methods: {
     hideModal() {
+      this.googleTranslateElementInit()
       this.$bvModal.hide('translate-modal')
     },
   },
