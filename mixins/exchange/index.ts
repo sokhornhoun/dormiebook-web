@@ -6,6 +6,7 @@ export default class extends Vue {
   rateCurrency = 0
   wallet = ''
   wallets = []
+  totalLabel = ''
   exchange = {
     from: 'USDT',
     amount: '',
@@ -30,14 +31,21 @@ export default class extends Vue {
   }
 
   @Watch('exchange.amount', { immediate: true, deep: true })
-  async onAmountChange(_val: number) {
-    if (_val && this.exchange.to) {
-      await this.onExchange()
+  async onAmountChanged(val: number) {
+    if (!val) {
+      this.totalLabel = ''
+      return
     }
+    await this.onExchange()
   }
 
   async onExchange() {
-    if (this.exchange.amount && parseInt(this.exchange.amount, 10) <= 0) {
+    if (
+      isNaN(parseInt(this.exchange.amount, 10)) ||
+      parseInt(this.exchange.amount, 10) <= 0
+    ) {
+      this.exchanged.total = 0
+      this.totalLabel = ''
       return
     }
     const resp = await this.$store.dispatch('coins/exchange', {
@@ -45,6 +53,7 @@ export default class extends Vue {
     })
     if (resp && resp.data) {
       this.exchanged = resp.data
+      this.totalLabel = String(this.exchanged.total)
     }
     this.getWalletsByCurrency()
   }
