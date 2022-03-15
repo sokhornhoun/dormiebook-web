@@ -29,7 +29,7 @@
           <div class="flex-form">
             <label class="label-text">期日</label>
             <span>{{
-              purchase.createdAt | simpleDateFormat('YYYY/MM/DD hh:mm:ss ')
+              purchase.createdAt | simpleDateFormat('YYYY/MM/DD HH:mm:ss ')
             }}</span>
           </div>
           <div class="flex-form">
