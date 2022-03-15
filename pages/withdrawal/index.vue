@@ -110,10 +110,10 @@
           </div>
         </div>
         <div class="c-button__outer">
-          <button
+          <b-button
             class="c-mypage__submit c-button"
             type="submit"
-            :disabled="$waiting.is('withdraw.loading')"
+            :disabled="enableWithdraw() || $waiting.is('withdraw.loading')"
           >
             <template>
               <pulse-loader
@@ -123,7 +123,7 @@
               ></pulse-loader>
             </template>
             出金
-          </button>
+          </b-button>
         </div>
       </form>
     </div>
@@ -141,7 +141,7 @@ export default class Withdrawal extends mixins(mixinExchange) {
     await ctx.store.dispatch('profile/detail')
     await ctx.store.dispatch(
       'configuration/getConfiguration',
-      'enable_LTCT_currency'
+      'enable_LTCT_currency,enable_withdrawal,enable_deposit'
     )
   }
 
@@ -162,20 +162,11 @@ export default class Withdrawal extends mixins(mixinExchange) {
     return this.$store.getters['configuration/configuration']
   }
 
-  getCurrencies() {
-    const enableLTCT = this.configuration.filter(
-      (config: any) => config.key === 'enable_LTCT_currency'
+  enableWithdraw() {
+    const enableWithdrawal = this.configuration.filter(
+      (config: any) => config.key === 'enable_withdrawal'
     )[0]
-    return enableLTCT.value === '1'
-      ? [
-          { value: 'ETH', text: 'ETH' },
-          { value: 'BTC', text: 'BTC' },
-        ]
-      : [
-          { value: 'LTCT', text: 'LTCT' },
-          { value: 'ETH', text: 'ETH' },
-          { value: 'BTC', text: 'BTC' },
-        ]
+    return enableWithdrawal.value === '1'
   }
 
   async onChangeSelectCurrencies() {

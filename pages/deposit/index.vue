@@ -127,7 +127,7 @@ export default class Deposit extends mixins(mixinExchange) {
   exchange = {
     from: 'USDT',
     amount: '0',
-    to: 'LTCT',
+    to: '',
     type: 'deposit',
   }
 
@@ -168,7 +168,7 @@ export default class Deposit extends mixins(mixinExchange) {
     await ctx.store.dispatch('profile/detail')
     await ctx.store.dispatch(
       'configuration/getConfiguration',
-      'enable_LTCT_currency,enable_deposit'
+      'enable_LTCT_currency,enable_withdrawal,enable_deposit'
     )
   }
 
@@ -181,22 +181,6 @@ export default class Deposit extends mixins(mixinExchange) {
       (config: any) => config.key === 'enable_deposit'
     )[0]
     return enableDeposit.value === '1'
-  }
-
-  getCurrencies() {
-    const enableLTCT = this.configuration.filter(
-      (config: any) => config.key === 'enable_LTCT_currency'
-    )[0]
-    return enableLTCT.value === '1'
-      ? [
-          { value: 'ETH', text: 'ETH' },
-          { value: 'BTC', text: 'BTC' },
-        ]
-      : [
-          { value: 'LTCT', text: 'LTCT' },
-          { value: 'ETH', text: 'ETH' },
-          { value: 'BTC', text: 'BTC' },
-        ]
   }
 
   get errors(): any {

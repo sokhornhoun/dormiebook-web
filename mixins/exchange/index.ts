@@ -25,6 +25,10 @@ export default class extends Vue {
     return cloneDeep(this.$store.getters['profile/detail'])
   }
 
+  get configuration() {
+    return this.$store.getters['configuration/configuration']
+  }
+
   @Watch('exchange.amount', { immediate: true, deep: true })
   async onAmountChange(_val: number) {
     if (_val && this.exchange.to) {
@@ -73,5 +77,21 @@ export default class extends Vue {
     } else {
       return true
     }
+  }
+
+  getCurrencies() {
+    const enableLTCT = this.configuration.filter(
+      (config: any) => config.key === 'enable_LTCT_currency'
+    )[0]
+    return enableLTCT.value === '1'
+      ? [
+          { value: 'ETH', text: 'ETH' },
+          { value: 'BTC', text: 'BTC' },
+        ]
+      : [
+          { value: 'LTCT', text: 'LTCT' },
+          { value: 'ETH', text: 'ETH' },
+          { value: 'BTC', text: 'BTC' },
+        ]
   }
 }
