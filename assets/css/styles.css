@@ -3812,6 +3812,9 @@ iframe {
   .btn-danger:hover {
     background-color: #D2E6FA;
   }
+  .eo__dropdown__menu li {
+    padding: 10px 20px !important;
+  }
 }
 
 @media screen and (max-width: 768px) {

@@ -192,15 +192,9 @@ export default Vue.extend({
       },
       {
         code: 'zh-CN',
-        name: 'Chinese (Simplified)',
+        name: 'Chinese',
         cname: '中文 (简体)',
         ename: 'Chinese (Simplified)',
-      },
-      {
-        code: 'zh-TW',
-        name: 'Chinese (Traditional)',
-        cname: '中文 (繁体)',
-        ename: 'Chinese (Traditional)',
       },
     ],
   }),
@@ -239,12 +233,6 @@ export default Vue.extend({
       ) as HTMLInputElement
       if (closeId !== null) {
         closeId.checked = false
-      }
-    },
-    googleTranslateSelectedHandler(language) {
-      const { code } = language
-      if (code === 'ja') {
-        console.log(language)
       }
     },
   },
