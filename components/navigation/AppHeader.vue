@@ -87,9 +87,9 @@
           </button>
         </div>
       </nav>
-      <div class="l-header__button">
+      <div class="translate__box l-header__button l-header__member__link">
         <v-google-translate
-          style="color: black"
+          style="color: #ff3636"
           :default-language-code="defaultLanguageCode"
           :languages="languages"
           @select="googleTranslateSelectedHandler"
@@ -257,5 +257,8 @@ export default Vue.extend({
 }
 .l-header__nav__item a:hover {
   text-decoration: none;
+}
+.translate__box {
+  max-height: 42px;
 }
 </style>
