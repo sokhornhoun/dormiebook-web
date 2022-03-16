@@ -34,6 +34,13 @@
                   </option>
                 </select>
               </div>
+              <div
+                v-if="$errors.first('paymentCurrency')"
+                class="c-form__title c-form__title-smg"
+                style="color: red"
+              >
+                {{ $errors.first('paymentCurrency') }}
+              </div>
             </dd>
           </dl>
           <dl class="c-mypage__form__select">
@@ -78,13 +85,13 @@
                     {{ getWalletTruncate(wallet.address) }}
                   </option>
                 </select>
-                <div
-                  v-if="getWalletMessage('address')"
-                  class="c-form__title c-form__title-smg"
-                  style="color: red"
-                >
-                  {{ getWalletMessage('address') }}
-                </div>
+              </div>
+              <div
+                v-if="getWalletMessage('address')"
+                class="c-form__title c-form__title-smg"
+                style="color: red"
+              >
+                {{ getWalletMessage('address') }}
               </div>
             </dd>
           </dl>
