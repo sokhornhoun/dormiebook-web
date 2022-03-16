@@ -74,7 +74,7 @@
 export default {
   name: 'DepositFormInfo',
   props: {
-    show: {
+    value: {
       type: Boolean,
       required: false,
     },
@@ -95,7 +95,7 @@ export default {
     },
     popModal: {
       get() {
-        return this.show
+        return this.value
       },
       set(value) {
         this.$emit('input', value)
