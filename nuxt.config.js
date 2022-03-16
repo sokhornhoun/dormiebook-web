@@ -57,14 +57,7 @@ export default {
       },
       {
         src:
-          'https://cdn.jsdelivr.net/gh/lewis-kori/vue-google-translate@main/src/utils/translatorRegex.js',
-      },
-      {
-        src:
-          'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit',
-      },
-      {
-        src: '/js/trans.js',
+          'https://cdn.jsdelivr.net/npm/v-google-translate/lib/v-google-translate.umd.min.js',
       },
     ],
   },

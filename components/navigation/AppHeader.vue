@@ -14,7 +14,7 @@
       <h1 class="l-header__sitename">
         <nuxt-link
           :to="localePath({ name: 'index' })"
-          class="l-header__sitename__link"
+          class="l-header__sitename__link notranslate"
           >Boomar</nuxt-link
         >
       </h1>
@@ -26,7 +26,7 @@
         >
           <nuxt-link
             :to="localePath({ name: 'profile' })"
-            class="l-header__nav__profile__link"
+            class="l-header__nav__profile__link notranslate"
             ><img
               v-if="!profile.icon"
               src="@/assets/images/common/picture-profile.png"
@@ -88,9 +88,12 @@
         </div>
       </nav>
       <div class="l-header__button">
-        <b-button v-b-modal.translate-modal class="c-button" type="button">
-          Language Select
-        </b-button>
+        <v-google-translate
+          style="color: black"
+          :default-language-code="defaultLanguageCode"
+          :languages="languages"
+          @select="googleTranslateSelectedHandler"
+        />
       </div>
       <div v-if="loggedIn" class="l-header__button">
         <input
@@ -101,7 +104,7 @@
         <label class="l-header__member is-login" for="header-member-check">
           <nuxt-link
             :to="localePath({ name: 'profile' })"
-            class="l-header__member__link"
+            class="l-header__member__link notranslate"
           >
             <img
               v-if="!profile.icon"
@@ -164,17 +167,43 @@
         </div>
       </div>
     </div>
-    <translate-modal />
   </header>
 </template>
 <script lang="ts">
 import Vue from 'vue'
-import TranslateModal from '~/components/common/TranslateModal.vue'
+import VGoogleTranslate from 'v-google-translate'
+Vue.use(VGoogleTranslate)
 export default Vue.extend({
   name: 'AppHeader',
-  components: {
-    TranslateModal,
-  },
+  data: () => ({
+    defaultLanguageCode: 'ja',
+    languages: [
+      {
+        code: 'ja',
+        name: 'にほんご',
+        cname: '日语',
+        ename: 'Japanese',
+      },
+      {
+        code: 'en',
+        name: 'English',
+        cname: '英语',
+        ename: 'English',
+      },
+      {
+        code: 'zh-CN',
+        name: 'Chinese (Simplified)',
+        cname: '中文 (简体)',
+        ename: 'Chinese (Simplified)',
+      },
+      {
+        code: 'zh-TW',
+        name: 'Chinese (Traditional)',
+        cname: '中文 (繁体)',
+        ename: 'Chinese (Traditional)',
+      },
+    ],
+  }),
   computed: {
     loggedIn() {
       return this.$auth.loggedIn
@@ -210,6 +239,12 @@ export default Vue.extend({
       ) as HTMLInputElement
       if (closeId !== null) {
         closeId.checked = false
+      }
+    },
+    googleTranslateSelectedHandler(language) {
+      const { code } = language
+      if (code === 'ja') {
+        console.log(language)
       }
     },
   },

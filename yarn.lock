@@ -4272,6 +4272,11 @@ core-js@^3.6.1, core-js@^3.8.3:
   resolved "https://registry.yarnpkg.com/core-js/-/core-js-3.9.0.tgz#790b1bb11553a2272b36e2625c7179db345492f8"
   integrity sha512-PyFBJaLq93FlyYdsndE5VaueA9K5cNB7CGzeCj191YYLhkQM0gdZR2SKihM70oF0wdqKSKClv/tEBOpoRmdOVQ==
 
+core-js@^3.6.5:
+  version "3.21.1"
+  resolved "https://registry.yarnpkg.com/core-js/-/core-js-3.21.1.tgz#f2e0ddc1fc43da6f904706e8e955bc19d06a0d94"
+  integrity sha512-FRq5b/VMrWlrmCzwRrpDYNxyHP9BcAZC+xHJaqTgIE5091ZV1NTmyh0sGOg5XqpnHvR0svdy0sv1gWA1zmhxig==
+
 core-util-is@1.0.2, core-util-is@~1.0.0:
   version "1.0.2"
   resolved "https://registry.yarnpkg.com/core-util-is/-/core-util-is-1.0.2.tgz#b5fd54220aa2bc5ab57aab7140c940754503c1a7"
@@ -12502,6 +12507,14 @@ v-click-outside@^2.0.2:
   resolved "https://registry.yarnpkg.com/v-click-outside/-/v-click-outside-2.1.5.tgz#aa69172fb41fcc79b26b9a4bc72a30ccf03f7a3c"
   integrity sha512-VPNCOTZK6WZy73lcWc+R7IW1uaBFEO3/Csrs5CzWVOdvE30V8Y1+BE/BtTlcEmeDGx0eqdE7bSCg55Jj37PMJg==
 
+v-google-translate@^0.1.10:
+  version "0.1.10"
+  resolved "https://registry.yarnpkg.com/v-google-translate/-/v-google-translate-0.1.10.tgz#7c1b7d1601a142af4a98ec1fb318e4b5926c2256"
+  integrity sha512-wiQMVq5vikrPeja5dfbno+Z5bMeTV0JJB4oE3wrVy+TJyPoDraN1Y7E11vt5AmjyKVx+LJzWihf0lQGEZJL11A==
+  dependencies:
+    core-js "^3.6.5"
+    vue "^2.6.11"
+
 v8-compile-cache@^2.0.3, v8-compile-cache@^2.2.0:
   version "2.2.0"
   resolved "https://registry.yarnpkg.com/v8-compile-cache/-/v8-compile-cache-2.2.0.tgz#9471efa3ef9128d2f7c6a7ca39c4dd6b5055b132"
@@ -12618,11 +12631,6 @@ vue-functional-data-merge@^3.1.0:
   version "3.1.0"
   resolved "https://registry.yarnpkg.com/vue-functional-data-merge/-/vue-functional-data-merge-3.1.0.tgz#08a7797583b7f35680587f8a1d51d729aa1dc657"
   integrity sha512-leT4kdJVQyeZNY1kmnS1xiUlQ9z1B/kdBFCILIjYYQDqZgLqCLa0UhjSSeRX6c3mUe6U5qYeM8LrEqkHJ1B4LA==
-
-vue-google-translate@^0.0.13:
-  version "0.0.13"
-  resolved "https://registry.yarnpkg.com/vue-google-translate/-/vue-google-translate-0.0.13.tgz#f3ec85d6ab676d0e94996922b41426886e19b80d"
-  integrity sha512-ayOZx3gNEZx0e0ejm6heOjU09jMr3Zv4ZCQ1H3Nt1aBupVPKx3H1SD+4xZHMKEPuwgsm7+/ww18h5f41a7fs6A==
 
 vue-hot-reload-api@^2.3.0:
   version "2.3.4"
@@ -12753,7 +12761,7 @@ vue-waiting@^0.0.4:
   resolved "https://registry.yarnpkg.com/vue-waiting/-/vue-waiting-0.0.4.tgz#c425c52199e2ea9f394dae8d4434230e0a0f17a1"
   integrity sha512-CrQwmIxxA3u/faYrz+HyoXwgbNbzC3VLou1zjq1xjxAGc2FNc3qDepDxptQ/aO4xurV5+lv1vj9sPGQIDRT2qg==
 
-vue@^2.6.10, vue@^2.6.9:
+vue@^2.6.10, vue@^2.6.11, vue@^2.6.9:
   version "2.6.14"
   resolved "https://registry.yarnpkg.com/vue/-/vue-2.6.14.tgz#e51aa5250250d569a3fbad3a8a5a687d6036e235"
   integrity sha512-x2284lgYvjOMj3Za7kqzRcUSxBboHqtgRE2zlos1qWaOye5yUmHn42LB1250NJBLRwEcdrB0JRwyPTEPhfQjiQ==
