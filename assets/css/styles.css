@@ -2757,6 +2757,17 @@ iframe {
   }
 }
 
+@media (min-width: 768px) and (max-width: 991px) {
+  /* Modal Content */
+  .modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90% !important;
+  }
+}
+
 @media screen and (min-width: 769px) {
   body {
     background-size: 300px auto;
