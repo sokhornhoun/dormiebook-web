@@ -107,7 +107,7 @@
         </div>
       </form>
       <pages-deposit-deposti-form-info
-        :show="purchaseStatus"
+        v-model="purchaseStatus"
         :purchase="purchase"
       />
     </div>
