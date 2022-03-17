@@ -89,11 +89,6 @@
       </nav>
       <div class="translate__box l-header__button__lang l-header__member__link">
         <div id="google_translate_element"></div>
-        <!--        <v-google-translate-->
-        <!--          style="color: #ff3636"-->
-        <!--          :default-language-code="defaultLanguageCode"-->
-        <!--          :languages="languages"-->
-        <!--        />-->
       </div>
       <div v-if="loggedIn" class="l-header__button">
         <input
@@ -208,11 +203,11 @@ export default Vue.extend({
         closeId.checked = false
     },
     googleTranslateElementInit() {
-      // eslint-disable-next-line no-new,no-undef
        new google.translate.TranslateElement({
-           pageLanguage: 'ja',
-           // includedLanguages : 'en,ja,zh-CN',
-           defaultLanguage: 'ja'}
+           includedLanguages : 'en,ja,zh-CN',
+           defaultLanguage: 'ja',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+         }
        , 'google_translate_element')
     }
   },
