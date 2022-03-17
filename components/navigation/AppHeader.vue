@@ -211,7 +211,7 @@ export default Vue.extend({
       // eslint-disable-next-line no-new,no-undef
        new google.translate.TranslateElement({
            pageLanguage: 'ja',
-           includedLanguages : 'en,ja,zh-CN',
+           // includedLanguages : 'en,ja,zh-CN',
            defaultLanguage: 'ja'}
        , 'google_translate_element')
     }
