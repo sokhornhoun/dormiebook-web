@@ -40,7 +40,7 @@
             <nuxt-link
               :to="localePath({ name: 'login' })"
               class="l-header__nav__link"
-              >{{ $t('menu.navbar.login') }}</nuxt-link
+              >ログイン</nuxt-link
             >
           </li>
           <li v-if="!loggedIn" class="l-header__nav__item is-sp">
@@ -48,7 +48,7 @@
               class="l-header__nav__link"
               :to="localePath({ name: 'signup' })"
             >
-              {{ $t('menu.navbar.signup') }}</nuxt-link
+              サインアップ</nuxt-link
             >
           </li>
           <li class="l-header__nav__item">
@@ -56,34 +56,34 @@
               class="l-header__nav__link"
               :to="localePath({ name: 'book' })"
               @click="$forceUpdate"
-              >{{ $t('menu.navbar.book') }}</nuxt-link
+              >ブック</nuxt-link
             >
           </li>
           <li class="l-header__nav__item">
             <nuxt-link
               class="l-header__nav__link"
               :to="localePath({ name: 'news' })"
-              >{{ $t('menu.navbar.news') }}</nuxt-link
+              >ニュース</nuxt-link
             >
           </li>
           <li v-if="loggedIn" class="l-header__nav__item is-sp">
             <nuxt-link
               :to="localePath({ name: 'deposit' })"
               class="l-header__nav__link"
-              >{{ $t('menu.navbar.deposit') }}</nuxt-link
+              >入金</nuxt-link
             >
           </li>
           <li v-if="loggedIn" class="l-header__nav__item is-sp">
             <nuxt-link
               :to="localePath({ name: 'withdrawal' })"
               class="l-header__nav__link"
-              >{{ $t('menu.navbar.withdrawal') }}</nuxt-link
+              >出金</nuxt-link
             >
           </li>
         </ul>
         <div v-if="loggedIn" class="l-header__nav__logout">
           <button class="c-button" type="button" @click="logout()">
-            {{ $t('menu.navbar.logout') }}
+            ログアウト
           </button>
         </div>
       </nav>
@@ -123,27 +123,25 @@
             <nuxt-link
               :to="localePath({ name: 'profile' })"
               class="l-header__member__menu__link"
-              >{{ $t('menu.navbar.profile') }}</nuxt-link
+              >プロフィール</nuxt-link
             >
           </li>
           <li class="l-header__member__menu__item">
             <nuxt-link
               :to="localePath({ name: 'deposit' })"
               class="l-header__member__menu__link"
-              >{{ $t('menu.navbar.deposit') }}</nuxt-link
+              >入金</nuxt-link
             >
           </li>
           <li class="l-header__member__menu__item">
             <nuxt-link
               :to="localePath({ name: 'withdrawal' })"
               class="l-header__member__menu__link"
-              >{{ $t('menu.navbar.withdrawal') }}</nuxt-link
+              >出金</nuxt-link
             >
           </li>
           <li class="l-header__member__menu__item">
-            <a class="l-header__member__menu__link" @click="logout()">{{
-              $t('menu.navbar.logout')
-            }}</a>
+            <a class="l-header__member__menu__link" @click="logout()">ログアウト</a>
           </li>
         </ul>
       </div>
@@ -152,7 +150,7 @@
           <nuxt-link
             :to="localePath({ name: 'login' })"
             class="l-header__login__link"
-            >{{ $t('menu.navbar.login') }}</nuxt-link
+            >ログイン</nuxt-link
           >
         </div>
         <div class="l-header__member is-pc">
@@ -162,7 +160,7 @@
             @click="closeMenuMobile"
           >
             <img src="@/assets/images/common/picture-profile.png" />
-            {{ $t('menu.navbar.signup') }}
+            サインアップ
           </nuxt-link>
         </div>
       </div>
