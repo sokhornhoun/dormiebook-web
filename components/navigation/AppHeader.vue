@@ -87,12 +87,11 @@
           </button>
         </div>
       </nav>
-      <div class="translate__box l-header__button l-header__member__link">
+      <div class="translate__box l-header__button__lang l-header__member__link">
         <v-google-translate
-          style="color: #ff3636"
+          style="color: #ff3636;"
           :default-language-code="defaultLanguageCode"
           :languages="languages"
-          @select="googleTranslateSelectedHandler"
         />
       </div>
       <div v-if="loggedIn" class="l-header__button">
