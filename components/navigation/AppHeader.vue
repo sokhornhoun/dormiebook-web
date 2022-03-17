@@ -92,7 +92,6 @@
           style="color: #ff3636"
           :default-language-code="defaultLanguageCode"
           :languages="languages"
-          @select="googleTranslateSelectedHandler"
         />
       </div>
       <div v-if="loggedIn" class="l-header__button">
