@@ -4084,6 +4084,13 @@ iframe {
     -webkit-transform: translateY(-50%);
             transform: translateY(-50%);
   }
+  .l-header__button__lang {
+    position: absolute;
+    top: 29%;
+    right: 20%;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+  }
   .l-header__login__link {
     -webkit-box-orient: vertical;
     -webkit-box-direction: normal;
@@ -5013,6 +5020,9 @@ iframe {
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
+  }
+  .eo__dropdown__menu {
+    left: -45px !important;
   }
 }
 @media (min-width: 576px) and (max-width: 768px) {
