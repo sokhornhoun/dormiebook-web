@@ -54,7 +54,7 @@ export default {
       },
       {
         src:
-          'https://cdn.jsdelivr.net/npm/v-google-translate/lib/v-google-translate.umd.min.js',
+          'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit',
       },
     ],
   },

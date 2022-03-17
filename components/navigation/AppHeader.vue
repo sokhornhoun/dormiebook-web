@@ -88,11 +88,12 @@
         </div>
       </nav>
       <div class="translate__box l-header__button__lang l-header__member__link">
-        <v-google-translate
-          style="color: #ff3636;"
-          :default-language-code="defaultLanguageCode"
-          :languages="languages"
-        />
+        <div id="google_translate_element"></div>
+        <!--        <v-google-translate-->
+        <!--          style="color: #ff3636"-->
+        <!--          :default-language-code="defaultLanguageCode"-->
+        <!--          :languages="languages"-->
+        <!--        />-->
       </div>
       <div v-if="loggedIn" class="l-header__button">
         <input
@@ -140,7 +141,9 @@
             >
           </li>
           <li class="l-header__member__menu__item">
-            <a class="l-header__member__menu__link" @click="logout()">ログアウト</a>
+            <a class="l-header__member__menu__link" @click="logout()"
+              >ログアウト</a
+            >
           </li>
         </ul>
       </div>
@@ -166,35 +169,10 @@
     </div>
   </header>
 </template>
-<script lang="ts">
+<script lang="js">
 import Vue from 'vue'
-import VGoogleTranslate from 'v-google-translate'
-Vue.use(VGoogleTranslate)
 export default Vue.extend({
   name: 'AppHeader',
-  data: () => ({
-    defaultLanguageCode: 'ja',
-    languages: [
-      {
-        code: 'ja',
-        name: 'にほんご',
-        cname: '日语',
-        ename: 'Japanese',
-      },
-      {
-        code: 'en',
-        name: 'English',
-        cname: '英语',
-        ename: 'English',
-      },
-      {
-        code: 'zh-CN',
-        name: 'Chinese',
-        cname: '中文 (简体)',
-        ename: 'Chinese (Simplified)',
-      },
-    ],
-  }),
   computed: {
     loggedIn() {
       return this.$auth.loggedIn
@@ -210,6 +188,7 @@ export default Vue.extend({
     if (this.$auth.loggedIn) {
       await this.$store.dispatch('profile/detail')
     }
+    this.googleTranslateElementInit()
   },
   methods: {
     async logout() {
@@ -219,19 +198,23 @@ export default Vue.extend({
     closeMenu() {
       const closeId = document.getElementById(
         'header-member-check'
-      ) as HTMLInputElement
-      if (closeId !== null) {
+      )
         closeId.checked = false
-      }
     },
     closeMenuMobile() {
       const closeId = document.getElementById(
         'header-nav-check'
-      ) as HTMLInputElement
-      if (closeId !== null) {
+      )
         closeId.checked = false
-      }
     },
+    googleTranslateElementInit() {
+      // eslint-disable-next-line no-new,no-undef
+       new google.translate.TranslateElement({
+           pageLanguage: 'ja',
+           includedLanguages : 'en,ja,zh-CN',
+           defaultLanguage: 'ja'}
+       , 'google_translate_element')
+    }
   },
 })
 </script>
@@ -245,5 +228,33 @@ export default Vue.extend({
 }
 .translate__box {
   max-height: 42px;
+}
+
+.goog-te-gadget-simple {
+  padding: 0 !important;
+  line-height: 1.428571429;
+  color: #555;
+  vertical-align: middle;
+  background-color: #fff;
+  border: 1px solid #a5a5a599;
+  border-radius: 4px;
+  width: 100%;
+  float: right;
+  margin-top: -4px;
+}
+.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+.goog-te-gadget-icon {
+  background: none !important;
+  display: none;
+}
+.goog-te-gadget-simple .goog-te-menu-value {
+  color: #000;
+  font-size: 12px;
+  font-family: 'Open Sans', sans-serif;
 }
 </style>
