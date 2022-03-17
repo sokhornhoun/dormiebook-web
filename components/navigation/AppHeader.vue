@@ -87,7 +87,7 @@
           </button>
         </div>
       </nav>
-      <div class="translate__box l-header__button__lang l-header__member__link">
+      <div>
         <div id="google_translate_element"></div>
       </div>
       <div v-if="loggedIn" class="l-header__button">
