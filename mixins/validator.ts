@@ -28,7 +28,7 @@ export default {
               input: inputs,
             })
           },
-          { deep: true, immediate },
+          { deep: true, immediate }
         )
       })
     }

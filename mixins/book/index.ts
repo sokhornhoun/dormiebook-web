@@ -48,14 +48,17 @@ export default {
       if (this.$auth.loggedIn && book.isRewarded) {
         const user = this.$auth.user
         const participants: any[] = book.participants
-        const usersBet = participants.filter(p => p.userId === user.id)
+        const usersBet = participants.filter((p) => p.userId === user.id)
         if (usersBet && usersBet.length > 0) {
           const userBet = usersBet[0]
           if (userBet.betItem === book.winner) {
             const usersWin: any[] = book.bookWinners
-            const userWin = usersWin.filter(u => u.userId === user.id)
+            const userWin = usersWin.filter((u) => u.userId === user.id)
             const winner = userWin && userWin.length > 0 ? userWin[0] : null
-            return this.$i18n.t('label.book.status.win', { item_name_of_winner: this.getNameWinner(book), won_point: new currency(winner.point, { precision: 3 }).value })
+            return this.$i18n.t('label.book.status.win', {
+              item_name_of_winner: this.getNameWinner(book),
+              won_point: new currency(winner.point, { precision: 3 }).value,
+            })
           }
         }
       }
@@ -68,7 +71,9 @@ export default {
           statusTranslate = this.$i18n.t('label.book.status.canceled')
           break
         case 'Result':
-          statusTranslate = this.$i18n.t('label.book.status.result', { item_name_of_winner: this.getNameWinner(book) })
+          statusTranslate = this.$i18n.t('label.book.status.result', {
+            item_name_of_winner: this.getNameWinner(book),
+          })
           break
       }
       return statusTranslate
@@ -81,6 +86,6 @@ export default {
         return book.itemBName
       }
       return 'None'
-    }
+    },
   },
 }

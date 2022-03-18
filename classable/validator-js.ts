@@ -33,7 +33,7 @@ export default class ValidatorJs extends Vue {
               input: inputs,
             })
           },
-          { deep: true, immediate },
+          { deep: true, immediate }
         )
       })
     }

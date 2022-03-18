@@ -8,5 +8,5 @@ export default {
   warning: 'Warning',
   send: 'Send',
   backTop: 'Back to top',
-  reset: 'Reset'
+  reset: 'Reset',
 }

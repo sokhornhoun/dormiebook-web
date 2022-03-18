@@ -48,7 +48,8 @@ export default {
     status: {
       canceled: 'This book has been canceled ',
       closed: 'This book has been closed',
-      win: '{item_name_of_winner} is the winner. You\'ve got {won_point} point at the book. ',
+      win:
+        "{item_name_of_winner} is the winner. You've got {won_point} point at the book. ",
       result: '{item_name_of_winner} is the winner.',
     },
   },

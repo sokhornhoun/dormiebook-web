@@ -83,7 +83,9 @@
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">換金金額</dt>
             <dd class="c-mypage__form__select__body">
-              <span class="p-payment__exchange notranslate">{{ totalLabel }}</span>
+              <span class="p-payment__exchange notranslate">{{
+                totalLabel
+              }}</span>
             </dd>
           </dl>
         </div>

@@ -8,5 +8,5 @@ export default {
   warning: '注意',
   send: '送信',
   backTop: 'トップへ戻る',
-  reset: 'リセット'
+  reset: 'リセット',
 }

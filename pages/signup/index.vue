@@ -24,7 +24,10 @@
           type="submit"
         >
           <template>
-            <pulse-loader :loading="$waiting.is('create.loading')" size="16px"></pulse-loader>
+            <pulse-loader
+              :loading="$waiting.is('create.loading')"
+              size="16px"
+            ></pulse-loader>
           </template>
           サインアップ
         </b-button>

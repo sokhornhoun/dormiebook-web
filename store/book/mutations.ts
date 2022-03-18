@@ -1,13 +1,25 @@
 import { ALL } from '~/util/vuex/mutations'
-import { NEWEST, NEAREST_DEADLINE, BETS, BET_POINTS, DETAIL } from './mutation-types'
+import {
+  NEWEST,
+  NEAREST_DEADLINE,
+  BETS,
+  BET_POINTS,
+  DETAIL,
+} from './mutation-types'
 import { OddUtil } from '~/util'
 
 export default {
   ALL,
   [DETAIL](state: any, payload: any) {
     state.detail = payload
-    state.detail.oddOfItemA = OddUtil.betRatePercentNumber(parseInt(payload.numberOfBetsA), parseInt(payload.numberOfParticipants))
-    state.detail.oddOfItemB = OddUtil.betRatePercentNumber(parseInt(payload.numberOfBetsB), parseInt(payload.numberOfParticipants))
+    state.detail.oddOfItemA = OddUtil.betRatePercentNumber(
+      parseInt(payload.numberOfBetsA),
+      parseInt(payload.numberOfParticipants)
+    )
+    state.detail.oddOfItemB = OddUtil.betRatePercentNumber(
+      parseInt(payload.numberOfBetsB),
+      parseInt(payload.numberOfParticipants)
+    )
   },
   [NEWEST](state: any, payload: any) {
     const { items, pagination } = payload
@@ -32,7 +44,13 @@ export default {
     } else if (payload.betItem === 'B') {
       state.detail.numberOfBetsB += 1
     }
-    state.detail.oddOfItemA = OddUtil.betRatePercentNumber(state.detail.numberOfBetsA, state.detail.numberOfParticipants)
-    state.detail.oddOfItemB = OddUtil.betRatePercentNumber(state.detail.numberOfBetsB, state.detail.numberOfParticipants)
-  }
+    state.detail.oddOfItemA = OddUtil.betRatePercentNumber(
+      state.detail.numberOfBetsA,
+      state.detail.numberOfParticipants
+    )
+    state.detail.oddOfItemB = OddUtil.betRatePercentNumber(
+      state.detail.numberOfBetsB,
+      state.detail.numberOfParticipants
+    )
+  },
 }

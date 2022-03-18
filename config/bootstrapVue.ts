@@ -1,4 +1,3 @@
-
 export default {
   css: true, // `css: false` or bootstrapCSS: false
   bvCSS: false, // `bvCSS: false` or bootstrapVueCSS: false
@@ -19,5 +18,5 @@ export default {
   ],
   config: {
     // Custom config options here
-  }
+  },
 }

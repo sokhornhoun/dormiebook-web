@@ -114,7 +114,9 @@
           :to="localePath({ name: 'signup' })"
           class="p-top__signup__button c-button"
           ><span class="p-top__signup__button__emphasis">登録無料！</span
-        ><span class="p-top__signup__button__text">サインアップはこちらから</span></nuxt-link
+          ><span class="p-top__signup__button__text"
+            >サインアップはこちらから</span
+          ></nuxt-link
         >
       </div>
     </div>

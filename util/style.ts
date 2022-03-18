@@ -1,6 +1,6 @@
 export default function getStyle(
   fontSize = '12px',
-  fontFamily = 'Arial, sans-serif',
+  fontFamily = 'Arial, sans-serif'
 ) {
   return {
     fontSize,

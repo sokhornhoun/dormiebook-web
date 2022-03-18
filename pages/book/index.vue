@@ -167,7 +167,7 @@ import { Context } from '~/node_modules/@nuxt/types'
 import mixinBook from '~/mixins/book'
 
 @Component({
-  mixins:[mixinBook]
+  mixins: [mixinBook],
 })
 export default class Book extends Vue {
   data() {

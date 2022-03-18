@@ -2,7 +2,6 @@ import { Component, Vue } from 'nuxt-property-decorator'
 
 @Component
 export default class extends Vue {
-
   getTransactionState(state: string) {
     let transactionTranslate: any
     switch (state) {
@@ -10,7 +9,9 @@ export default class extends Vue {
         transactionTranslate = this.$i18n.t('label.history.transaction.deposit')
         break
       case 'Withdrawal':
-        transactionTranslate = this.$i18n.t('label.history.transaction.withdrawal')
+        transactionTranslate = this.$i18n.t(
+          'label.history.transaction.withdrawal'
+        )
         break
       case 'Bet':
         transactionTranslate = this.$i18n.t('label.history.transaction.bet')
