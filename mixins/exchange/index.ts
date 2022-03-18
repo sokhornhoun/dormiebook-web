@@ -55,7 +55,6 @@ export default class extends Vue {
       this.exchanged = resp.data
       this.totalLabel = String(this.exchanged.total)
     }
-    this.getWalletsByCurrency()
   }
 
   getWalletsByCurrency() {

@@ -46,7 +46,7 @@
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">通貨レート</dt>
             <dd class="c-mypage__form__select__body">
-              <span class="c-mypage__rate notranslate">{{ exchanged.total }}</span>
+              <span class="c-mypage__rate notranslate">{{ totalLabel }}</span>
             </dd>
           </dl>
         </div>
@@ -193,6 +193,7 @@ export default class Deposit extends mixins(mixinExchange) {
   mounted() {
     this.exchange.amount = String(this.amounts[0].value)
     this.exchange.to = this.getCurrencies()[0].value
+    this.getWalletsByCurrency()
   }
 
   async onDeposit() {
@@ -213,6 +214,7 @@ export default class Deposit extends mixins(mixinExchange) {
 
   async onChangeSelectCurrencies() {
     await this.onExchange()
+    this.getWalletsByCurrency()
   }
 
   getWalletMessage(key: string) {
