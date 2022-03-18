@@ -79,9 +79,9 @@ export default {
           },
           {
             code: 'zh-CN',
-            name: 'Chinese (Simplified)',
-            cname: '中文 (简体)',
-            ename: 'Chinese (Simplified)',
+            name: 'Chinese',
+            cname: '中文',
+            ename: 'Chinese',
           },
           {
             code: 'ja',
