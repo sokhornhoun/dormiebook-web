@@ -211,7 +211,7 @@ export default Vue.extend({
        , 'google_translate_element')
     },
     getDefaultBrowserLanguage() {
-      let lang = 'en'
+      let lang = 'ja'
       const languages = window.navigator.languages
       if (languages.length) {
         lang = languages[0]
