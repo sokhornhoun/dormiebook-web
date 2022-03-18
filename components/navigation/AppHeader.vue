@@ -205,10 +205,24 @@ export default Vue.extend({
     googleTranslateElementInit() {
        new google.translate.TranslateElement({
            includedLanguages : 'en,ja,zh-CN',
-           defaultLanguage: 'ja',
+           defaultLanguage: this.getDefaultBrowserLanguage(),
           layout: google.translate.TranslateElement.InlineLayout.SIMPLE
          }
        , 'google_translate_element')
+    },
+    getDefaultBrowserLanguage() {
+      let lang = 'en'
+      const languages = window.navigator.languages
+      if (languages.length) {
+        lang = languages[0]
+      }
+      if (lang.startsWith('en')) {
+        return 'en'
+      } else if (lang.startsWith('ja')) {
+        return 'ja'
+      } else if (lang.startsWith('zh')) {
+        return 'zh-CN'
+      }
     }
   },
 })
