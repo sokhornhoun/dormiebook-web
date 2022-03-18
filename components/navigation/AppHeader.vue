@@ -87,7 +87,11 @@
           </button>
         </div>
       </nav>
-      <common-google-translate />
+      <div class="translate__box l-header__button__lang l-header__member__link">
+        <common-google-translate
+          style="color: #ff3636;"
+        />
+      </div>
       <!--<common-simple-google-translate />-->
       <div v-if="loggedIn" class="l-header__button">
         <input
@@ -210,5 +214,8 @@ export default Vue.extend({
 }
 .l-header__nav__item a:hover {
   text-decoration: none;
+}
+.translate__box {
+  max-height: 42px;
 }
 </style>
