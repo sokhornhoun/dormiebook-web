@@ -184,6 +184,7 @@ export default Vue.extend({
       await this.$store.dispatch('profile/detail')
     }
     this.googleTranslateElementInit()
+    console.log(window.navigator.language)
   },
   methods: {
     async logout() {
@@ -211,11 +212,7 @@ export default Vue.extend({
        , 'google_translate_element')
     },
     getDefaultBrowserLanguage() {
-      let lang = 'ja'
-      const languages = window.navigator.languages
-      if (languages.length) {
-        lang = languages[0]
-      }
+      const lang = window.navigator.language
       if (lang.startsWith('en')) {
         return 'en'
       } else if (lang.startsWith('ja')) {
@@ -223,7 +220,7 @@ export default Vue.extend({
       } else if (lang.startsWith('zh')) {
         return 'zh-CN'
       }
-      return lang
+      return 'ja'
     }
   },
 })
