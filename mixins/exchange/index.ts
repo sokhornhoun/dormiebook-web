@@ -96,10 +96,12 @@ export default class extends Vue {
           { value: 'LTCT', text: 'LTCT' },
           { value: 'ETH', text: 'ETH' },
           { value: 'BTC', text: 'BTC' },
+          { value: 'USDT', text: 'USDT' },
         ]
       : [
           { value: 'ETH', text: 'ETH' },
           { value: 'BTC', text: 'BTC' },
+          { value: 'USDT', text: 'USDT' },
         ]
   }
 }
