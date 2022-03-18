@@ -41,6 +41,13 @@
                   </option>
                 </select>
               </div>
+              <div
+                v-if="$errors.first('withdrawCurrency')"
+                class="c-form__title c-form__title-smg"
+                style="color: red"
+              >
+                {{ $errors.first('withdrawCurrency') }}
+              </div>
             </dd>
           </dl>
           <dl class="c-mypage__form__select">
