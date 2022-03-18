@@ -223,6 +223,7 @@ export default Vue.extend({
       } else if (lang.startsWith('zh')) {
         return 'zh-CN'
       }
+      return lang
     }
   },
 })
