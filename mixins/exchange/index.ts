@@ -3,7 +3,7 @@ import { cloneDeep } from 'lodash'
 
 @Component
 export default class extends Vue {
-  rateCurrency = 0
+  rateCurrency = ''
   wallet = ''
   wallets = []
   totalLabel = ''
@@ -55,7 +55,6 @@ export default class extends Vue {
       this.exchanged = resp.data
       this.totalLabel = String(this.exchanged.total)
     }
-    this.getWalletsByCurrency()
   }
 
   getWalletsByCurrency() {
@@ -66,7 +65,7 @@ export default class extends Vue {
 
   async getRateByCurrency(value: any) {
     const resp = await this.$store.dispatch('coins/rate', value)
-    this.rateCurrency = resp.data.rateBtc
+    this.rateCurrency = String(resp.data.rateBtc)
   }
 
   getWalletTruncate(value: any) {

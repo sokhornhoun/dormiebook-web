@@ -46,7 +46,7 @@
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">通貨レート</dt>
             <dd class="c-mypage__form__select__body">
-              <span class="c-mypage__rate">{{ rateCurrency }}</span>
+              <span class="c-mypage__rate notranslate">{{ rateCurrency }}</span>
             </dd>
           </dl>
         </div>
@@ -76,7 +76,7 @@
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">換金金額</dt>
             <dd class="c-mypage__form__select__body">
-              <span class="p-payment__exchange">{{ totalLabel }}</span>
+              <span class="p-payment__exchange notranslate">{{ totalLabel }}</span>
             </dd>
           </dl>
         </div>
@@ -131,7 +131,7 @@
 </template>
 
 <script lang="ts">
-import { Component, mixins, Watch } from 'nuxt-property-decorator'
+import { Component, mixins } from 'nuxt-property-decorator'
 import { Context } from '@nuxt/types'
 import mixinExchange from '~/mixins/exchange'
 
@@ -145,21 +145,8 @@ export default class Withdrawal extends mixins(mixinExchange) {
     )
   }
 
-  @Watch('exchange.to', { immediate: true, deep: true })
-  async onChangeRate(_val: number) {
-    if (_val) {
-      await this.getRateByCurrency(this.exchange.to)
-    }
-  }
-
   async mounted() {
-    if (this.exchange.amount) {
-      await this.onExchange()
-    }
-  }
-
-  get configuration() {
-    return this.$store.getters['configuration/configuration']
+    await this.onExchange()
   }
 
   enableWithdraw() {
@@ -170,10 +157,9 @@ export default class Withdrawal extends mixins(mixinExchange) {
   }
 
   async onChangeSelectCurrencies() {
+    await this.getRateByCurrency(this.exchange.to)
+    await this.onExchange()
     this.getWalletsByCurrency()
-    if (this.exchange.amount) {
-      await this.onExchange()
-    }
   }
 
   async onWithdrawal() {
