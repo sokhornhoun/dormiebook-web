@@ -48,7 +48,8 @@ export default {
     status: {
       canceled: 'このブックはキャンセルされました。',
       closed: 'このブックは締め切られました。',
-      win: '{item_name_of_winner}への予想が当たり、{won_point}ポイントを獲得しました。',
+      win:
+        '{item_name_of_winner}への予想が当たり、{won_point}ポイントを獲得しました。',
       result: '{item_name_of_winner}への予想が正解です。',
     },
   },
@@ -70,6 +71,6 @@ export default {
       win: '当たり',
       lose: '外れ',
       discuss: '相談させて',
-    }
+    },
   },
 }

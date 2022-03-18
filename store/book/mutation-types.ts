@@ -9,5 +9,5 @@ export default {
   NEAREST_DEADLINE,
   BETS,
   BET_POINTS,
-  DETAIL
+  DETAIL,
 }

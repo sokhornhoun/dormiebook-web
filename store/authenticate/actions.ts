@@ -1,4 +1,4 @@
-import { notifyException,  isValidJson, parseLodash } from '~/util'
+import { notifyException, isValidJson, parseLodash } from '~/util'
 
 const auth = async ({ dispatch }: any, payload: any) => {
   const { waitType = 'loading', data } = payload

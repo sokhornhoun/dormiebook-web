@@ -33,12 +33,12 @@ export default function (ctx: Context) {
     } else if (error.response?.status === 429) {
       notify({ type: NotifyType.ERROR, text: error.response.data.message })
     } else if (code === 404) {
-      ctx.error({ statusCode: 404, message: 'Page not found'})
+      ctx.error({ statusCode: 404, message: 'Page not found' })
     } else if (code === 500) {
-      ctx.error({ statusCode: 500, message: 'Internal Server Error'})
+      ctx.error({ statusCode: 500, message: 'Internal Server Error' })
     } else if (status.filter((s) => s === code).length === 0) {
       notifyException(error)
-      ctx.error({ statusCode: code || 500, message: 'Server Error'})
+      ctx.error({ statusCode: code || 500, message: 'Server Error' })
     }
   })
 }

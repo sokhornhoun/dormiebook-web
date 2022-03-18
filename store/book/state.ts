@@ -32,5 +32,5 @@ export default () => ({
     oddOfItemA: 0,
     oddOfItemB: 0,
     marginRate: 0.2,
-  }
+  },
 })

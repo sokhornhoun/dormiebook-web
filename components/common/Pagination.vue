@@ -47,7 +47,7 @@ export default {
       set(value) {
         this.$emit('input', value)
       },
-    }
+    },
   },
   methods: {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars

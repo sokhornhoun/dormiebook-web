@@ -8,8 +8,8 @@ export default {
     wght: [400, 700, 800],
     Montserrat: {
       wght: [400, 700],
-      ital: [800]
-    }
+      ital: [800],
+    },
   },
   display: 'swap',
 }

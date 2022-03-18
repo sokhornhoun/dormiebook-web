@@ -5,7 +5,7 @@ export default {
   logout: 'Logout',
   profile: 'Profile',
   news: 'News',
-  navbar:{
+  navbar: {
     login: 'Login',
     logout: 'Logout',
     news: 'News',

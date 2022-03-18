@@ -11,5 +11,5 @@
 import { Component, Vue } from 'nuxt-property-decorator'
 
 @Component
-export default class Terms extends Vue{}
+export default class Terms extends Vue {}
 </script>
