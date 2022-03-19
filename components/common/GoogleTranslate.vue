@@ -128,6 +128,7 @@ export default {
   data: () => ({
     visible: false,
     selectedLanguageCode: '',
+    otherLanguage: 'en'
   }),
   created() {
     this.initUtils()
@@ -307,7 +308,7 @@ export default {
         if (this.defaultLanguageCode) {
           return this.defaultLanguageCode
         } else {
-          return 'ja'
+          return this.otherLanguage
         }
       }
       const handleBrowserLanguageInLanguages = () => {
@@ -343,14 +344,15 @@ export default {
       this.translateHandler(selectedCode)
     },
     getBrowserLanguage() {
-      const browserLanguage = window.navigator.language || 'ja'
-      const filterLanguages = ['zh-CN', 'zh-TW']
-      if (filterLanguages.every((l) => l !== browserLanguage)) {
-        if (browserLanguage.indexOf('-') > -1) {
-          return browserLanguage.split('-')[0]
-        }
+      const lang = window.navigator.language
+      if (lang.startsWith('en')) {
+        return 'en'
+      } else if (lang.startsWith('ja')) {
+        return 'ja'
+      } else if (lang.startsWith('zh')) {
+        return 'zh-CN'
       }
-      return browserLanguage
+      return 'en'
     },
     getGoogleCookieLanguage() {
       const googleTranslateCookie = this.getCookie('googtrans')
@@ -358,7 +360,7 @@ export default {
         const googleTranslateCookieResult = googleTranslateCookie.split('/')
         return googleTranslateCookieResult[2]
           ? googleTranslateCookieResult[2]
-          : 'ja'
+          : this.otherLanguage
       } else {
         return ''
       }
@@ -366,7 +368,7 @@ export default {
     isLanguageCodeInLanguages(code) {
       // 如果 code 不存在于后台配置的语言列表中默认使用英语
       const result = this.languages.find((language) => language.code === code)
-      return result ? code : 'ja'
+      return result ? code : this.otherLanguage
     },
     selectedLanguageInfo() {
       const target = this.languages.find(
