@@ -85,7 +85,7 @@ export default {
           },
           {
             code: 'ja',
-            name: 'にほんご',
+            name: 'Japanese',
             cname: '日语',
             ename: 'Japanese',
           },
