@@ -1,7 +1,7 @@
 <template>
   <section class="p-event">
     <div class="c-pageTitle">
-      <h1 class="c-pageTitle__heading">ブック</h1>
+      <h1 class="c-pageTitle__heading cap_menu">ブック</h1>
     </div>
     <div class="c-pageContents l-container--middle p-book-section">
       <section v-if="newest.length > 0" class="p-event__section">

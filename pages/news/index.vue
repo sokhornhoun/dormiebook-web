@@ -1,7 +1,7 @@
 <template>
   <section class="p-news">
     <div class="c-pageTitle">
-      <h1 class="c-pageTitle__heading">ニュース</h1>
+      <h1 class="c-pageTitle__heading cap_menu">ニュース</h1>
     </div>
     <div class="c-pageContents l-container--middle">
       <div v-for="(item, index) in news" :key="index" class="p-news__list">

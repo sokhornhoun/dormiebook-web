@@ -23,7 +23,7 @@
               />
             </label>
           </div>
-          <div class="p-memberEdit__basic__list">
+          <div class="p-memberEdit__basic__list cap_menu">
             <MBTextField
               v-model="detail.username"
               type="text"
@@ -91,14 +91,14 @@
           </dt>
           <dd class="p-memberEdit__form__body">
             <dl class="p-memberEdit__form__input__outer c-form__item">
-              <dt class="c-form__title">
+              <dt class="c-form__title cap_menu">
                 {{ $t('label.profile.currency') }}
               </dt>
               <dd class="c-form__body">
                 <div class="c-form-pulldown__outer">
                   <select
                     v-model="wallet.currency"
-                    class="c-form-pulldown"
+                    class="c-form-pulldown notranslate"
                     name="currency"
                   >
                     <option value="ETH">ETH</option>
@@ -167,7 +167,7 @@
             <div
               v-for="(wallet, index) in detail.wallets"
               :key="index"
-              class="p-wallet__list"
+              class="p-wallet__list notranslate"
             >
               <article class="p-news__item c-topics__item">
                 <div class="p-wallet-currency">

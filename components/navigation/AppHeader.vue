@@ -18,7 +18,7 @@
           >Boomar</nuxt-link
         >
       </h1>
-      <nav class="l-header__nav" @click="closeMenuMobile">
+      <nav class="l-header__nav cap_menu" @click="closeMenuMobile">
         <div
           v-if="loggedIn"
           class="l-header__nav__profile"
@@ -35,7 +35,7 @@
             {{ profile.username }}</nuxt-link
           >
         </div>
-        <ul class="l-header__nav__list" @click="closeMenuMobile">
+        <ul class="l-header__nav__list cap_menu" @click="closeMenuMobile">
           <li v-if="!loggedIn" class="l-header__nav__item is-sp">
             <nuxt-link
               :to="localePath({ name: 'login' })"
@@ -81,19 +81,17 @@
             >
           </li>
         </ul>
-        <div v-if="loggedIn" class="l-header__nav__logout">
+        <div v-if="loggedIn" class="l-header__nav__logout cap_menu">
           <button class="c-button" type="button" @click="logout()">
             ログアウト
           </button>
         </div>
       </nav>
       <div class="translate__box l-header__button__lang l-header__member__link">
-        <common-google-translate
-          style="color: #ff3636;"
-        />
+        <common-google-translate style="color: #ff3636" />
       </div>
       <!--<common-simple-google-translate />-->
-      <div v-if="loggedIn" class="l-header__button">
+      <div v-if="loggedIn" class="l-header__button cap_menu">
         <input
           id="header-member-check"
           class="l-header__member__check"
@@ -114,7 +112,7 @@
         </label>
         <ul
           id="header__member__menu"
-          class="l-header__member__menu is-pc"
+          class="l-header__member__menu is-pc cap_menu"
           @click="closeMenu"
         >
           <li class="l-header__member__menu__item">
@@ -146,14 +144,14 @@
         </ul>
       </div>
       <div v-if="!loggedIn" class="l-header__button">
-        <div class="l-header__login is-pc">
+        <div class="l-header__login is-pc cap_menu">
           <nuxt-link
             :to="localePath({ name: 'login' })"
             class="l-header__login__link"
             >ログイン</nuxt-link
           >
         </div>
-        <div class="l-header__member is-pc">
+        <div class="l-header__member is-pc cap_menu">
           <nuxt-link
             :to="localePath({ name: 'signup' })"
             class="l-header__member__link"
