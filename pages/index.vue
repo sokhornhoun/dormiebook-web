@@ -80,7 +80,7 @@
       </section>
       <section class="p-top__news p-top__section">
         <div class="p-top__section__heading__outer">
-          <h2 class="p-top__section__heading">ニュース</h2>
+          <h2 class="p-top__section__heading cap_menu">ニュース</h2>
           <div class="p-top__section__more">
             <nuxt-link
               :to="localePath({ name: 'news' })"

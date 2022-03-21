@@ -2756,6 +2756,9 @@ iframe {
     -webkit-transform: rotate(360deg);
   }
 }
+.cap_menu {
+  text-transform: capitalize;
+}
 
 @media (min-width: 768px) and (max-width: 991px) {
   /* Modal Content */

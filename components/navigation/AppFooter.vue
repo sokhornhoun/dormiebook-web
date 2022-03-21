@@ -2,7 +2,7 @@
   <footer class="l-footer">
     <div class="l-footer__inner">
       <nav class="l-footer__nav">
-        <ul class="l-footer__nav__list">
+        <ul class="l-footer__nav__list cap_menu">
           <li class="l-footer__nav__item">
             <nuxt-link
               :to="localePath({ name: 'terms' })"

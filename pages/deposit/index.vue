@@ -1,10 +1,10 @@
 <template>
   <section class="p-deposit c-mypage l-container--middle">
     <div class="c-mypage__inner">
-      <h1 class="c-mypage__heading">入金</h1>
+      <h1 class="c-mypage__heading cap_menu">入金</h1>
       <dl class="p-deposit__point">
         <dt class="p-deposit__point__title">所持ポイント</dt>
-        <dd class="p-deposit__point__display">
+        <dd class="p-deposit__point__display notranslate">
           {{
             (detailUser.freePoints + detailUser.points) | simpleFormatCurrency
           }}
@@ -21,7 +21,7 @@
               >
                 <select
                   v-model="exchange.to"
-                  class="c-form-pulldown"
+                  class="c-form-pulldown notranslate"
                   name="select_currency"
                   @change="onChangeSelectCurrencies"
                 >
@@ -56,7 +56,7 @@
             </dd>
           </dl>
         </div>
-        <div class="p-deposit__select">
+        <div class="p-deposit__select notranslate">
           <label
             v-for="amount in amounts"
             :key="amount.value"

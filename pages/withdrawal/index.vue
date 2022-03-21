@@ -1,17 +1,17 @@
 <template>
   <section class="p-payment c-mypage l-container--middle">
     <div class="c-mypage__inner">
-      <h1 class="c-mypage__heading">出金</h1>
+      <h1 class="c-mypage__heading cap_menu">出金</h1>
       <div class="p-payment__point">
         <dl class="p-payment__point__item">
           <dt class="p-payment__point__title">出金可能ポイント</dt>
-          <dd class="p-payment__point__display -withdrawable">
+          <dd class="p-payment__point__display -withdrawable notranslate">
             {{ detailUser.points | simpleFormatCurrency }} pt
           </dd>
         </dl>
         <dl class="p-payment__point__item">
           <dt class="p-payment__point__title">所持ポイント</dt>
-          <dd class="p-payment__point__display">
+          <dd class="p-payment__point__display notranslate">
             {{
               (detailUser.points + detailUser.freePoints) | simpleFormatCurrency
             }}
@@ -25,7 +25,7 @@
             <dt class="c-mypage__form__select__title">出金通貨種別選択</dt>
             <dd class="c-mypage__form__select__body">
               <div
-                class="c-mypage__form__select__pulldown c-form-pulldown__outer"
+                class="c-mypage__form__select__pulldown c-form-pulldown__outer notranslate"
               >
                 <select
                   v-model="exchange.to"
