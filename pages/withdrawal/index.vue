@@ -53,7 +53,7 @@
           <dl class="c-mypage__form__select">
             <dt class="c-mypage__form__select__title">通貨レート</dt>
             <dd class="c-mypage__form__select__body">
-              <span class="c-mypage__rate notranslate">{{ rateCurrency }}</span>
+              <span class="c-mypage__rate notranslate">{{ usdLabel }}</span>
             </dd>
           </dl>
         </div>

@@ -6,6 +6,7 @@ export default class extends Vue {
   rateCurrency = ''
   wallet = ''
   wallets = []
+  usdLabel = ''
   totalLabel = ''
   exchange = {
     from: 'USDT',
@@ -20,6 +21,7 @@ export default class extends Vue {
     withdrawFee: 0,
     transactionFee: 0,
     total: 0,
+    currencyUSD: '0',
   }
 
   get detailUser() {
@@ -46,6 +48,7 @@ export default class extends Vue {
     ) {
       this.exchanged.total = 0
       this.totalLabel = ''
+      this.usdLabel = ''
       return
     }
     const resp = await this.$store.dispatch('coins/exchange', {
@@ -54,6 +57,7 @@ export default class extends Vue {
     if (resp && resp.data) {
       this.exchanged = resp.data
       this.totalLabel = String(this.exchanged.total)
+      this.usdLabel = this.exchanged.currencyUSD
     }
   }
 
