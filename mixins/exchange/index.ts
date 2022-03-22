@@ -74,6 +74,9 @@ export default class extends Vue {
 
   getWalletTruncate(value: any) {
     const length = 25
+    if (window.innerWidth >= 550 && window.innerWidth < 1200) {
+      return value
+    }
     return value.length > length ? value.substring(0, length) + '...' : value
   }
 

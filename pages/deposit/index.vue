@@ -200,6 +200,7 @@ export default class Deposit extends mixins(mixinExchange) {
     this.exchange.amount = String(this.amounts[0].value)
     this.exchange.to = this.getCurrencies()[0].value
     this.getWalletsByCurrency()
+    this.getWalletTruncate(this.wallet)
   }
 
   async onDeposit() {
