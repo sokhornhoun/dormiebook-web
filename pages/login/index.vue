@@ -14,6 +14,7 @@
         v-model="form.password"
         name="password"
         :disabled="$waiting.is('authentication.loading')"
+        class="cap_menu"
         :label="$t('label.login.password')"
         :error-messages="$errors.first('password')"
         :type="show ? 'password' : 'text'"

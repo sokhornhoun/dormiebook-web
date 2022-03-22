@@ -1,7 +1,7 @@
 <template>
   <section class="p-page">
     <div class="c-pageTitle">
-      <h1 class="c-pageTitle__heading">利用規約</h1>
+      <h1 class="c-pageTitle__heading cap_menu">利用規約</h1>
     </div>
     <div class="c-pageContents l-container--middle"></div>
   </section>

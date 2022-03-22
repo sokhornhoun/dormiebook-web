@@ -1,7 +1,7 @@
 <template>
   <section class="p-page">
     <div class="c-pageTitle">
-      <h1 class="c-pageTitle__heading">プライバシーポリシー</h1>
+      <h1 class="c-pageTitle__heading cap_menu">プライバシーポリシー</h1>
     </div>
     <div class="c-pageContents l-container--middle"></div>
   </section>

@@ -104,7 +104,7 @@
         </div>
         <div class="c-button__outer">
           <b-button
-            class="c-mypage__submit c-button"
+            class="c-mypage__submit c-button cap_menu"
             type="submit"
             :disabled="!enableDeposit() || $waiting.is('deposit.loading')"
           >
