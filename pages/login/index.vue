@@ -7,6 +7,7 @@
         name="identifier"
         type="text"
         :disabled="$waiting.is('authentication.loading')"
+        class="cap_menu"
         :label="$t('label.login.identifier')"
         :error-messages="$errors.first('identifier')"
       />

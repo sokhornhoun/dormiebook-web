@@ -1,11 +1,12 @@
 <template>
   <section class="l-container--single">
     <form class="c-form reset_password" @submit.prevent="actionSave">
-      <h1 class="c-heading--lv1">{{ $t('label.password_reset.title') }}</h1>
+      <h1 class="c-heading--lv1 cap_menu">{{ $t('label.password_reset.title') }}</h1>
       <MBTextField
         v-model="form.password"
         :label="$t('label.password_reset.password')"
         name="password"
+        class="cap_menu"
         :type="showPassword ? 'password' : 'text'"
         :disabled="$waiting.is('passwordNew.loading')"
         :error-messages="$errors.first('password')"
@@ -26,6 +27,7 @@
           v-model="form.passwordConfirm"
           :label="$t('label.password_reset.confirmPassword')"
           :type="show ? 'password' : 'text'"
+          class="cap_menu"
           name="passwordConfirm"
           :disabled="$waiting.is('passwordNew.loading')"
           :error-messages="$errors.first('passwordConfirm')"
@@ -43,7 +45,7 @@
       <div class="c-form__submit__outer">
         <b-button
           :disabled="$waiting.is('passwordNew.loading')"
-          class="c-form__submit c-button"
+          class="c-form__submit c-button cap_menu"
           type="submit"
         >
           <template>

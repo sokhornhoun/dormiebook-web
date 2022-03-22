@@ -1,10 +1,11 @@
 <template>
   <section class="l-container--single">
     <form class="c-form signup_password" @submit.prevent="onSetPassword">
-      <h1 class="c-heading--lv1">パスワード設定</h1>
+      <h1 class="c-heading--lv1 cap_menu">パスワード設定</h1>
       <MBTextField
         v-model="form.password"
         :label="$t('label.signup.password')"
+        class="cap_menu"
         name="password"
         :type="showPassword ? 'password' : 'text'"
         :disabled="$waiting.is('setPassword.loading')"
@@ -26,6 +27,7 @@
           v-model="form.passwordConfirm"
           :label="$t('label.signup.confirmPassword')"
           name="passwordConfirm"
+          class="cap_menu"
           :type="show ? 'password' : 'text'"
           :disabled="$waiting.is('setPassword.loading')"
           :error-messages="$errors.first('passwordConfirm')"
@@ -45,7 +47,7 @@
       <div class="c-form__submit__outer">
         <b-button
           :disabled="$waiting.is('setPassword.loading')"
-          class="c-form__submit c-button"
+          class="c-form__submit c-button cap_menu"
           type="submit"
         >
           <template>

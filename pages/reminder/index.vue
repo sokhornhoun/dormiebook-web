@@ -1,11 +1,12 @@
 <template>
   <section class="l-container--single">
     <form class="c-form" @submit.prevent="actionSave">
-      <h1 class="c-heading--lv1">{{ $t('label.reminder.title') }}</h1>
+      <h1 class="c-heading--lv1 cap_menu">{{ $t('label.reminder.title') }}</h1>
       <MBTextField
         v-model="form.email"
         :label="$t('label.reminder.email')"
         :error-messages="$errors.first('email')"
+        class="cap_menu"
         name="email"
         :disabled="$waiting.is('reminder.loading')"
       />
@@ -13,7 +14,7 @@
       <div class="c-form__submit__outer">
         <b-button
           :disabled="$waiting.is('reminder.loading')"
-          class="c-form__submit c-button"
+          class="c-form__submit c-button cap_menu"
           type="submit"
         >
           <template>
