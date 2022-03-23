@@ -65,8 +65,8 @@
           サインアップ
         </nuxt-link>
       </div>
-      <div class="translate__box l-login__button__lang l-login-lang">
-        <common-google-translate style="color: #ff3636" />
+      <div style="display: none">
+        <common-google-translate />
       </div>
     </form>
     <div class="c-form__return">
@@ -115,12 +115,8 @@ export default class Login extends Vue {
   }
 }
 </script>
-<style lang="scss">
+<style>
 .c-form__submit {
   margin-top: 15px;
-}
-.eo__dropdown__menu {
-  top: -90% !important;
-  left: 35% !important;
 }
 </style>

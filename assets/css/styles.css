@@ -1263,7 +1263,7 @@ iframe {
 .icon-password {
   cursor: pointer;
   display: block;
-  top: 38.6%;
+  top: 42%;
   right: 7%;
   margin-right: 11px;
   font-size: 23px;
@@ -1281,7 +1281,7 @@ iframe {
 .icon-confirm {
   cursor: pointer;
   display: block;
-  top: 50%;
+  top: 59%;
   right: 7%;
   margin-right: 11px;
   font-size: 23px;
@@ -1318,7 +1318,7 @@ iframe {
 .icon-pw-reset {
   cursor: pointer;
   display: block;
-  top: 32%;
+  top: 38%;
   right: 9%;
   font-size: 23px;
   position: absolute;
@@ -2962,18 +2962,6 @@ iframe {
     -webkit-transition: .6s border-radius, .3s background-color;
     transition: .6s border-radius, .3s background-color;
   }
-  .l-login-lang {
-    display: flex;
-    min-width: 160px;
-    padding: 4px 8px 4px 4px;
-    margin: 3% 34%;
-    border-radius: 21px;
-    background-color: rgba(255, 255, 255, .8);
-    color: #ff3636;
-    font-weight: 700;
-    align-items: center;
-    transition: .6s border-radius, .3s background-color;
-  }
   .l-header__member__check:checked ~ .l-header__member .l-header__member__link {
     border-radius: 21px 21px 0 0;
     background-color: #fff;
@@ -2981,14 +2969,6 @@ iframe {
   .is-login:hover .l-header__member__link, .l-header__member__link:hover {
     background-color: #fff;
   }
-  .l-login-lang:hover {
-    background-color: #fff;
-  }
-  .is-login .l-header__member__link {
-    padding-right: 32px;
-    pointer-events: none;
-  }
-
   .l-header__member__link img {
     width: 34px;
     height: 34px;
@@ -4111,11 +4091,11 @@ iframe {
     transform: translateY(-50%);
   }
   .l-login__button__lang {
-    position: inherit;
-    margin: 0% 34%;
-    margin-top: 5%;
+    position: absolute;
+    top: 29%;
+    right: 20%;
     -webkit-transform: translateY(-50%);
-    transform: translateY(-10%);
+    transform: translateY(-50%);
   }
   .translate__box {
     max-height: 42px;
@@ -4890,7 +4870,7 @@ iframe {
   .icon-password {
     cursor: pointer;
     display: block;
-    top: 33.2%;
+    top: 36.8%;
     right: 5%;
     margin-right: 11px;
     font-size: 23px;
@@ -4953,7 +4933,7 @@ iframe {
   .icon-confirm {
     cursor: pointer;
     display: block;
-    top: 45%;
+    top: 51%;
     right: 5%;
     margin-right: 11px;
     font-size: 23px;
@@ -4962,7 +4942,7 @@ iframe {
   .icon-pw-reset {
     cursor: pointer;
     display: block;
-    top: 25%;
+    top: 28%;
     right: 7%;
     font-size: 23px;
     position: absolute;
