@@ -1,3 +1,4 @@
+require('dotenv').config()
 import config from './config'
 const {
   i18n,
@@ -23,20 +24,13 @@ export default {
     port: process.env.PORT || 8000,
     host: process.env.HOST || 'localhost',
   },
-  publicRuntimeConfig: {
-    axios: {
-      baseURL: process.env.PROXY === 'true' ? '/api' : process.env.API_URL,
-    },
-    apiKey: process.env.API_KEY,
-    recaptcha: {
-      siteKey: process.env.RECAPTCHA_SITE_KEY,
-    },
-    sse: process.env.SSE || 'false',
-    apiUrl: process.env.PROXY === 'true' ? '/api' : process.env.API_URL,
-    merchantId: process.env.COIN_PAYMENTS_IPN_MERCHANT_ID,
-  },
-  privateRuntimeConfig: {
-    apiKey: process.env.API_KEY,
+  env: {
+    PROXY: process.env.PROXY || 'false',
+    API_URL: process.env.API_URL,
+    API_KEY: process.env.API_KEY,
+    RECAPTCHA_SITE_KEY: process.env.RECAPTCHA_SITE_KEY,
+    SSE: process.env.SSE || 'false',
+    MERCHANT_ID: process.env.COIN_PAYMENTS_IPN_MERCHANT_ID,
   },
   // Global page headers: https://go.nuxtjs.dev/config-head
   head: {
@@ -81,6 +75,7 @@ export default {
     '@nuxtjs/stylelint-module',
     '@nuxtjs/google-fonts',
     '@nuxtjs/moment',
+    '@nuxtjs/dotenv'
   ],
 
   // Modules: https://go.nuxtjs.dev/config-modules
@@ -102,6 +97,9 @@ export default {
   recaptcha,
   googleFonts,
   moment,
+  dotenv: {
+    systemvars: true,
+  },
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {
     babel: { compact: true },

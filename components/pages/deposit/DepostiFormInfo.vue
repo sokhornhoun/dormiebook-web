@@ -91,7 +91,7 @@ export default {
       return `Description Buy ${this.purchase.paymentCurrency}`
     },
     getMerchant() {
-      return this.$config.merchantId
+      return this.$nuxt.context.env.MERCHANT_ID
     },
     popModal: {
       get() {

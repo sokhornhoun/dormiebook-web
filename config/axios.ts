@@ -1,5 +1,5 @@
 export default {
-  proxy: process.env.PROXY,
+  // proxy: process.env.PROXY,
   debug: process.env.NODE_ENV !== 'production',
   headers: {
     common: {

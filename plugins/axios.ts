@@ -11,15 +11,16 @@ export default function (ctx: Context) {
   const {
     app,
     $axios,
-    $config: { apiKey },
   } = ctx
+  $axios.defaults.proxy = ctx.env.PROXY
+  $axios.defaults.baseURL = ctx.env.API_URL
   $axios.onRequest((config: AxiosRequestConfig) => {
     if (isUndefined(config.headers.common)) {
       Object.assign(config.headers, { common: {} })
     }
     config.headers.common.Accept = 'application/json;api.v=1'
     config.headers.common['Accept-Language'] = app.i18n.locale || 'en'
-    config.headers.common['x-api-key'] = apiKey
+    config.headers.common['x-api-key'] = ctx.env.API_KEY
     config.headers.common.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
   })
   $axios.onError((error: AxiosError) => {
