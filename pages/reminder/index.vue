@@ -26,6 +26,9 @@
           {{ $t('common.send') }}
         </b-button>
       </div>
+      <div class="translate__box l-login__button__lang l-login-lang">
+        <common-google-translate style="color: #ff3636" />
+      </div>
     </form>
     <div class="c-form__return">
       <nuxt-link

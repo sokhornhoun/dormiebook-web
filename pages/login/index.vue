@@ -59,11 +59,14 @@
       <div class="c-form__suggest">
         アカウントをお持ちでない方は
         <nuxt-link
-          :to="localePath({ name: 'signup' })"
           class="c-form__signup__link"
+          :to="localePath({ name: 'signup' })"
         >
           サインアップ
         </nuxt-link>
+      </div>
+      <div class="translate__box l-login__button__lang l-login-lang">
+        <common-google-translate style="color: #ff3636" />
       </div>
     </form>
     <div class="c-form__return">
