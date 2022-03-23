@@ -1,4 +1,3 @@
-require('dotenv').config()
 import config from './config'
 const {
   i18n,
@@ -109,6 +108,10 @@ export default {
     '/api/': {
       target: process.env.API_URL,
       pathRewrite: { '^/api/': '' }
+    },
+    '/Boomar-assets/': {
+      target: `${process.env.API_URL}/upload/file`,
+      pathRewrite: { '^/Boomar-assets/': '' }
     }
   },
   // Build Configuration: https://go.nuxtjs.dev/config-build
