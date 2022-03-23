@@ -8,6 +8,7 @@ const {
   recaptcha,
   googleFonts,
   moment,
+  proxy,
 } = config
 export default {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
@@ -105,20 +106,7 @@ export default {
   dotenv: {
     systemvars: true,
   },
-  proxy: {
-    '/api/': {
-      target: process.env.API_URL,
-      pathRewrite: { '^/api/': '' }
-    },
-    '/api.v1/': {
-      target: process.env.API_URL,
-      pathRewrite: { '^/api.v1/': process.env.PROXY_URI_PREFIX }
-    },
-    '/Boomar-assets/': {
-      target: `${process.env.API_URL}/upload/file`,
-      pathRewrite: { '^/Boomar-assets/': '' }
-    }
-  },
+  proxy,
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {
     babel: { compact: true },
