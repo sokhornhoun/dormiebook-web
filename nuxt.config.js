@@ -28,7 +28,7 @@ export default {
   * @see https://nuxtjs.org/docs/configuration-glossary/configuration-env
   * **/
   env: {
-    PROXY_URI: process.env.PROXY_URI || 'api.v1',
+    PROXY_URI: process.env.PROXY_URI || 'api',
     PROXY: process.env.PROXY || 'true',
     API_URL: process.env.API_URL,
     API_KEY: process.env.API_KEY,
@@ -106,9 +106,9 @@ export default {
     systemvars: true,
   },
   proxy: {
-    '/api.v1/': {
+    '/api/': {
       target: process.env.API_URL,
-      pathRewrite: { '^/api.v1/': '' }
+      pathRewrite: { '^/api/': '' }
     }
   },
   // Build Configuration: https://go.nuxtjs.dev/config-build
