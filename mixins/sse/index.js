@@ -1,7 +1,7 @@
 import { notifySuccess } from '~/util'
 export default {
   mounted() {
-    if (this.$nuxt.context.env.SSE) {
+    if (this.$nuxt.context.env.SSE === 'true') {
       this.forceLogout()
     }
   },

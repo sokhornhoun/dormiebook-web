@@ -24,6 +24,9 @@ export default {
     port: process.env.PORT || 8000,
     host: process.env.HOST || 'localhost',
   },
+  /*
+  * @see https://nuxtjs.org/docs/configuration-glossary/configuration-env
+  * **/
   env: {
     PROXY: process.env.PROXY || 'false',
     API_URL: process.env.API_URL,
