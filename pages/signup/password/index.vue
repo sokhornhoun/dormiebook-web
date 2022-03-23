@@ -115,3 +115,9 @@ export default class SetPassword extends Vue {
   }
 }
 </script>
+<style lang="scss">
+.eo__dropdown__menu {
+  top: -90% !important;
+  left: 35% !important;
+}
+</style>

@@ -2963,8 +2963,6 @@ iframe {
     transition: .6s border-radius, .3s background-color;
   }
   .l-login-lang {
-    display: -webkit-box;
-    display: -ms-flexbox;
     display: flex;
     min-width: 160px;
     padding: 4px 8px 4px 4px;
@@ -2973,10 +2971,7 @@ iframe {
     background-color: rgba(255, 255, 255, .8);
     color: #ff3636;
     font-weight: 700;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
     align-items: center;
-    -webkit-transition: .6s border-radius, .3s background-color;
     transition: .6s border-radius, .3s background-color;
   }
   .l-header__member__check:checked ~ .l-header__member .l-header__member__link {

@@ -119,4 +119,8 @@ export default class Login extends Vue {
 .c-form__submit {
   margin-top: 15px;
 }
+.eo__dropdown__menu {
+  top: -90% !important;
+  left: 35% !important;
+}
 </style>
