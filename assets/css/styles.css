@@ -2966,9 +2966,6 @@ iframe {
     border-radius: 21px 21px 0 0;
     background-color: #fff;
   }
-  .is-login:hover .l-header__member__link, .l-header__member__link:hover {
-    background-color: #fff;
-  }
   .l-header__member__link img {
     width: 34px;
     height: 34px;
