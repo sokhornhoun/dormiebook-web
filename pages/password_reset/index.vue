@@ -1,7 +1,9 @@
 <template>
   <section class="l-container--single">
     <form class="c-form reset_password" @submit.prevent="actionSave">
-      <h1 class="c-heading--lv1 cap_menu">{{ $t('label.password_reset.title') }}</h1>
+      <h1 class="c-heading--lv1 cap_menu">
+        {{ $t('label.password_reset.title') }}
+      </h1>
       <MBTextField
         v-model="form.password"
         :label="$t('label.password_reset.password')"

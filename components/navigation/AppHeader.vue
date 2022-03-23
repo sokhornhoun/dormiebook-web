@@ -87,7 +87,9 @@
           </button>
         </div>
       </nav>
-      <div class="translate__box l-header__button__lang l-header__member__link">
+      <div
+        class="translate__box l-header__button__lang l-header__member__link"
+      >
         <common-google-translate style="color: #ff3636" />
       </div>
       <!--<common-simple-google-translate />-->
@@ -205,7 +207,7 @@ export default Vue.extend({
   },
 })
 </script>
-<style>
+<style lang="scss">
 .l-header__sitename a:hover {
   color: inherit;
   text-decoration: none;
@@ -215,5 +217,9 @@ export default Vue.extend({
 }
 .translate__box {
   max-height: 42px;
+}
+.eo__dropdown__menu {
+  top: 100% !important;
+  left: 0 !important;
 }
 </style>
