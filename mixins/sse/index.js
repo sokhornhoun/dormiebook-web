@@ -1,14 +1,14 @@
 import { notifySuccess } from '~/util'
 export default {
   mounted() {
-    if (this.$config.sse) {
+    if (this.$nuxt.context.env.SSE === 'true') {
       this.forceLogout()
     }
   },
   methods: {
     forceLogout() {
       const es = new EventSource(
-        `${this.$config.apiUrl}/blacklist/notification`
+        `${this.$axios.defaults.baseURL}/blacklist/notification`
       )
       es.onmessage = async ({ data }) => {
         if (this.$auth.loggedIn) {
