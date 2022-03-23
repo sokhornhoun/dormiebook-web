@@ -1,5 +1,6 @@
 <template>
   <section class="p-page">
+    <common-google-translate style="display: none;" />
     <div class="c-pageTitle"></div>
     <div class="c-pageContents l-container--middle">
       <div v-if="error.statusCode === 404">
