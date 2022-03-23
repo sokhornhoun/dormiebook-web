@@ -59,7 +59,6 @@
           {{ $t('common.reset') }}
         </b-button>
       </div>
-      <CommonNoDisplayGoogleTranslate />
     </form>
     <div class="c-form__return">
       <nuxt-link

@@ -43,7 +43,6 @@
           ログイン
         </nuxt-link>
       </div>
-      <CommonNoDisplayGoogleTranslate />
     </form>
     <div class="c-form__return">
       <nuxt-link
