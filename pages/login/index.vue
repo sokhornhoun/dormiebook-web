@@ -113,7 +113,7 @@ export default class Login extends Vue {
   }
 }
 </script>
-<style>
+<style lang="scss">
 .c-form__submit {
   margin-top: 15px;
 }
