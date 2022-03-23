@@ -12,8 +12,7 @@ export default function (ctx: Context) {
     app,
     $axios,
   } = ctx
-  ctx.env.API_URL = ctx.env.PROXY === 'true' ? '/api' : ''
-  $axios.defaults.baseURL = ctx.env.API_URL
+  $axios.defaults.baseURL = ctx.env.PROXY === 'true' ? '/api' : ctx.env.API_URL
   $axios.onRequest((config: AxiosRequestConfig) => {
     if (isUndefined(config.headers.common)) {
       Object.assign(config.headers, { common: {} })

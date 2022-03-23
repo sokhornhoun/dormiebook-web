@@ -36,6 +36,7 @@ export default class extends Vue {
   async onAmountChanged(val: number) {
     if (!val) {
       this.totalLabel = ''
+      this.usdLabel = ''
       return
     }
     await this.onExchange()
