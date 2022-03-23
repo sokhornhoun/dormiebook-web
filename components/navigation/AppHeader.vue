@@ -87,7 +87,9 @@
           </button>
         </div>
       </nav>
-      <div class="translate__box l-header__button__lang l-header__member__link eo__dropdown__menu">
+      <div
+        class="translate__box l-header__button__lang l-header__member__link"
+      >
         <common-google-translate style="color: #ff3636" />
       </div>
       <!--<common-simple-google-translate />-->

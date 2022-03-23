@@ -68,9 +68,7 @@
           ログイン
         </nuxt-link>
       </div>
-      <div style="display: none">
-        <common-google-translate />
-      </div>
+      <CommonNoDisplayGoogleTranslate />
     </form>
     <div class="c-form__return">
       <nuxt-link
