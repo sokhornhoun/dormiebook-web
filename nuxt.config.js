@@ -27,7 +27,8 @@ export default {
   * @see https://nuxtjs.org/docs/configuration-glossary/configuration-env
   * **/
   env: {
-    PROXY_URI: process.env.PROXY_URI || 'api',
+    PROXY_URI: process.env.PROXY_URI || 'api.v1',
+    PROXY_URI_PREFIX: process.env.PROXY_URI_PREFIX || '/api',
     PROXY: process.env.PROXY || 'true',
     API_URL: process.env.API_URL,
     API_KEY: process.env.API_KEY,
@@ -108,6 +109,10 @@ export default {
     '/api/': {
       target: process.env.API_URL,
       pathRewrite: { '^/api/': '' }
+    },
+    '/api.v1/': {
+      target: process.env.API_URL,
+      pathRewrite: { '^/api.v1/': process.env.PROXY_URI_PREFIX }
     },
     '/Boomar-assets/': {
       target: `${process.env.API_URL}/upload/file`,
