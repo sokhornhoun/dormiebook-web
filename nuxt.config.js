@@ -28,7 +28,8 @@ export default {
   * @see https://nuxtjs.org/docs/configuration-glossary/configuration-env
   * **/
   env: {
-    PROXY: process.env.PROXY || 'false',
+    PROXY_URI: process.env.PROXY_URI || 'api.v1',
+    PROXY: process.env.PROXY || 'true',
     API_URL: process.env.API_URL,
     API_KEY: process.env.API_KEY,
     RECAPTCHA_SITE_KEY: process.env.RECAPTCHA_SITE_KEY,
@@ -91,6 +92,7 @@ export default {
     'vue-waiting/nuxt',
     '@nuxtjs/recaptcha',
     '@nuxtjs/i18n',
+    '@nuxtjs/proxy',
   ],
   i18n,
   auth,
@@ -102,6 +104,12 @@ export default {
   moment,
   dotenv: {
     systemvars: true,
+  },
+  proxy: {
+    '/api.v1/': {
+      target: process.env.API_URL,
+      pathRewrite: { '^/api.v1/': '' }
+    }
   },
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {
