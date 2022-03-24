@@ -1,5 +1,5 @@
 export default {
-  proxy: process.env.PROXY,
+  proxy: true, // process.env.PROXY,
   debug: process.env.NODE_ENV !== 'production',
   // browserBaseURL: process.env.PROXY_URI,
   // credentials: true,
