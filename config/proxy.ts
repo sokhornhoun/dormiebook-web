@@ -9,6 +9,11 @@ export default {
     pathRewrite: { '^/api.v1/': process.env.PROXY_URI_PREFIX },
     ws: false,
   },
+  '/v1/': {
+    target: process.env.API_URL,
+    pathRewrite: { '^/v1/': '' },
+    ws: false,
+  },
   '/Boomar-assets/': {
     target: `${process.env.API_URL}/upload/file`,
     pathRewrite: { '^/Boomar-assets/': '' },
