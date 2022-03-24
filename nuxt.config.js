@@ -29,7 +29,7 @@ export default {
   * **/
   env: {
     PROXY_URI: process.env.PROXY_URI || 'api.v1',
-    PROXY_URI_PREFIX: process.env.PROXY_URI_PREFIX || '/api/',
+    PROXY_URI_PREFIX: process.env.PROXY_URI_PREFIX || '/',
     PROXY: process.env.PROXY || 'true',
     API_URL: process.env.API_URL,
     API_KEY: process.env.API_KEY,
