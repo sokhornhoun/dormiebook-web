@@ -18,7 +18,7 @@
           >Boomar</nuxt-link
         >
       </h1>
-      <nav class="l-header__nav cap_menu" @click="closeMenuMobile">
+      <nav class="l-header__nav" @click="closeMenuMobile">
         <div
           v-if="loggedIn"
           class="l-header__nav__profile"
@@ -51,7 +51,7 @@
               サインアップ</nuxt-link
             >
           </li>
-          <li class="l-header__nav__item">
+          <li class="l-header__nav__item cap_menu">
             <nuxt-link
               class="l-header__nav__link"
               :to="localePath({ name: 'book' })"
@@ -59,7 +59,7 @@
               >ブック</nuxt-link
             >
           </li>
-          <li class="l-header__nav__item">
+          <li class="l-header__nav__item cap_menu">
             <nuxt-link
               class="l-header__nav__link"
               :to="localePath({ name: 'news' })"
@@ -69,14 +69,14 @@
           <li v-if="loggedIn" class="l-header__nav__item is-sp">
             <nuxt-link
               :to="localePath({ name: 'deposit' })"
-              class="l-header__nav__link"
+              class="l-header__nav__link cap_menu"
               >入金</nuxt-link
             >
           </li>
           <li v-if="loggedIn" class="l-header__nav__item is-sp">
             <nuxt-link
               :to="localePath({ name: 'withdrawal' })"
-              class="l-header__nav__link"
+              class="l-header__nav__link cap_menu"
               >出金</nuxt-link
             >
           </li>
@@ -87,13 +87,11 @@
           </button>
         </div>
       </nav>
-      <div
-        class="translate__box l-header__button__lang l-header__member__link"
-      >
+      <div class="translate__box l-header__button__lang l-header__member__link">
         <common-google-translate style="color: #ff3636" />
       </div>
       <!--<common-simple-google-translate />-->
-      <div v-if="loggedIn" class="l-header__button cap_menu">
+      <div v-if="loggedIn" class="l-header__button">
         <input
           id="header-member-check"
           class="l-header__member__check"
@@ -117,28 +115,28 @@
           class="l-header__member__menu is-pc cap_menu"
           @click="closeMenu"
         >
-          <li class="l-header__member__menu__item">
+          <li class="l-header__member__menu__item cap_menu">
             <nuxt-link
               :to="localePath({ name: 'profile' })"
               class="l-header__member__menu__link"
               >プロフィール</nuxt-link
             >
           </li>
-          <li class="l-header__member__menu__item">
+          <li class="l-header__member__menu__item cap_menu">
             <nuxt-link
               :to="localePath({ name: 'deposit' })"
               class="l-header__member__menu__link"
               >入金</nuxt-link
             >
           </li>
-          <li class="l-header__member__menu__item">
+          <li class="l-header__member__menu__item cap_menu">
             <nuxt-link
               :to="localePath({ name: 'withdrawal' })"
               class="l-header__member__menu__link"
               >出金</nuxt-link
             >
           </li>
-          <li class="l-header__member__menu__item">
+          <li class="l-header__member__menu__item cap_menu">
             <a class="l-header__member__menu__link" @click="logout()"
               >ログアウト</a
             >
