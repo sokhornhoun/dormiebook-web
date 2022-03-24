@@ -37,11 +37,6 @@ export default {
     SSE: process.env.SSE || 'false',
     MERCHANT_ID: process.env.COIN_PAYMENTS_IPN_MERCHANT_ID,
   },
-  publicRuntimeConfig: {
-    axios: {
-      browserBaseURL: process.env.PROXY_URI
-    }
-  },
   // Global page headers: https://go.nuxtjs.dev/config-head
   head: {
     titleTemplate: `%s${process.env.npm_package_title}`,
