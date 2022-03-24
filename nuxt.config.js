@@ -28,9 +28,8 @@ export default {
   * @see https://nuxtjs.org/docs/configuration-glossary/configuration-env
   * **/
   env: {
-    PROXY_URI: process.env.PROXY_URI || 'api.v1',
-    PROXY_API_URL: process.env.PROXY_API_URL,
-    PROXY_URI_PREFIX: process.env.PROXY_URI_PREFIX || '/api/',
+    PROXY_URI: process.env.PROXY_URI || 'api',
+    PROXY_API_URL: process.env.PROXY_API_URL || 'http://localhost:8000',
     PROXY: process.env.PROXY || 'true',
     API_URL: process.env.API_URL,
     API_KEY: process.env.API_KEY,
