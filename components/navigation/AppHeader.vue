@@ -220,7 +220,4 @@ export default Vue.extend({
   top: 100% !important;
   left: 0 !important;
 }
-.no_caps {
-  text-transform: none;
-}
 </style>
