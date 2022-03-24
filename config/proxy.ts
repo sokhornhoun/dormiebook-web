@@ -6,12 +6,12 @@ export default {
   },
   '/api.v1/': {
     target: process.env.API_URL,
-    pathRewrite: { '^/api.v1/': '/api/' },
+    pathRewrite: { '^/api.v1/': '' },
     ws: false,
   },
   '/v1/': {
     target: process.env.API_URL,
-    pathRewrite: { '^/v1/': '/api/' },
+    pathRewrite: { '^/v1/': '' },
     ws: false,
   },
   '/Boomar-assets/': {
