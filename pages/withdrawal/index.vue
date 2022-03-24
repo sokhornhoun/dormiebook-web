@@ -51,7 +51,7 @@
             </dd>
           </dl>
           <dl class="c-mypage__form__select">
-            <dt class="c-mypage__form__select__title">換算金額</dt>
+            <dt class="c-mypage__form__select__title">通貨レート</dt>
             <dd class="c-mypage__form__select__body">
               <span class="c-mypage__rate notranslate">{{ usdLabel }}</span>
             </dd>
@@ -59,7 +59,7 @@
         </div>
         <div class="c-mypage__form__inner">
           <dl class="c-mypage__form__select">
-            <dt class="c-mypage__form__select__title">出金ポイント</dt>
+            <dt class="c-mypage__form__select__title">換算金額</dt>
             <dd class="c-mypage__form__select__body">
               <div class="c-mypage__form__select__input">
                 <input
