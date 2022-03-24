@@ -216,8 +216,4 @@ export default Vue.extend({
 .translate__box {
   max-height: 42px;
 }
-.eo__dropdown__menu {
-  top: 100% !important;
-  left: 0 !important;
-}
 </style>
