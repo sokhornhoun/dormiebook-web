@@ -11,7 +11,7 @@ export default {
   },
   '/v1/': {
     target: process.env.API_URL,
-    pathRewrite: { '^/v1/': '' },
+    pathRewrite: { '^/v1/': process.env.PROXY_URI_PREFIX },
     ws: false,
   },
   '/Boomar-assets/': {
