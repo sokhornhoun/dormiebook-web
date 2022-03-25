@@ -68,6 +68,7 @@
                   class="c-form-input"
                   type="text"
                   placeholder="出金ポイント"
+                  autocomplete="off"
                   @keypress="isNumber($event)"
                 />
               </div>
