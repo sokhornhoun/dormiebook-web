@@ -30,7 +30,7 @@ export default {
   env: {
     PROXY_URI: process.env.PROXY_URI || 'api',
     PROXY_API_URL: process.env.PROXY_API_URL || 'http://localhost:8000',
-    PROXY: process.env.PROXY || 'true',
+    PROXY: process.env.PROXY || 'false',
     API_URL: process.env.API_URL,
     API_KEY: process.env.API_KEY,
     RECAPTCHA_SITE_KEY: process.env.RECAPTCHA_SITE_KEY,
