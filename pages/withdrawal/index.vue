@@ -70,6 +70,7 @@
                   placeholder="出金ポイント"
                   autocomplete="off"
                   @keypress="isNumber($event)"
+                  @focus="checkAmount()"
                 />
               </div>
               <div
