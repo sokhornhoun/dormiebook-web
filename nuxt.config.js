@@ -8,7 +8,6 @@ const {
   recaptcha,
   googleFonts,
   moment,
-  proxy,
 } = config
 export default {
   // Disable server-side rendering: https://go.nuxtjs.dev/ssr-mode
@@ -28,9 +27,7 @@ export default {
   * @see https://nuxtjs.org/docs/configuration-glossary/configuration-env
   * **/
   env: {
-    PROXY_URI: process.env.PROXY_URI || 'api',
-    PROXY_API_URL: process.env.PROXY_API_URL || 'http://localhost:8000',
-    PROXY: process.env.PROXY || 'true',
+    PROXY: process.env.PROXY || 'false',
     API_URL: process.env.API_URL,
     API_KEY: process.env.API_KEY,
     RECAPTCHA_SITE_KEY: process.env.RECAPTCHA_SITE_KEY,
@@ -106,7 +103,14 @@ export default {
   dotenv: {
     systemvars: true,
   },
-  proxy,
+  proxy: {
+    '/api': {
+      target: process.env.API_URL,
+      pathRewrite: {
+        '^/api': '',
+      },
+    }
+  },
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {
     babel: { compact: true },
