@@ -32,19 +32,21 @@ export default class extends Vue {
     return this.$store.getters['configuration/configuration']
   }
 
-  @Watch('exchange.amount', { immediate: true, deep: true })
+  @Watch('exchange.amount', { deep: true })
   async onAmountChanged(val: string) {
-    if (!isEmpty(val)) {
-      this.totalLabel = ''
-      this.usdLabel = ''
-      return
-    }
-    await this.onExchange()
+    const doExecute = debounce(async () => {
+      if (val === '') {
+        this.totalLabel = ''
+        this.usdLabel = ''
+      } else {
+        await this.onExchange()
+      }
+    }, 500)
+    doExecute()
   }
 
   async onExchange() {
     if (
-      !isEmpty(this.exchange.amount) ||
       isNaN(parseInt(this.exchange.amount, 10)) ||
       parseInt(this.exchange.amount, 10) === 0
     ) {
@@ -52,17 +54,14 @@ export default class extends Vue {
       this.usdLabel = ''
       return
     }
-    const exchangeRequest = debounce(async () => {
-      const resp = await this.$store.dispatch('coins/exchange', {
-        data: this.exchange,
-      })
-      if (resp && resp.data) {
-        this.exchanged = resp.data
-        this.totalLabel = String(this.exchanged.total)
-        this.usdLabel = this.exchanged.currencyUSD
-      }
-    }, 500)
-    exchangeRequest()
+    const resp = await this.$store.dispatch('coins/exchange', {
+      data: this.exchange,
+    })
+    if (resp && resp.data) {
+      this.exchanged = resp.data
+      this.totalLabel = String(this.exchanged.total)
+      this.usdLabel = this.exchanged.currencyUSD
+    }
   }
 
   getWalletsByCurrency() {
