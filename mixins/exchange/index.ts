@@ -33,8 +33,8 @@ export default class extends Vue {
   }
 
   @Watch('exchange.amount', { immediate: true, deep: true })
-  async onAmountChanged(val: number) {
-    if (!isEmpty(val) || this.exchange.amount === '') {
+  async onAmountChanged(val: string) {
+    if (!isEmpty(val)) {
       this.totalLabel = ''
       this.usdLabel = ''
       return
