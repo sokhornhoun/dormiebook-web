@@ -1,5 +1,5 @@
 import { Component, Vue, Watch } from 'nuxt-property-decorator'
-import { cloneDeep, isEmpty } from 'lodash'
+import { cloneDeep, isEmpty, debounce } from 'lodash'
 
 @Component
 export default class extends Vue {
@@ -33,21 +33,13 @@ export default class extends Vue {
   }
 
   @Watch('exchange.amount', { immediate: true, deep: true })
-  onAmountChanged(val: number) {
+  async onAmountChanged(val: number) {
     if (!isEmpty(val) || this.exchange.amount === '') {
       this.totalLabel = ''
       this.usdLabel = ''
       return
     }
-    this.onExchange()
-  }
-
-  checkAmount() {
-    if (this.exchange.amount === '') {
-      this.totalLabel = ''
-      this.usdLabel = ''
-      return
-    }
+    await this.onExchange()
   }
 
   async onExchange() {
@@ -60,14 +52,17 @@ export default class extends Vue {
       this.usdLabel = ''
       return
     }
-    const resp = await this.$store.dispatch('coins/exchange', {
-      data: this.exchange,
-    })
-    if (resp && resp.data) {
-      this.exchanged = resp.data
-      this.totalLabel = String(this.exchanged.total)
-      this.usdLabel = this.exchanged.currencyUSD
-    }
+    const exchangeRequest = debounce(async () => {
+      const resp = await this.$store.dispatch('coins/exchange', {
+        data: this.exchange,
+      })
+      if (resp && resp.data) {
+        this.exchanged = resp.data
+        this.totalLabel = String(this.exchanged.total)
+        this.usdLabel = this.exchanged.currencyUSD
+      }
+    }, 500)
+    exchangeRequest()
   }
 
   getWalletsByCurrency() {
