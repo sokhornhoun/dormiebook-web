@@ -572,8 +572,8 @@ export default {
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
-    height: 90%;
-    width: 90%;
+    height: 35px;
+    width: 35px;
     border-radius: 50%;
     background-image: url('../../assets/images/en_flag.jpg');
   }
@@ -636,8 +636,8 @@ export default {
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
-    height: 90%;
-    width: 90%;
+    height: 35px;
+    width: 35px;
     border-radius: 50%;
     background-image: url('../../assets/images/jp_flag.jpg');
   }
@@ -720,8 +720,8 @@ export default {
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
-    height: 90%;
-    width: 90%;
+    height: 35px;
+    width: 35px;
     border-radius: 50%;
     background-image: url('../../assets/images/cn_flag.jpg');
   }
