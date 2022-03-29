@@ -569,9 +569,13 @@ export default {
     background-position: -120px 0;
   }
   .language__flag--en {
-    width: 35px;
-    height: 35px;
-    background-position: -120px -40px;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 90%;
+    width: 90%;
+    border-radius: 50%;
+    background-image: url('../../assets/images/en_flag.jpg');
   }
   .language__flag--es {
     width: 35px;
@@ -629,9 +633,13 @@ export default {
     background-position: -40px -160px;
   }
   .language__flag--ja {
-    width: 35px;
-    height: 35px;
-    background-position: -80px -160px;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 90%;
+    width: 90%;
+    border-radius: 50%;
+    background-image: url('../../assets/images/jp_flag.jpg');
   }
   .language__flag--ko {
     width: 35px;
@@ -709,9 +717,13 @@ export default {
     background-position: -240px -40px;
   }
   .language__flag--zh-CN {
-    width: 35px;
-    height: 35px;
-    background-position: -240px -80px;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 90%;
+    width: 90%;
+    border-radius: 50%;
+    background-image: url('../../assets/images/cn_flag.jpg');
   }
   .language__flag--zh-TW {
     width: 35px;
