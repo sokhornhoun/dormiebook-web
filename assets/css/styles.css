@@ -4094,6 +4094,17 @@ iframe {
     -webkit-transform: translateY(-50%);
     transform: translateY(-50%);
   }
+  .mb_translate_login {
+    position: absolute;
+    top: 29%;
+    right: 5%;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+  }
+  .mb_translate_login .eo__dropdown__menu {
+    right: 0 !important;
+    left: auto !important;
+  }
   .l-header__login__link {
     -webkit-box-orient: vertical;
     -webkit-box-direction: normal;
