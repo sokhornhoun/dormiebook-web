@@ -87,7 +87,13 @@
           </button>
         </div>
       </nav>
-      <div class="translate__box l-header__button__lang l-header__member__link">
+      <div
+        :class="
+          loggedIn
+            ? 'translate__box l-header__button__lang l-header__member__link'
+            : 'translate__box l-header__button__lang l-header__member__link mb_translate_login'
+        "
+      >
         <common-google-translate style="color: #ff3636" />
       </div>
       <!--<common-simple-google-translate />-->
