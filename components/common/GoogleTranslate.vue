@@ -387,6 +387,7 @@ export default {
       this.doGTranslate(code)
       this.selectedLanguageCode = code
       this.$emit('select', this.selectedLanguageInfo())
+      this.hide()
       return false
     },
     show() {
