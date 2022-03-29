@@ -279,7 +279,7 @@
 .img-itemA {
   position: relative;
   width: 303px;
-  height: 163px;
+  height: 165px;
   background-repeat: no-repeat;
   background-size: cover;
   clip-path: polygon(0 0, 70% 0, 0% 157%, 0 109%);
@@ -288,11 +288,11 @@
 .img-itemB {
   position: relative;
   width: 304px;
-  height: 163px;
+  height: 166px;
   background-repeat: no-repeat;
   background-size: cover;
   clip-path: polygon(69% 100%, 69% 0, 0% 0%, 0 100%);
-  margin-top: -163px;
+  margin-top: -166px;
   margin-left: -4px;
   z-index: -3;
 }
@@ -1851,6 +1851,7 @@ iframe {
   justify-content: space-between;
   color: #fff;
   font-weight: 700;
+  font-size: 12px;
 }
 
 .p-event__status__outer.-voting {
@@ -3357,8 +3358,7 @@ iframe {
     padding: 6px 9px;
   }
   .p-event__deadline {
-    font-size: 14px;
-    font-size: 1.4rem;
+    font-size: 12px;
   }
   .p-event__toall {
     margin: 64px 0 0;

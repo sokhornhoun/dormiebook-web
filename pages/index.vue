@@ -59,7 +59,6 @@
                     <div
                       v-if="event.status === 'Canceled'"
                       class="p-event__status"
-                      style="font-size: 12px; padding: 3px"
                     >
                       {{ getStatus(event.status) }}
                     </div>
