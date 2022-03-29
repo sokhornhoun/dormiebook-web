@@ -12,7 +12,11 @@
       />
       <div class="c-form__notes">{{ note }}</div>
     </dd>
-    <dt class="c-form__title c-form__title-smg" style="color: red">
+    <dt
+      v-if="errorMessages"
+      class="c-form__title c-form__title-smg"
+      style="color: red"
+    >
       {{ errorMessages }}
     </dt>
   </dl>

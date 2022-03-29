@@ -103,14 +103,6 @@ export default {
   dotenv: {
     systemvars: true,
   },
-  proxy: {
-    '/api': {
-      target: process.env.API_URL,
-      pathRewrite: {
-        '^/api': '',
-      },
-    }
-  },
   // Build Configuration: https://go.nuxtjs.dev/config-build
   build: {
     babel: { compact: true },

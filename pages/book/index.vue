@@ -36,11 +36,7 @@
                 <div class="img-itemB"><img :src="event.itemB" /></div>
               </div>
               <div :class="getState(event.status)">
-                <div
-                  v-if="event.status === 'Canceled'"
-                  class="p-event__status"
-                  style="font-size: 12px"
-                >
+                <div v-if="event.status === 'Canceled'" class="p-event__status">
                   {{ getStatus(event.status) }}
                 </div>
                 <div v-else class="p-event__status">
@@ -87,11 +83,7 @@
                 <div class="img-itemB"><img :src="event.itemB" /></div>
               </div>
               <div :class="getState(event.status)">
-                <div
-                  v-if="event.status === 'Canceled'"
-                  class="p-event__status"
-                  style="font-size: 12px"
-                >
+                <div v-if="event.status === 'Canceled'" class="p-event__status">
                   {{ getStatus(event.status) }}
                 </div>
                 <div v-else class="p-event__status">
@@ -138,11 +130,7 @@
                 <div class="img-itemB"><img :src="event.itemB" alt="" /></div>
               </div>
               <div :class="getState(event.status)">
-                <div
-                  v-if="event.status === 'Canceled'"
-                  class="p-event__status"
-                  style="font-size: 12px"
-                >
+                <div v-if="event.status === 'Canceled'" class="p-event__status">
                   {{ getStatus(event.status) }}
                 </div>
                 <div v-else class="p-event__status">

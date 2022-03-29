@@ -1,5 +1,5 @@
 import { Component, Vue, Watch } from 'nuxt-property-decorator'
-import { cloneDeep } from 'lodash'
+import { cloneDeep, isEmpty, debounce } from 'lodash'
 
 @Component
 export default class extends Vue {
@@ -32,22 +32,24 @@ export default class extends Vue {
     return this.$store.getters['configuration/configuration']
   }
 
-  @Watch('exchange.amount', { immediate: true, deep: true })
-  async onAmountChanged(val: number) {
-    if (!val) {
-      this.totalLabel = ''
-      this.usdLabel = ''
-      return
-    }
-    await this.onExchange()
+  @Watch('exchange.amount', { deep: true })
+  async onAmountChanged(val: string) {
+    const doExecute = debounce(async () => {
+      if (val === '') {
+        this.totalLabel = ''
+        this.usdLabel = ''
+      } else {
+        await this.onExchange()
+      }
+    }, 500)
+    doExecute()
   }
 
   async onExchange() {
     if (
       isNaN(parseInt(this.exchange.amount, 10)) ||
-      parseInt(this.exchange.amount, 10) <= 0
+      parseInt(this.exchange.amount, 10) === 0
     ) {
-      this.exchanged.total = 0
       this.totalLabel = ''
       this.usdLabel = ''
       return

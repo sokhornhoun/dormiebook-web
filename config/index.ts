@@ -5,6 +5,7 @@ import toolbar from './toolbar'
 import analytics from './analytics'
 import navigation from './navigation'
 import axios from './axios'
+import proxy from './proxy'
 import storage from './storage'
 import waiting from './waiting'
 import i18n from './i18n'
@@ -39,6 +40,7 @@ export default {
 
   i18n,
   axios,
+  proxy,
   auth,
   storage,
   waiting,
