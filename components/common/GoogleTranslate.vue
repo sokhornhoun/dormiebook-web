@@ -41,6 +41,7 @@
               v-for="language in languages"
               :key="'lanuage-' + language.code"
               :data-lang-code="language.code"
+              style="border-top: 1px solid #ccc"
               @click="translateHandler(language.code)"
             >
               <div class="language">
@@ -439,7 +440,7 @@ export default {
       top: 86%;
       left: -4px;
       z-index: 10011;
-      padding: 10px 0;
+      padding: 0;
       background-color: #fff;
       border: 1px solid rgba(34, 34, 34, 0.08);
       border-radius: 0 0 21px 21px;
@@ -509,7 +510,7 @@ export default {
     justify-content: center;
     align-items: center;
     width: 40px;
-    height: 40px;
+    height: 37px;
     margin-right: 5px;
   }
   .language {
