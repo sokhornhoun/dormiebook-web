@@ -510,7 +510,7 @@ export default {
     justify-content: center;
     align-items: center;
     width: 40px;
-    height: 37px;
+    height: 40px;
     margin-right: 5px;
   }
   .language {
