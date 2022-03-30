@@ -484,9 +484,6 @@ export default {
           transition: all 0.6s;
           transform: scale(0);
         }
-        &:hover::before {
-          transform: scale(1);
-        }
       }
     }
   }
