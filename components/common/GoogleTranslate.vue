@@ -436,16 +436,17 @@ export default {
     }
     &__menu {
       position: absolute;
-      top: 100%;
-      left: 0;
+      top: 86%;
+      left: -4px;
       z-index: 10011;
       padding: 10px 0;
       background-color: #fff;
       border: 1px solid rgba(34, 34, 34, 0.08);
-      border-radius: 4px;
+      border-radius: 0 0 21px 21px;
       box-shadow: 0 2px 12px 0 rgb(34 34 34 / 5%);
       overflow-y: auto;
       max-height: 400px;
+      max-width: 160px;
       &::-webkit-scrollbar {
         width: 5px;
       }

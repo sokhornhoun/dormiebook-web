@@ -222,4 +222,8 @@ export default Vue.extend({
 .translate__box {
   max-height: 42px;
 }
+.translate__box:hover {
+  border-radius: 21px 21px 0 0;
+  background-color: #fff;
+}
 </style>
