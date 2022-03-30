@@ -14,7 +14,7 @@
               "
             ></div>
           </div>
-          {{ __selectedLangInfo.ename }}
+          <span class="name-translate"> {{ __selectedLangInfo.ename }}</span>
         </div>
         <svg
           class="icon-svg icon-svg--size16"

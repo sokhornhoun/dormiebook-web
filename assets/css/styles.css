@@ -3853,6 +3853,9 @@ iframe {
     border-radius: 21px 21px 0 0;
     background-color: #fff;
   }
+  .name-translate {
+    display: block;
+  }
 }
 
 @media screen and (max-width: 768px) {
@@ -5042,6 +5045,9 @@ iframe {
   .eo__dropdown__menu {
     left: -45px !important;
     border-radius: 4px !important;
+  }
+  .name-translate {
+    display: none;
   }
 }
 @media (min-width: 576px) and (max-width: 768px) {
