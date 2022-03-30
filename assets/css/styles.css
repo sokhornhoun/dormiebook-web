@@ -3849,6 +3849,10 @@ iframe {
   .eo__dropdown__menu li {
     padding: 10px 20px !important;
   }
+  .translate__box:hover {
+    border-radius: 21px 21px 0 0;
+    background-color: #fff;
+  }
 }
 
 @media screen and (max-width: 768px) {
@@ -5037,6 +5041,7 @@ iframe {
   }
   .eo__dropdown__menu {
     left: -45px !important;
+    border-radius: 4px !important;
   }
 }
 @media (min-width: 576px) and (max-width: 768px) {
