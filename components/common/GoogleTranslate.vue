@@ -14,7 +14,7 @@
               "
             ></div>
           </div>
-          {{ __selectedLangInfo.ename }}
+          <span class="name-translate"> {{ __selectedLangInfo.ename }}</span>
         </div>
         <svg
           class="icon-svg icon-svg--size16"
@@ -41,6 +41,7 @@
               v-for="language in languages"
               :key="'lanuage-' + language.code"
               :data-lang-code="language.code"
+              style="border-top: 1px solid #ccc"
               @click="translateHandler(language.code)"
             >
               <div class="language">
@@ -436,16 +437,17 @@ export default {
     }
     &__menu {
       position: absolute;
-      top: 100%;
-      left: 0;
+      top: 86%;
+      left: -4px;
       z-index: 10011;
-      padding: 10px 0;
+      padding: 0;
       background-color: #fff;
       border: 1px solid rgba(34, 34, 34, 0.08);
-      border-radius: 4px;
+      border-radius: 0 0 21px 21px;
       box-shadow: 0 2px 12px 0 rgb(34 34 34 / 5%);
       overflow-y: auto;
       max-height: 400px;
+      max-width: 160px;
       &::-webkit-scrollbar {
         width: 5px;
       }
@@ -508,7 +510,7 @@ export default {
     justify-content: center;
     align-items: center;
     width: 40px;
-    height: 40px;
+    height: 37px;
     margin-right: 5px;
   }
   .language {
