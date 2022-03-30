@@ -1,4 +1,3 @@
-import * as $ from '@/assets/js/libraries'
 export default {
   mounted() {
     $('[data-js="hero-highlight"]').addClass('is-highlight')

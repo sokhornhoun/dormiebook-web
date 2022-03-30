@@ -1,4 +1,3 @@
-import * as $ from '@/assets/js/libraries'
 import { notify, NotifyType } from '~/util'
 export default {
   data() {

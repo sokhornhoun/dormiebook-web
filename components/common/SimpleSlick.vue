@@ -5,7 +5,6 @@
 </template>
 
 <script>
-import * as $ from '@/assets/js/libraries'
 export default {
   name: 'SimpleSlick',
   props: {
