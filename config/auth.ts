@@ -4,10 +4,12 @@ export default {
       scheme: 'refresh',
       token: {
         property: 'data.token.accessToken',
+        maxAge: 'data.token.expiresToken',
       },
       refreshToken: {
         property: 'data.token.refreshToken',
         data: 'refreshToken',
+        maxAge: 'data.token.expiresTokenRefresh',
       },
       user: {
         property: 'data',
