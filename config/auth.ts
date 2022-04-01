@@ -1,4 +1,7 @@
 export default {
+  localStorage: {
+    prefix: 'boomar.auth.'
+  },
   strategies: {
     local: {
       scheme: 'refresh',
