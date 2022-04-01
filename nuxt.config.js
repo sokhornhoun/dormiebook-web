@@ -90,7 +90,6 @@ export default {
     'vue-waiting/nuxt',
     '@nuxtjs/recaptcha',
     '@nuxtjs/i18n',
-    '@nuxtjs/proxy',
   ],
   i18n,
   auth,
