@@ -12,7 +12,7 @@
       <ul class="p-top__hero__slider" data-js="slick">
         <li class="p-top__hero__slider__item">
           <div class="p-top__hero__slider__picture">
-            <img src="@/assets/images/common/hero.png" />
+            <img src="@/assets/images/common/hero-min.png" />
           </div>
         </li>
       </ul>
