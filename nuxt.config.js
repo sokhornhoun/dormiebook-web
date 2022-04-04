@@ -77,7 +77,8 @@ export default {
     '@nuxtjs/stylelint-module',
     '@nuxtjs/google-fonts',
     '@nuxtjs/moment',
-    '@nuxtjs/dotenv'
+    '@nuxtjs/dotenv',
+    '@aceforth/nuxt-optimized-images'
   ],
 
   // Modules: https://go.nuxtjs.dev/config-modules
